@@ -5,6 +5,8 @@ current campaign runner and Harbor's job runner on Pester case 4 and Podman
 case 2. Use the result to decide which runner to carry forward. A live
 comparison requires a separate decision and approval.
 
+[Approved preparation result](runner-comparison-result.md).
+
 ## Can the other CLIs use GPT-6.2 Sol in Actions?
 
 **Copilot CLI.** GitHub documents explicit selection with
