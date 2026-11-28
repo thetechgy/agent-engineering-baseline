@@ -12,7 +12,7 @@
       "count": 1,
       "producer_status": "complete_with_caveats",
       "reason": "reference_missing",
-      "reference": "sha256:f4cbb80a3cbcac955ef0f76d1ae87c683f2ce6216fdadcbad65e47a51e8efc4b",
+      "reference": "sha256:43a56cefd58cf71666d34463536929557e5f1855c12b6803c2fafdde9d24e004",
       "scanner": "skillspector"
     }
   ],
@@ -31,7 +31,7 @@
       "check": "body_recommended_section",
       "line": null,
       "member": null,
-      "reference": "sha256:a24a6e258c786b3f0c6cc9ab1910f987e76dcfd25da36a3872e61e9433ceb841",
+      "reference": "sha256:724698d9e1ac503a8eedb8f51ae48ecbb3996f0dce8c114ad878ecaafbf85622",
       "scanner": "SCHEMA",
       "severity": "medium"
     },
@@ -39,7 +39,7 @@
       "check": "body_recommended_section",
       "line": null,
       "member": null,
-      "reference": "sha256:c71eee40b00baf376c28af85d9725f908b76955ca0c724eac6947148c692fc8c",
+      "reference": "sha256:22e673c32b2fd10a1d30f518b45dc531272779335a4660153420ddca9c23d15f",
       "scanner": "SCHEMA",
       "severity": "medium"
     },
@@ -47,7 +47,7 @@
       "check": "author_missing",
       "line": null,
       "member": null,
-      "reference": "sha256:4e589ca44fea3936248244090ceff94c1517791b36db58d2a10b71aa01ba9842",
+      "reference": "sha256:5c5f89213cc646fe2c70170dbe26fb6e23f0bf4f98e38f3f42ad68d79e609a3e",
       "scanner": "SCHEMA",
       "severity": "low"
     },
@@ -55,7 +55,7 @@
       "check": "description_trigger",
       "line": null,
       "member": null,
-      "reference": "sha256:79780f36413a6f1a264aa235aeca56c4f15ecc217bad06cca373d6713170856b",
+      "reference": "sha256:3e19854b433d45d27bae567cbf4880125bea7d273e33924729fb207c9ec6464b",
       "scanner": "SCHEMA",
       "severity": "low"
     },
@@ -63,7 +63,7 @@
       "check": "hardcoded_secrets",
       "line": 42,
       "member": "SKILL.md",
-      "reference": "sha256:5587da5c02b8e47d71b733609288829d120bb2b9f48541fd4c3cadd32cdbe7fd",
+      "reference": "sha256:539dee237b25800df0c7c9450a62ebf53c73ec76cf12bea13afcaa4700f30ad1",
       "scanner": "PII",
       "severity": "critical"
     },
@@ -71,7 +71,7 @@
       "check": "quality_correctness",
       "line": null,
       "member": null,
-      "reference": "sha256:d7d808e5d1f223db4a8ce3408d016a77e38b1862754527ef521d478b3794b017",
+      "reference": "sha256:226d3ef460cf207c1e7921316c14e82ef96608d87c94a08067baeff711d03b2a",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -79,7 +79,7 @@
       "check": "quality_correctness",
       "line": null,
       "member": null,
-      "reference": "sha256:b2a6854ac3f61e59a37f661195afa5ef24aa8311f3bdfeba698ac592cafd81be",
+      "reference": "sha256:fdc415c4db60e7546b0331c7bd4899df47436a1a459c9d55b5ee71bed67478aa",
       "scanner": "QUALITY",
       "severity": "medium"
     },
@@ -87,7 +87,7 @@
       "check": "quality_correctness",
       "line": null,
       "member": null,
-      "reference": "sha256:a062b01c7027ca80aae65e7d0635eacee07a74f574e81916e772ca9d7c79793d",
+      "reference": "sha256:571919e75190946f0c4f3c3eb6f316567a0188a5ab4a28cc533bceb256963901",
       "scanner": "QUALITY",
       "severity": "medium"
     },
@@ -95,7 +95,7 @@
       "check": "quality_discoverability",
       "line": null,
       "member": null,
-      "reference": "sha256:d5c6dc3232e522474f53961f33c7944de5d5ac6c2270e61ff165a85ee330f89b",
+      "reference": "sha256:a503f0baec242a62221fac230badcc9295705a741137e48ffc83ff60f9a0f57d",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -103,7 +103,7 @@
       "check": "quality_discoverability",
       "line": null,
       "member": null,
-      "reference": "sha256:4e176919545d9282b0b1d0bcea1b7fbcde635857e252e55ac432578f22aae576",
+      "reference": "sha256:19927cf434da7a6683cc365d697ec810454887c9fcbcc8bd78b58a4c59badee6",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -111,7 +111,7 @@
       "check": "quality_reliability",
       "line": null,
       "member": null,
-      "reference": "sha256:2b6bed5e4c680371c493f82c0aa1de4893bdec6ca1ae889ca30c1db17eabd7fd",
+      "reference": "sha256:2ba1903beb5420cde4cba8bc8614eba106566f806a0222d76cb31dee9a54d740",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -119,7 +119,7 @@
       "check": "quality_reliability",
       "line": null,
       "member": null,
-      "reference": "sha256:097de6593ff412a98d22269def0e445c75df4e1e709c0ee78de0a5e03274086c",
+      "reference": "sha256:4ce836e2b5b0ca587b6afb0559360a33f81c7f27d465f509dd9856506fba171b",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -127,7 +127,7 @@
       "check": "quality_reliability",
       "line": null,
       "member": null,
-      "reference": "sha256:c63502a770a5aab7936bb954720aab8fd99d1a9f96b079a15af64c920a229fcc",
+      "reference": "sha256:a5d53e27d2b202d4a9735f091b0491e02ab96cfecb160c40208a1c77584e33f7",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -135,7 +135,7 @@
       "check": "CP-RELOAD",
       "line": null,
       "member": null,
-      "reference": "sha256:6c2a1e4b047e7d775ef97ee39de8c72484972b6f158364db3c845e7f8002f613",
+      "reference": "sha256:165b6db2bf30a3ac570df1db1c75380c4c0b84fd3b816bf9bda139d8b054c71f",
       "scanner": "HARNESS",
       "severity": "info"
     },
@@ -143,7 +143,7 @@
       "check": "HM-DESC-60",
       "line": null,
       "member": null,
-      "reference": "sha256:c4fc2d968622392103aea8bac58a6d16bfba055dfdacfdead989c0c43bc174e4",
+      "reference": "sha256:2d9ad97f6a6926e46a7ca1c72b961ffd22f23491371d5c2941c71bbb5a13706c",
       "scanner": "HARNESS",
       "severity": "info"
     },
@@ -151,7 +151,7 @@
       "check": "OC-RELOAD",
       "line": null,
       "member": null,
-      "reference": "sha256:94d8421169fd40acda389c1b5ef80b944386be3c9d7b5ea1a836b288dd19be8b",
+      "reference": "sha256:22cb750c649c887d4c9cb477c26ac96a4983b0f7f4de27870e1069ae83631c7a",
       "scanner": "HARNESS",
       "severity": "info"
     }
@@ -206,8 +206,8 @@
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:0b2948f3f48721e62ab11d63aec677ab7a481a560d1754da272ab9d2dd08ff63",
-      "id": "sha256:0ef3dc60795c41a69617effc5555a0736c425719266c5fadf6833e79f741411d",
+      "digest": "sha256:a85a0cb159ff896920508c9f516d674f2ec4ec1c9b306a7b562a2b71193973d5",
+      "id": "sha256:e311d4b334d52363eddb7d8445eacd3626821127f8d854564bd2afbe1b1c366d",
       "locator": [],
       "member": "reports/catalog-summary.json",
       "provenance": "runtime_recorded"
@@ -216,406 +216,406 @@
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:1745ee9001b051743a30f61a222c5ec860d3cb652364ebf7830cedc09adab783",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:189d680a46d265561dd1376a2060dee19827f74ce4111e3a420035a457810a89",
       "locator": [],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:c9c237fb5dd2e55ac0527ac8c3397d96e2f0ec024835ff3c559e7e45d58ff83e",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:513f26d491457c903afde2ea79a2672319af0dc1d322942a55785e95520b2945",
       "locator": [
         "results",
         0
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:91ae3bd74ca935c118dca94e28941e6f7faf0eab1617d6358eaf8d15158436c1",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:3584cb70338b2ca53c83a31ea03ec860ae0eff0308584c8a42a29806e27e921a",
       "locator": [
         "results",
         1
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:f4cbb80a3cbcac955ef0f76d1ae87c683f2ce6216fdadcbad65e47a51e8efc4b",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:43a56cefd58cf71666d34463536929557e5f1855c12b6803c2fafdde9d24e004",
       "locator": [
         "results",
         2
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:03686025af6d15ba5afbc89919f9d45d7772cc822708c0e4a3b0e0b41e828cdc",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:f4797f83185076e41a3845368ac86dd41133052d550e60773e2742c0e48956a1",
       "locator": [
         "results",
         3
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:c8377d7066306c0b20ef5f3767c271ff2aa37fe72a07c65d9ea6ee18c640a3d8",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:0cbe525bb050ec3e4cabc9cbb7f4205a323549cd7d10aa4b8a2fe9b6984660bf",
       "locator": [
         "results",
         4
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:ee3764a24a567446438b697bbcf3210d0612b96839c3746e8b258d1ae909e65d",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:7a84a848105a0b9b2699e898774dc607cf1cd5f6843f6851e81625122ef2de76",
       "locator": [
         "results",
         5
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:dca27d6eeff157a4d1853b8990eaac22e14b55912cc73badb7139d1540974a5a",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:b6ac9e7329ee9bf01b254c3b930395167dd63e96f28a609c4a3ae1aba9df3da3",
       "locator": [
         "results",
         6
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:a57b3a1ff69be017ba91687865b0a36d29d69c08a9b8d00f0c7bc3e657dcfbd4",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:f5b3c36ad17ae5c264828a838aa6b6ba52b638e25d738dd0d9318003635fa056",
       "locator": [
         "results",
         7
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:f8efe7550353f2f08f0845fcf511241074c2e853b739732b1e87ae43698d7d54",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:468c72c8f61e825c1c97df83c058f3389a249a79606bf90b389a1a5b3d7ff26e",
       "locator": [
         "results",
         8
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:a438d3a18a842f5cbe2e7f6d360c109592e9ec8da1668c3e02921088fb20c735",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:438879c0e47a81af22b9c68f73810c0e7fde00f34685ca40bd4c3ef6fb0eb2a9",
       "locator": [
         "results",
         9
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:05c62d980cc7b8578d9fbc74381385df66b1b959354f2b6ef9600e2c492893a8",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:0a2dd4cb0a97ee12d47130b243237454e42ef38174080534124b01bf6c68efe5",
       "locator": [
         "results",
         10
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:0e4b2492e43b0dda5c2266cc8970a42ce1aaf621194068c0dc05b41c251dab95",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:93c378f2a08c2359e16d883c5b8fb4a931e52646a64347fd60f9cb1a398fe06d",
       "locator": [
         "results",
         11
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:a24a6e258c786b3f0c6cc9ab1910f987e76dcfd25da36a3872e61e9433ceb841",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:724698d9e1ac503a8eedb8f51ae48ecbb3996f0dce8c114ad878ecaafbf85622",
       "locator": [
         "results",
         0,
         "findings",
         0
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:c71eee40b00baf376c28af85d9725f908b76955ca0c724eac6947148c692fc8c",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:22e673c32b2fd10a1d30f518b45dc531272779335a4660153420ddca9c23d15f",
       "locator": [
         "results",
         0,
         "findings",
         1
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:4e589ca44fea3936248244090ceff94c1517791b36db58d2a10b71aa01ba9842",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:5c5f89213cc646fe2c70170dbe26fb6e23f0bf4f98e38f3f42ad68d79e609a3e",
       "locator": [
         "results",
         0,
         "findings",
         2
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:79780f36413a6f1a264aa235aeca56c4f15ecc217bad06cca373d6713170856b",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:3e19854b433d45d27bae567cbf4880125bea7d273e33924729fb207c9ec6464b",
       "locator": [
         "results",
         0,
         "findings",
         3
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:5587da5c02b8e47d71b733609288829d120bb2b9f48541fd4c3cadd32cdbe7fd",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:539dee237b25800df0c7c9450a62ebf53c73ec76cf12bea13afcaa4700f30ad1",
       "locator": [
         "results",
         3,
         "findings",
         0
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:d7d808e5d1f223db4a8ce3408d016a77e38b1862754527ef521d478b3794b017",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:226d3ef460cf207c1e7921316c14e82ef96608d87c94a08067baeff711d03b2a",
       "locator": [
         "results",
         9,
         "findings",
         0
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:b2a6854ac3f61e59a37f661195afa5ef24aa8311f3bdfeba698ac592cafd81be",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:fdc415c4db60e7546b0331c7bd4899df47436a1a459c9d55b5ee71bed67478aa",
       "locator": [
         "results",
         9,
         "findings",
         1
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:a062b01c7027ca80aae65e7d0635eacee07a74f574e81916e772ca9d7c79793d",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:571919e75190946f0c4f3c3eb6f316567a0188a5ab4a28cc533bceb256963901",
       "locator": [
         "results",
         9,
         "findings",
         2
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:d5c6dc3232e522474f53961f33c7944de5d5ac6c2270e61ff165a85ee330f89b",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:a503f0baec242a62221fac230badcc9295705a741137e48ffc83ff60f9a0f57d",
       "locator": [
         "results",
         9,
         "findings",
         3
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:4e176919545d9282b0b1d0bcea1b7fbcde635857e252e55ac432578f22aae576",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:19927cf434da7a6683cc365d697ec810454887c9fcbcc8bd78b58a4c59badee6",
       "locator": [
         "results",
         9,
         "findings",
         4
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:2b6bed5e4c680371c493f82c0aa1de4893bdec6ca1ae889ca30c1db17eabd7fd",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:2ba1903beb5420cde4cba8bc8614eba106566f806a0222d76cb31dee9a54d740",
       "locator": [
         "results",
         9,
         "findings",
         5
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:097de6593ff412a98d22269def0e445c75df4e1e709c0ee78de0a5e03274086c",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:4ce836e2b5b0ca587b6afb0559360a33f81c7f27d465f509dd9856506fba171b",
       "locator": [
         "results",
         9,
         "findings",
         6
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:c63502a770a5aab7936bb954720aab8fd99d1a9f96b079a15af64c920a229fcc",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:a5d53e27d2b202d4a9735f091b0491e02ab96cfecb160c40208a1c77584e33f7",
       "locator": [
         "results",
         9,
         "findings",
         7
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:6c2a1e4b047e7d775ef97ee39de8c72484972b6f158364db3c845e7f8002f613",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:165b6db2bf30a3ac570df1db1c75380c4c0b84fd3b816bf9bda139d8b054c71f",
       "locator": [
         "results",
         11,
         "findings",
         0
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:c4fc2d968622392103aea8bac58a6d16bfba055dfdacfdead989c0c43bc174e4",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:2d9ad97f6a6926e46a7ca1c72b961ffd22f23491371d5c2941c71bbb5a13706c",
       "locator": [
         "results",
         11,
         "findings",
         1
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:7f2c01f2990447b06f9ccca2f3308764e5c213331be7672246cb46eaff6160b9",
-      "id": "sha256:94d8421169fd40acda389c1b5ef80b944386be3c9d7b5ea1a836b288dd19be8b",
+      "digest": "sha256:ef961ad427164bd959f992db3f45af538710e15f9e942d25a2f6a34b78d87a85",
+      "id": "sha256:22cb750c649c887d4c9cb477c26ac96a4983b0f7f4de27870e1069ae83631c7a",
       "locator": [
         "results",
         11,
         "findings",
         2
       ],
-      "member": "reports/ansible/skillevaluator-output-20261128031650.json",
+      "member": "reports/ansible/skillevaluator-output-20261128174222.json",
       "provenance": "runtime_recorded"
     },
     {
@@ -649,7 +649,7 @@
       "blocking": true,
       "passed": false,
       "references": [
-        "sha256:1745ee9001b051743a30f61a222c5ec860d3cb652364ebf7830cedc09adab783"
+        "sha256:189d680a46d265561dd1376a2060dee19827f74ce4111e3a420035a457810a89"
       ],
       "scanner": "catalog-total",
       "severity_counts": {
@@ -664,7 +664,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:c9c237fb5dd2e55ac0527ac8c3397d96e2f0ec024835ff3c559e7e45d58ff83e"
+        "sha256:513f26d491457c903afde2ea79a2672319af0dc1d322942a55785e95520b2945"
       ],
       "scanner": "SCHEMA",
       "severity_counts": {
@@ -679,7 +679,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:91ae3bd74ca935c118dca94e28941e6f7faf0eab1617d6358eaf8d15158436c1"
+        "sha256:3584cb70338b2ca53c83a31ea03ec860ae0eff0308584c8a42a29806e27e921a"
       ],
       "scanner": "VERSION",
       "severity_counts": {
@@ -694,7 +694,7 @@
       "blocking": true,
       "passed": false,
       "references": [
-        "sha256:f4cbb80a3cbcac955ef0f76d1ae87c683f2ce6216fdadcbad65e47a51e8efc4b"
+        "sha256:43a56cefd58cf71666d34463536929557e5f1855c12b6803c2fafdde9d24e004"
       ],
       "scanner": "SECURITY",
       "severity_counts": {
@@ -709,7 +709,7 @@
       "blocking": true,
       "passed": false,
       "references": [
-        "sha256:03686025af6d15ba5afbc89919f9d45d7772cc822708c0e4a3b0e0b41e828cdc"
+        "sha256:f4797f83185076e41a3845368ac86dd41133052d550e60773e2742c0e48956a1"
       ],
       "scanner": "PII",
       "severity_counts": {
@@ -724,7 +724,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:c8377d7066306c0b20ef5f3767c271ff2aa37fe72a07c65d9ea6ee18c640a3d8"
+        "sha256:0cbe525bb050ec3e4cabc9cbb7f4205a323549cd7d10aa4b8a2fe9b6984660bf"
       ],
       "scanner": "LICENSE",
       "severity_counts": {
@@ -739,7 +739,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:ee3764a24a567446438b697bbcf3210d0612b96839c3746e8b258d1ae909e65d"
+        "sha256:7a84a848105a0b9b2699e898774dc607cf1cd5f6843f6851e81625122ef2de76"
       ],
       "scanner": "CODE_RISK",
       "severity_counts": {
@@ -754,7 +754,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:dca27d6eeff157a4d1853b8990eaac22e14b55912cc73badb7139d1540974a5a"
+        "sha256:b6ac9e7329ee9bf01b254c3b930395167dd63e96f28a609c4a3ae1aba9df3da3"
       ],
       "scanner": "SECRETS",
       "severity_counts": {
@@ -769,7 +769,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:a57b3a1ff69be017ba91687865b0a36d29d69c08a9b8d00f0c7bc3e657dcfbd4"
+        "sha256:f5b3c36ad17ae5c264828a838aa6b6ba52b638e25d738dd0d9318003635fa056"
       ],
       "scanner": "HYGIENE",
       "severity_counts": {
@@ -784,7 +784,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:f8efe7550353f2f08f0845fcf511241074c2e853b739732b1e87ae43698d7d54"
+        "sha256:468c72c8f61e825c1c97df83c058f3389a249a79606bf90b389a1a5b3d7ff26e"
       ],
       "scanner": "UNICODE",
       "severity_counts": {
@@ -799,7 +799,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:a438d3a18a842f5cbe2e7f6d360c109592e9ec8da1668c3e02921088fb20c735"
+        "sha256:438879c0e47a81af22b9c68f73810c0e7fde00f34685ca40bd4c3ef6fb0eb2a9"
       ],
       "scanner": "QUALITY",
       "severity_counts": {
@@ -814,7 +814,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:05c62d980cc7b8578d9fbc74381385df66b1b959354f2b6ef9600e2c492893a8"
+        "sha256:0a2dd4cb0a97ee12d47130b243237454e42ef38174080534124b01bf6c68efe5"
       ],
       "scanner": "SCRIPT_LINT",
       "severity_counts": {
@@ -829,7 +829,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:0e4b2492e43b0dda5c2266cc8970a42ce1aaf621194068c0dc05b41c251dab95"
+        "sha256:93c378f2a08c2359e16d883c5b8fb4a931e52646a64347fd60f9cb1a398fe06d"
       ],
       "scanner": "HARNESS",
       "severity_counts": {
@@ -844,7 +844,7 @@
       "blocking": false,
       "passed": null,
       "references": [
-        "sha256:1745ee9001b051743a30f61a222c5ec860d3cb652364ebf7830cedc09adab783"
+        "sha256:189d680a46d265561dd1376a2060dee19827f74ce4111e3a420035a457810a89"
       ],
       "scanner": "skillspector",
       "severity_counts": {
@@ -873,7 +873,7 @@
     "lineage": null,
     "owner": "local",
     "repository": "thetechgy/agent-engineering-baseline",
-    "revision": "a4784e8ccf143c552ce5110c19fe00bf6d4faf3e",
+    "revision": "8b0b17e5c4c8cd5c489a7ef5af7773b84304197b",
     "skill_id": "ansible",
     "source_path": ".apm/skills/ansible"
   }
