@@ -29,6 +29,10 @@ on:
       case:
         description: Original case ID for a case observation
         type: string
+      runner_comparison:
+        description: Run the credential-free Pester and Podman runner comparison.
+        type: boolean
+        default: false
       preparation_artifact:
         description: 'Credential-free fresh admission of an existing preparation artifact ID; allocation must be empty.'
         type: string
@@ -48,8 +52,48 @@ concurrency:
   group: reusable-evaluation-${{ inputs.allocation != '' && format('live-{0}', github.ref) || format('diagnostic-{0}', github.run_id) }}
   cancel-in-progress: false
 jobs:
+  runner-comparison:
+    name: Compare native runners without credentials
+    if: inputs.runner_comparison && inputs.campaign == 'podman-storage-current-v1-1720-sol62' && inputs.allocation == '' && inputs.preparation_artifact == ''
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: '0.13.10'
+          enable-cache: false
+      - name: Acquire the existing pinned comparison tools
+        run: |
+          bash .github/scripts/setup-campaign-authentication.sh podman-storage-current-v1-1720-sol62
+          bash .github/scripts/setup-compose.sh
+          APM_INSTALL_DIR="$RUNNER_TEMP/apm/bin" bash scripts/bootstrap.sh --cli-only
+          echo "APM_EXECUTABLE=$RUNNER_TEMP/apm/bin/apm" >> "$GITHUB_ENV"
+      - name: Exercise the current scheduler and native Harbor job runner
+        run: '"$SKILL_CURRENT_PYTHON" -B .github/scripts/runner_comparison.py --output "$RUNNER_TEMP/runner-comparison"'
+      - name: Retain bounded comparison receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runner-comparison-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/runner-comparison/projection.json
+            ${{ runner.temp }}/runner-comparison/comparison.json
+            ${{ runner.temp }}/runner-comparison/*/*/*/evidence/attempt-ledger.json
+            ${{ runner.temp }}/runner-comparison/*/*/*/evidence/qualification.json
+            ${{ runner.temp }}/runner-comparison/*/*/*/evidence/launch-*.log
+            ${{ runner.temp }}/runner-comparison/*/*/*/evidence/public/
+          if-no-files-found: error
+          retention-days: 90
   qualify:
-    if: inputs.allocation == '' && inputs.preparation_artifact == ''
+    if: inputs.runner_comparison != true && inputs.allocation == '' && inputs.preparation_artifact == ''
     outputs:
       artifact-id: ${{ steps.preparation-artifact.outputs.artifact-id }}
     permissions:
@@ -144,7 +188,7 @@ jobs:
 
   retrospective:
     name: Grade authenticated retained submission without inference
-    if: inputs.allocation == '' && inputs.preparation_artifact == '' && inputs.campaign == 'boolean-effectiveness-v1-sol62'
+    if: inputs.runner_comparison != true && inputs.allocation == '' && inputs.preparation_artifact == '' && inputs.campaign == 'boolean-effectiveness-v1-sol62'
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -190,7 +234,7 @@ jobs:
   consume:
     name: Consume exact experiment preparation without credentials
     needs: qualify
-    if: inputs.campaign != 'podman-storage-v1-1710-sol62'
+    if: inputs.runner_comparison != true && inputs.campaign != 'podman-storage-v1-1710-sol62'
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -238,7 +282,7 @@ jobs:
 
   inspect:
     name: Inspect selected artifact on a fresh runner without credentials
-    if: github.event_name == 'workflow_dispatch' && inputs.allocation == '' && inputs.preparation_artifact != ''
+    if: inputs.runner_comparison != true && github.event_name == 'workflow_dispatch' && inputs.allocation == '' && inputs.preparation_artifact != ''
     permissions:
       contents: read
       actions: read
@@ -289,7 +333,7 @@ jobs:
 
   authenticate:
     name: Authenticate a future separately approved dispatch
-    if: github.event_name == 'workflow_dispatch' && inputs.allocation != '' && inputs.preparation_artifact == '' && github.run_attempt == 1
+    if: inputs.runner_comparison != true && github.event_name == 'workflow_dispatch' && inputs.allocation != '' && inputs.preparation_artifact == '' && github.run_attempt == 1
     permissions:
       contents: read
       actions: read
@@ -337,7 +381,7 @@ jobs:
   live:
     name: Future approved selected comparison
     needs: authenticate
-    if: github.event_name == 'workflow_dispatch' && inputs.allocation != '' && inputs.preparation_artifact == '' && github.run_attempt == 1
+    if: inputs.runner_comparison != true && github.event_name == 'workflow_dispatch' && inputs.allocation != '' && inputs.preparation_artifact == '' && github.run_attempt == 1
     environment:
       name: skill-benchmark
       deployment: false

@@ -5444,6 +5444,131 @@
       "skill_id": "powershell-pester-6",
       "termination_evidence": "native-deadline-v1"
     },
+    "campaign-pester-runner-comparison-1720-sol62-lifecycle-v2-oracle": {
+      "campaign": {
+        "agent_import": "oracle",
+        "definition": ".github/evals/campaigns/pester-runner-comparison-1720-sol62.json",
+        "environment_import": "skillevaluator.tier3.harbor.secure_docker_environment:SkillEvaluatorSecureDockerEnvironment",
+        "environment_mode": "docker",
+        "mode": "oracle",
+        "trials": 1
+      },
+      "cases": {
+        "pester-004": {
+          "denominators": {
+            "powershell-pester-6.mutation-detection.v2": 5
+          },
+          "metrics": [
+            "powershell-pester-6.reference-pass.v1",
+            "powershell-pester-6.mutation-detection.v2",
+            "powershell-pester-6.test-quality.v2"
+          ],
+          "title": "Discovery and data-case repair"
+        }
+      },
+      "dataset_digest": "sha256:d88ca30e62a2eadd33424215b01bd4181ea7988e6cdfb4a209b2028397e456b0",
+      "fixture_digest": "sha256:99bb508cb930cf59131cc919aee2d3ecee880f729a9f382f256ac5f031e00e96",
+      "grader_digest": "sha256:5d865ffd05a0c028cd03294e2b8ebfb77ac89ab4f935788d30e7e31deb884a5d",
+      "grading": "custom_only",
+      "id": "campaign-pester-runner-comparison-1720-sol62-lifecycle-v2-oracle",
+      "qualification_cases": {
+        "pester-004-broken-discovery": "pester-004",
+        "pester-004-identity": "pester-004",
+        "pester-004-type-only": "pester-004",
+        "pester-004-typed-classic": "pester-004",
+        "pester-004-value-only": "pester-004"
+      },
+      "runtime": {
+        "agent": "codex",
+        "cli": "0.172.0",
+        "codex": "0.172.0",
+        "model": "gpt-6.2-sol",
+        "pester": "6.2.0",
+        "powershell": "7.6.9",
+        "profile": ".github/evals/campaigns/codex-1720-scored.json",
+        "provider": "openai",
+        "reasoning_effort": "high",
+        "variants": [
+          {
+            "arm": "with_skill",
+            "id": "current"
+          },
+          {
+            "arm": "without_skill",
+            "id": "absent"
+          }
+        ],
+        "workspace_profile": "pester-effectiveness-v3"
+      },
+      "semantics": "pester-effectiveness-v6",
+      "skill_id": "powershell-pester-6",
+      "skill_source": {
+        "digest": "sha256:d3641c5190c1b86d8e853adc8f3c68fe6376b5fdaf5c1d90c610a745102ff03e",
+        "path": ".github/evals/pester-return-contract/variants/current/powershell-pester-6"
+      },
+      "termination_evidence": "native-deadline-v1"
+    },
+    "campaign-pester-runner-comparison-1720-sol62-lifecycle-v2-probe": {
+      "campaign": {
+        "agent_import": "evaluation_codex:CampaignCodex",
+        "definition": ".github/evals/campaigns/pester-runner-comparison-1720-sol62.json",
+        "environment_import": "codex_pilot_environment:PilotEnvironment",
+        "environment_mode": "docker",
+        "mode": "probe",
+        "trials": 1
+      },
+      "cases": {
+        "pester-004": {
+          "denominators": {
+            "powershell-pester-6.mutation-detection.v2": 5
+          },
+          "metrics": [
+            "powershell-pester-6.reference-pass.v1",
+            "powershell-pester-6.mutation-detection.v2",
+            "powershell-pester-6.test-quality.v2"
+          ],
+          "title": "Discovery and data-case repair"
+        }
+      },
+      "dataset_digest": "sha256:d88ca30e62a2eadd33424215b01bd4181ea7988e6cdfb4a209b2028397e456b0",
+      "fixture_digest": "sha256:99bb508cb930cf59131cc919aee2d3ecee880f729a9f382f256ac5f031e00e96",
+      "grader_digest": "sha256:5d865ffd05a0c028cd03294e2b8ebfb77ac89ab4f935788d30e7e31deb884a5d",
+      "grading": "custom_only",
+      "id": "campaign-pester-runner-comparison-1720-sol62-lifecycle-v2-probe",
+      "qualification_cases": {
+        "pester-004-identity": "pester-004",
+        "pester-004-value-only": "pester-004"
+      },
+      "runtime": {
+        "agent": "codex",
+        "cli": "0.172.0",
+        "codex": "0.172.0",
+        "model": "gpt-6.2-sol",
+        "pester": "6.2.0",
+        "powershell": "7.6.9",
+        "profile": ".github/evals/campaigns/codex-1720-scored.json",
+        "provider": "openai",
+        "reasoning_effort": "high",
+        "variants": [
+          {
+            "arm": "with_skill",
+            "id": "current"
+          },
+          {
+            "arm": "without_skill",
+            "id": "absent"
+          }
+        ],
+        "workspace_profile": "pester-effectiveness-v3"
+      },
+      "semantics": "pester-effectiveness-v6",
+      "skill_id": "powershell-pester-6",
+      "skill_source": {
+        "digest": "sha256:d3641c5190c1b86d8e853adc8f3c68fe6376b5fdaf5c1d90c610a745102ff03e",
+        "path": ".github/evals/pester-return-contract/variants/current/powershell-pester-6"
+      },
+      "termination_evidence": "native-deadline-v1"
+    },
     "campaign-podman-storage-controls-v1-1720-sol62-lifecycle-v2-oracle": {
       "campaign": {
         "agent_import": "oracle",

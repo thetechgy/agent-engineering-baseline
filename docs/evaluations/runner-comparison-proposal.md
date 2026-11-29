@@ -7,6 +7,14 @@ comparison requires a separate decision and approval.
 
 [Approved preparation result](runner-comparison-result.md).
 
+The approved follow-up uses a verified projection of the deployed APM
+skill tree. It excludes `podman/evals` from both arms. The current arm
+gets all 13 deployed skills, and the no-skill arm removes only its target
+from that projection. Both Microsoft Graph indexes travel compressed
+below the current capture limit and are restored and checked against the
+original hashes inside the build. The credential-free CLI fixture checks
+the resulting full inventory in the workspace and the Codex skill root.
+
 ## Can the other CLIs use GPT-6.2 Sol in Actions?
 
 **Copilot CLI.** GitHub documents explicit selection with
