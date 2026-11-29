@@ -342,6 +342,11 @@ def run(root, task, mode, *, reference=None, fixture=None, qualification=None):
                 if mode == 'probe':
                     adapter.native_observation(trial, native, present, row, rows, task=task,
                                                runtime=ledger['runtime']['resolved'])
+                    if qualification is not None:
+                        try:
+                            row['comparison_skill_bundle'] = qualification.observe(trial, definition['skill'], present)
+                        except (ValueError, OSError, KeyError):
+                            row['state'] = 'failed'; return 'security_or_identity_drift'
                 return 'unknown_usage' if row['usage']['estimated_usd'] is None else None
             reason = stop_reason(row)
             if not reason:
@@ -352,8 +357,6 @@ def run(root, task, mode, *, reference=None, fixture=None, qualification=None):
                 try:
                     adapter.native_observation(trial, native, present, row, rows, task=task,
                                                live=mode == 'live', runtime=ledger['runtime']['resolved'])
-                    if qualification is not None and mode == 'probe':
-                        row['comparison_skill_bundle'] = qualification.observe(trial, definition['skill'], present)
                 except (ValueError, OSError, KeyError):
                     row['state'] = 'failed'; return 'security_or_identity_drift'
             # Declared host checkpoint controls never replace a primary native failure.
