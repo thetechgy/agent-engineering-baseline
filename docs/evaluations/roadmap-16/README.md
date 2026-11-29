@@ -2,11 +2,17 @@
 
 ## gh-014
 
-Close PR #153 as superseded once this preparation is qualified. Its unrun
-Codex 0.169.1 proposal remains useful as a historical qualification record.
-The replacement uses the scored runtime from main: Codex CLI 0.172.0,
-GPT-6.2 Sol at High, SkillEvaluator 1.2.1, Harbor 0.25.0 and APM 0.39.1.
-[PR #153](https://github.com/thetechgy/agent-engineering-baseline/pull/153).
+Close PR #153 as superseded once this preparation is qualified. Its live
+dispatch ran the model in the current-skill arm and estimated $0.069 from
+provider-reported usage. The Codex 0.169.1 adapter rejected the native
+`/bin/sh -c` wrapper before grading that arm. The absent arm stayed
+unlaunched, so the dispatch yielded no paired result. The current scored
+parser accepts the wrapper shape observed in the retained trace.
+[PR #153](https://github.com/thetechgy/agent-engineering-baseline/pull/153)
+· [Stopped dispatch](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/44268074654).
+
+The replacement uses the scored runtime from main. It selects GPT-6.2 Sol at
+High with Codex CLI 0.172.0, SkillEvaluator 1.2.1, Harbor 0.25.0 and APM 0.39.1.
 
 The frozen rule compares one current-skill attempt with one matched no-skill
 attempt. Both arms use the same gh-014 issue-read fixture and deterministic
