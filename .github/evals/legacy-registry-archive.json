@@ -23,9 +23,11 @@
   },
   "revision": "f79ecc5b1e98e4575f434d8cb22ccd1cf67690ab",
   "source_inputs": {
+    "campaign/.github/scripts/evaluation_campaign_selection.py": "sha256:8af45c461650f59bb84e096e0f7a1e86fe0eb3e46ac1c14c3072879068a5e636",
     "campaign/.github/workflows/codex-1691-qualification.yml": "sha256:a79afebbae8c1a286b8debcf68bd7337f2bf0bbf3d4848314b30fb087147b0c3",
     "campaign/.github/workflows/evaluation-campaign.yml": "sha256:29964fe641ba0a114d3eadcc138e01c14949992f8831e007b4a19407825031ef",
     "pilot/.github/workflows/codex-pilot.yml": "sha256:2a12c3ff380d608effc656c8b01177025bfc433c92c32a9174cddd6b4db4174a",
+    "runtime/evaluation_codex.py": "sha256:19b615b450ff528bbf202a818e403e8f61bab9635881379dea76148e57526a98",
     "task/.github/scripts/gh_oracle_validation.py": "sha256:8a9ec04bda7eeec4e7f1e3c2431d4b6059841876f4ac5cfc6933547156d115a8"
   },
   "version": 1
