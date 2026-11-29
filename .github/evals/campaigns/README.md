@@ -5,6 +5,89 @@ preparation and protocol produced for that exact selection. The earlier names an
 historical examples below identify their original experiments. [Current model and pricing
 policy](../EVALUATION-PLAN.md#model-selection-for-new-executions)
 
+## Prepare and land a new scored campaign
+
+Use the selected campaign's current registered runtime and setup. Apply this
+procedure to new campaigns whose reviewed rule permits it. Follow any more
+specific source or inspection requirement in a campaign's frozen protocol or
+runbook.
+
+### Select and qualify the execution revision
+
+Keep the preparation and the resulting evidence in one PR when possible.
+For pre-merge execution, use the full SHA of an owner-reviewed head of an open
+same-repository PR targeting `main`. Freeze the decision rule, inputs, runtime,
+schedule and budget. Verify the required checks on that exact head. If the
+protocol requires `main`, use the reviewed commit on `main` and qualify that
+commit.
+
+Plan how result readers will reach the execution commit before choosing the
+PR-head path. With a squash merge, the execution SHA can fall outside the
+result's ancestry. For Git-backed execution bindings, retain the exact
+producer commit through a durable ref and record it in the committed
+`retained_source_revisions` when it would otherwise fall outside reviewed
+history. Verify that a fresh result checkout can obtain the producer commit and
+re-admit its evidence. If that retention path is unavailable, execute from the
+reviewed commit on `main`.
+[Execution binding](../../scripts/evaluation_identity.py)
+· [Retained source policy](../../../docs/evaluations/registry-structure-proposal.md#implementation).
+
+Dispatch [Reusable evaluation qualification](../../workflows/evaluation-campaign.yml)
+with the registered `campaign` and empty `allocation` and
+`preparation_artifact` inputs. Verify that the ref still resolves to the intended
+SHA before dispatch and that the returned run used that SHA. Require the
+preparation run to succeed. Review `frozen-proposal.json` for the selection,
+protocol, runtime and ordered schedule, and record the producer run, artifact
+ID, digest and expiry.
+
+### Decide whether to run separate inspection
+
+The same run's successful **Consume exact experiment preparation without
+credentials** job is sufficient for the operator to propose an allocation if
+it consumed that exact uploaded artifact and the campaign permits this path.
+Verify the matching `campaign-consumption-<attempt>` receipt and the reproduced
+report at the preparation SHA. This uses the fresh runner already in the
+preparation workflow.
+
+If that evidence is absent or the campaign or owner requires independent
+inspection, dispatch the workflow at the same SHA with the selected
+`preparation_artifact` ID and empty `allocation`. Require the fresh inspection
+and its receipt to pass before proposing the allocation. This mode is also
+available when diagnosing an artifact or producer issue.
+
+### Obtain live authorization
+
+Request the owner's approval for the exact allocation bound to the reviewed
+SHA, selection, artifact, planning budget and nonce. Confirm the selected
+artifact remains unexpired and verify the ref immediately before any
+approved dispatch. On the returned run, verify attempt one, the
+actual SHA and selection, and the authentication receipt against the approved
+allocation before the owner approves the matching `skill-benchmark` gate.
+
+The credential-free authentication job checks the first dispatch, the producer
+and the archive before the environment gate. The live job restages the
+authenticated archive and reproduces the report before the execution step
+receives the model key. When separate inspection is omitted, a producer or
+archive admission failure can first appear in the live dispatch's
+authentication job. Stop there. Any replacement allocation requires fresh
+owner approval.
+
+### Land the result and record cost
+
+Retain the actual execution SHA, preparation and live receipts, grades, usage
+and cleanup in the result. When adding the result to the same PR, verify that
+the changes preserve the frozen execution inputs, record both revisions and
+check required CI on the result head. If the inputs change, qualification and
+authorization for any new run use the new revision. The existing evidence
+keeps the source and outcome it measured.
+
+Record the number of PRs, pushes, credential-free campaign dispatches, live
+dispatches and associated Validate runs through the result head. Include
+failed and cancelled runs. Record elapsed time from the first campaign PR
+opening to the live terminal state and to result merge, plus inspection,
+authentication and gate time. Report estimated model usage and its
+completeness. Keep unavailable billing or usage unknown.
+
 ## Single-case Codex observation
 
 Use the skill name and original ID from its repository dataset. The protected
