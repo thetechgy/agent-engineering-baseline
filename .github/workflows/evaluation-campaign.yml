@@ -30,7 +30,7 @@ on:
         description: Original case ID for a case observation
         type: string
       runner_comparison:
-        description: Run the credential-free Pester and Podman runner comparison.
+        description: Run the credential-free Pester and Podman CLI inventory probes.
         type: boolean
         default: false
       preparation_artifact:
@@ -54,7 +54,7 @@ concurrency:
 jobs:
   runner-comparison:
     name: Compare native runners without credentials
-    if: inputs.runner_comparison && inputs.campaign == 'podman-storage-current-v1-1720-sol62' && inputs.allocation == '' && inputs.preparation_artifact == ''
+    if: inputs.runner_comparison && inputs.campaign == 'podman-storage-current-v1-1720-sol62' && inputs.allocation == '' && inputs.preparation_artifact == '' && github.run_attempt == 1
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -76,8 +76,9 @@ jobs:
           bash .github/scripts/setup-compose.sh
           APM_INSTALL_DIR="$RUNNER_TEMP/apm/bin" bash scripts/bootstrap.sh --cli-only
           echo "APM_EXECUTABLE=$RUNNER_TEMP/apm/bin/apm" >> "$GITHUB_ENV"
-      - name: Exercise the current scheduler and native Harbor job runner
-        run: '"$SKILL_CURRENT_PYTHON" -B .github/scripts/runner_comparison.py --output "$RUNNER_TEMP/runner-comparison"'
+      - name: Exercise the 16 CLI probes through both dispatch paths
+        timeout-minutes: 45
+        run: '"$SKILL_CURRENT_PYTHON" -B .github/scripts/runner_comparison.py --probe-only --output "$RUNNER_TEMP/runner-comparison"'
       - name: Retain bounded comparison receipts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -87,6 +88,7 @@ jobs:
             ${{ runner.temp }}/runner-comparison/projection.json
             ${{ runner.temp }}/runner-comparison/comparison.json
             ${{ runner.temp }}/runner-comparison/*/*/*/evidence/attempt-ledger.json
+            ${{ runner.temp }}/runner-comparison/*/probe/*/evidence/skill-inventories/*.json
             ${{ runner.temp }}/runner-comparison/*/*/*/evidence/qualification.json
             ${{ runner.temp }}/runner-comparison/*/*/*/evidence/launch-*.log
             ${{ runner.temp }}/runner-comparison/*/*/*/evidence/public/

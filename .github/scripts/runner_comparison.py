@@ -142,14 +142,16 @@ class Qualification:
         final_user = 'USER agent\n' if original.endswith('USER agent\n') else ''
         dockerfile.write_text(original.removesuffix(final_user) + self.dockerfile + final_user)
 
-    def observe(self, trial, target, present):
+    def observe(self, trial, target, present, destination):
         receipts = list(trial.rglob(OBSERVATION))
         require(len(receipts) == 1, 'Missing real-CLI skill bundle observation')
-        observation = reports.read_json(receipts[0])
+        observation = reports.read_json(receipts[0], limit=65536)
         expected = self.expected(target, present)
-        require(observation == {'workspace': expected, 'codex': expected},
-                'Real-CLI skill bundle differs from staged projection')
-        return hashlib.sha256(receipts[0].read_bytes()).hexdigest()
+        verified = {'workspace': expected, 'codex': expected}
+        require(observation == verified, 'Real-CLI skill bundle differs from staged projection')
+        # Publish only the validated path/hash mapping, with stable serialization.
+        reports.write_json(destination, verified)
+        return sha(destination)
 
     def run_job(self, harbor, trial, config_path, destination, env, log):
         """Retain the real Harbor job and feed the unchanged trial to the collector."""
@@ -202,11 +204,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--stage-only', action='store_true')
+    parser.add_argument('--probe-only', action='store_true', help='Run only the 16 matched CLI probe trials.')
     parser.add_argument('--apm-deployment', type=Path,
                         help='Use an already verified deployment for local staging only.')
     args = parser.parse_args()
     require(args.apm_deployment is None or args.stage_only, 'External APM deployment is staging only')
     no_credentials()
+    tasks = [load(ROOT / definition) for definition in DEFINITIONS]
+    modes = ('probe',) if args.probe_only else ('oracle', 'probe')
+    runners = ('campaign', 'harbor')
+    planned = len(runners) * sum(len(task.cases(mode)) * len(task.definition['variants']) * task.definition['trials']
+                                 for task in tasks for mode in modes)
+    require(not args.probe_only or planned == 16, 'Unexpected comparison probe trial population')
     output = args.output.absolute()
     require(output.resolve() == output and not output.is_relative_to(ROOT), 'Use an isolated output directory')
     output.mkdir()
@@ -215,10 +224,12 @@ def main():
     if not args.stage_only:
         native_compose_config(ROOT)
     results = []
-    for definition in DEFINITIONS:
-        task = load(ROOT / definition)
+    summary = {'inference': False, 'revision': revision(), 'complete': False,
+               'stage_only': args.stage_only, 'probe_only': args.probe_only, 'planned_trials': planned, 'results': results}
+    reports.write_json(output / 'comparison.json', summary)
+    for task in tasks:
         slug = task.definition['source_case']
-        for mode in ('oracle', 'probe'):
+        for mode in modes:
             case = output / slug / mode
             case.mkdir(parents=True)
             if args.stage_only:
@@ -227,17 +238,15 @@ def main():
                                 'captured_tasks': len(captures)})
                 continue
             runs = {}
-            for runner in ('campaign', 'harbor'):
+            for runner in runners:
                 qualification.direct = runner == 'harbor'
                 started = time.monotonic()
                 run(case / runner, task, mode, qualification=qualification)
                 runs[runner] = {**reduced(case / runner), 'elapsed_seconds': round(time.monotonic() - started, 3)}
             require(runs['campaign']['rows'] == runs['harbor']['rows'], 'Runner outcome or evidence parity failed')
             results.append({'case': slug, 'mode': mode, **runs})
-            reports.write_json(output / 'comparison.json', {'inference': False, 'revision': revision(),
-                                                             'complete': False, 'results': results})
-    reports.write_json(output / 'comparison.json', {'inference': False, 'revision': revision(),
-                                                     'complete': True, 'stage_only': args.stage_only, 'results': results})
+            reports.write_json(output / 'comparison.json', summary)
+    reports.write_json(output / 'comparison.json', {**summary, 'complete': True})
 
 
 if __name__ == '__main__':

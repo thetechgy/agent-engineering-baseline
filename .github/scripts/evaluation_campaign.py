@@ -344,7 +344,9 @@ def run(root, task, mode, *, reference=None, fixture=None, qualification=None):
                                                runtime=ledger['runtime']['resolved'])
                     if qualification is not None:
                         try:
-                            row['comparison_skill_bundle'] = qualification.observe(trial, definition['skill'], present)
+                            inventory = artifact / 'skill-inventories' / f"{row['position']}.json"
+                            row['comparison_skill_bundle'] = qualification.observe(
+                                trial, definition['skill'], present, inventory)
                         except (ValueError, OSError, KeyError):
                             row['state'] = 'failed'; return 'security_or_identity_drift'
                 return 'unknown_usage' if row['usage']['estimated_usd'] is None else None

@@ -142,5 +142,15 @@ Hosted verification of the corrected gate remains open.
 | Operational effort | The two paths share the same campaign scheduling, evidence and reporting steps. This run supplies no paired hands-on measurements or interruption drills. |
 | Podman onboarding | The comparison reuses the registered Podman case and grader. There is no separately measured onboarding from a Pester-only prototype. Item 8 recorded 17 shared files and 10 runner-coupled changed lines. |
 
-The approved fresh repeat used the only remaining hosted comparison in
-this plan. No paid inference ran. [Original onboarding record](../../.github/evals/reuse-test/EDITS.md).
+The initial comparison and its approved repeat used no paid inference.
+[Original onboarding record](../../.github/evals/reuse-test/EDITS.md).
+
+## Approved inventory follow-up
+
+The separately approved hosted dispatch exercises the 16 existing CLI
+probes across both cases, both skill arms and both dispatch paths. The
+first-attempt job requires empty allocation and preparation inputs. Each
+admitted trial retains the verified workspace and Codex path-and-hash
+inventories, keyed by slot and bound to the trial ledger by SHA-256. The
+inventory check runs after the existing runtime and verifier checks.
+The first missing or mismatched inventory stops later trials.
