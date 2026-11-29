@@ -31,6 +31,15 @@ class RegistryArchiveTests(unittest.TestCase):
                 continue
             projected[stable] = {**{name: item for name, item in value.items() if name != 'runtime_digest'},
                                  'id': stable}
+        # The comparison uses the same reviewed Pester grader and case on the
+        # current scored profile. Only the two explicit diagnostic identities differ.
+        definition = '.github/evals/campaigns/pester-runner-comparison-1720-sol62.json'
+        runtime = '.github/evals/campaigns/codex-1720-scored.json'
+        for mode in ('oracle', 'probe'):
+            current = f'campaign-pester-runner-comparison-1720-sol62-lifecycle-v2-{mode}'
+            prior = projected[f'campaign-pester-return-development-current-controls-v1-1710-sol62-lifecycle-v2-{mode}']
+            projected[current] = dict(prior, id=current, campaign=dict(prior['campaign'], definition=definition),
+                                      runtime=dict(prior['runtime'], cli='0.172.0', codex='0.172.0', profile=runtime))
         self.assertEqual({key: value for key, value in active['profiles'].items() if bindings.reusable(key)}, projected)
         self.assertEqual(active['metrics'], legacy['metrics'])
         self.assertEqual(active['active_profiles'], legacy['active_profiles'])
