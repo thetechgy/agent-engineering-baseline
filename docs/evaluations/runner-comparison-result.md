@@ -1,10 +1,11 @@
 # Evaluation runner comparison result
 
-**Recommendation.** Retain the current campaign runner. The approved
-comparison stopped at preparation. The full APM skill tree conflicts with
-the current runner's capture and prelaunch checks. The comparison needs
-an accepted, identical deployment on both paths before runner differences
-can be measured. [Approved comparison design](runner-comparison-proposal.md).
+**Recommendation.** Retain the current campaign runner. The revised
+credential-free experiment produced matching native grades and public
+decisions on 22 paired Pester and Podman controls. The expanded CLI
+inventory still needs hosted verification, and the experiment leaves
+operator effort and onboarding cost unmeasured.
+[Approved comparison design](runner-comparison-proposal.md).
 
 ## Preparation control
 
@@ -58,7 +59,7 @@ receipt records the exact predicate, input manifests, and observations.
 [Agent launch](../../.github/scripts/codex_pilot_agent.py) ·
 [Capture](../../.github/scripts/evaluation_evidence.py).
 
-## Decision against the agreed criteria
+## Decision at the initial preparation gate
 
 | Criterion | Result |
 | --- | --- |
@@ -66,11 +67,10 @@ receipt records the exact predicate, input manifests, and observations.
 | Effective input received by Codex | Unmeasured for the matched input. The qualification stopped before launch. |
 | Identical grades, failure classes and decision fields | Unmeasured across runners. The observed failures concern preparation and carry no quality score. |
 | Lower operator work and recovery effort | Unmeasured. Timing an incomplete procedure would omit the comparison and report handoff. |
-| Podman onboarding and shared edits | Unmeasured for Harbor. The original onboarding changed 17 shared files, including 10 runner-coupled lines. That is a baseline, not a Harbor measurement. [Item 8 edit log](../../.github/evals/reuse-test/EDITS.md). |
+| Podman onboarding and shared edits | Unmeasured for Harbor. The original onboarding changed 17 shared files, including 10 runner-coupled lines. [Item 8 edit log](../../.github/evals/reuse-test/EDITS.md). |
 
-No paid inference ran. The recommendation applies to the approved
-full-deployment conditions. A runner adoption decision would require
-a separate comparison that first supplies an admissible matched input.
+No paid inference ran. These observations apply to the initial full-deployment conditions.
+The revised projection supplied the matched input used in the follow-up.
 
 ## Revised deployment
 
@@ -92,3 +92,55 @@ comparison profile. The archived source contracts passed, and the
 949,111-byte retained decision report reproduced exactly.
 [First native run](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46211757571) ·
 [Fresh native comparison](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46212784876).
+
+## Hosted results under the revised deployment
+
+The fresh repeat at `16334a4` completed 22 controls per dispatch path in
+53m 01s. All 44 trials cleaned up. The matched ledgers have identical task
+checksums, native grades, reasons, metrics and exception fields. The
+eight public reports reproduced. Within each pair the arm coverage,
+public verdicts, measurement values and availability reasons match.
+
+| Case and mode | Trials per path | Grades per path | Campaign seconds | Harbor Job seconds |
+| --- | ---: | --- | ---: | ---: |
+| Pester case 4 oracle | 10 | 4 passed, 4 failed, 2 invalid | 858.6 | 680.0 |
+| Pester case 4 CLI probe | 4 | 2 passed, 2 failed | 409.3 | 343.7 |
+| Podman case 2 oracle | 4 | 2 passed, 2 failed | 160.3 | 152.8 |
+| Podman case 2 CLI probe | 4 | 2 passed, 2 failed | 302.8 | 229.1 |
+
+The eight diagnostic reports carry incomplete availability, with matching
+reasons in all four pairs. The comparison artifact identifies the actual
+dispatch path through its directory and ledger. Both standalone reports
+within a pair use the same campaign run ID. The fixed execution order
+put the campaign first in every pair and left cache state uncontrolled.
+The elapsed seconds measure the end-to-end runner invocation for that
+case and mode. Both paths still use the campaign scheduler, evidence
+admission and reporting.
+
+The artifact SHA-256 is
+`68c3fb3f82aa5ab00ad8566b1a2744dc7f6804ab9d7bbbeae8dd7366d85803aa`.
+[Hosted run](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46212784876) ·
+[Retained comparison](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46212784876/artifacts/15292505270).
+
+## Evidence required to change runners
+
+The hosted repeat ran before the comparison's CLI inventory check was moved
+into the probe admission path. The check had been in an experiment-only
+branch that these probes cannot reach. The existing scored probe checks
+still ran. A pinned local fixture exercised the campaign entry point
+with substitutes for native launch and grading.
+Both dispatch paths formerly admitted missing or altered inventory receipts.
+The corrected path records the digest for a matching workspace and Codex
+inventory. A missing or altered inventory stops the campaign before the
+next trial. All 22 controls staged again on the corrected revision.
+Hosted verification of the corrected gate remains open.
+
+| Criterion | Result |
+| --- | --- |
+| Shared deployment | All 22 controls staged. The present arm has 13 skills and 57 files. The Pester and Podman absent arms have 54 and 47 files respectively. |
+| Inputs received by the CLI | The expanded inventory remains unverified in hosted evidence. The admission regression and correction were exercised with pinned local fixtures. |
+| Operational effort | The two paths share the same campaign scheduling, evidence and reporting steps. This run supplies no paired hands-on measurements or interruption drills. |
+| Podman onboarding | The comparison reuses the registered Podman case and grader. There is no separately measured onboarding from a Pester-only prototype. Item 8 recorded 17 shared files and 10 runner-coupled changed lines. |
+
+The approved fresh repeat used the only remaining hosted comparison in
+this plan. No paid inference ran. [Original onboarding record](../../.github/evals/reuse-test/EDITS.md).
