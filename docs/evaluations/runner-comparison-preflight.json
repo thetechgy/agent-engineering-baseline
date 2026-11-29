@@ -1,0 +1,114 @@
+{
+  "source_revision": "8b0b17e5c4c8cd5c489a7ef5af7773b84304197b",
+  "apm": "0.39.1",
+  "evaluator": "1.2.1",
+  "harbor": "0.25.0",
+  "python": "3.14.10",
+  "scored_cli_pin": "0.172.0",
+  "credential_free": true,
+  "provider_requests": 0,
+  "native_agent_launches": 0,
+  "fresh_dependency_pins_equal_to_main": true,
+  "ordinary_podman_staged_tasks": 4,
+  "capture_member_limit_bytes": 8388608,
+  "deployment": {
+    "tracked": {
+      "skills": 13,
+      "files": 55,
+      "evals_directories": [
+        "podman/evals"
+      ],
+      "over_capture_limit": [],
+      "manifest_sha256": "9505f95b843b24fd62525f9b44e93cd2b1d7d67148754cd1a31e8d208a1b2125"
+    },
+    "fresh": {
+      "skills": 13,
+      "files": 61,
+      "evals_directories": [
+        "podman/evals"
+      ],
+      "over_capture_limit": [
+        "msgraph/references/graph-api-index.db",
+        "msgraph/references/graph-api-index.json"
+      ],
+      "manifest_sha256": "6c5b0e67138208b224694e34a57d73fb21691b17c2c2f52340e4c82f5305198d"
+    }
+  },
+  "prelaunch_predicate": "test -z \"$(find /workspace/skills -type d -name evals -print -quit)\"",
+  "observations": [
+    {
+      "case": "podman-002",
+      "source": "ordinary",
+      "arm": "with_skill",
+      "trajectory_preflight_exit": 0,
+      "capture": "accepted"
+    },
+    {
+      "case": "podman-002",
+      "source": "ordinary",
+      "arm": "without_skill",
+      "trajectory_preflight_exit": 0,
+      "capture": "accepted"
+    },
+    {
+      "case": "pester-004",
+      "source": "tracked",
+      "arm": "with_skill",
+      "trajectory_preflight_exit": 1,
+      "files": 55
+    },
+    {
+      "case": "pester-004",
+      "source": "tracked",
+      "arm": "without_skill",
+      "trajectory_preflight_exit": 1,
+      "files": 52
+    },
+    {
+      "case": "podman-002",
+      "source": "tracked",
+      "arm": "with_skill",
+      "trajectory_preflight_exit": 1,
+      "files": 55,
+      "capture": "Task skill deployment drift"
+    },
+    {
+      "case": "podman-002",
+      "source": "tracked",
+      "arm": "without_skill",
+      "trajectory_preflight_exit": 0,
+      "files": 41,
+      "capture": "accepted"
+    },
+    {
+      "case": "pester-004",
+      "source": "fresh",
+      "arm": "with_skill",
+      "trajectory_preflight_exit": 1,
+      "files": 61
+    },
+    {
+      "case": "pester-004",
+      "source": "fresh",
+      "arm": "without_skill",
+      "trajectory_preflight_exit": 1,
+      "files": 58
+    },
+    {
+      "case": "podman-002",
+      "source": "fresh",
+      "arm": "with_skill",
+      "trajectory_preflight_exit": 1,
+      "files": 61,
+      "capture": "Special, hard-linked or oversized input"
+    },
+    {
+      "case": "podman-002",
+      "source": "fresh",
+      "arm": "without_skill",
+      "trajectory_preflight_exit": 0,
+      "files": 47,
+      "capture": "Special, hard-linked or oversized input"
+    }
+  ]
+}

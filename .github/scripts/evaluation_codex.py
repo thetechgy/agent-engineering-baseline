@@ -217,6 +217,7 @@ if getattr(PilotCodex, 'options_model', None) is not None:
         present: bool = False
         live: bool = False
         launch_context: dict | None = None
+        compare_skill_bundle: bool = False
         deadline_fixture: Literal['emitted', 'empty', 'secondary', 'cancelled'] | None = None
 
 
@@ -225,7 +226,8 @@ class CampaignCodex(PilotCodex):
         options_model = CampaignCodexOptions
     retain_submission = True
 
-    def __init__(self, *args, campaign_definition, control, present, live=False, deadline_fixture=None, launch_context=None, **kwargs):
+    def __init__(self, *args, campaign_definition, control, present, live=False, deadline_fixture=None,
+                 launch_context=None, compare_skill_bundle=False, **kwargs):
         from evaluation_tasks import load
         self.task = load(ROOT / campaign_definition)
         self.observation_fixture = self.task.diagnostic_observation and not live
@@ -237,6 +239,9 @@ class CampaignCodex(PilotCodex):
         self.skill = self.task.definition['skill']
         self.output = '/workspace/output/' + self.task.output
         self.live = live
+        require(type(compare_skill_bundle) is bool and not (live and compare_skill_bundle),
+                'Live skill bundle comparison refused')
+        self.compare_skill_bundle = compare_skill_bundle
         if deadline_fixture is not None:
             require(not live and os.environ.get('AEB_PILOT_PROBE') == '1'
                     and deadline_fixture in ('emitted', 'empty', 'secondary', 'cancelled'), 'Live deadline fixture refused')
@@ -349,6 +354,8 @@ class CampaignCodex(PilotCodex):
             return self.task.probe_commands(control, payload, self.expected_present)
         read = ['cat /home/agent/.agents/skills/' + self.skill + '/SKILL.md'] if self.expected_present else []
         commands = ['python3 /opt/pilot/codex_pilot_probe.py ' + self.skill, *read]
+        if getattr(self, 'compare_skill_bundle', False):
+            commands.insert(0, 'python3 -I /opt/aeb-runner-comparison/observe.py')
         if not self.task.native_file_edit_probe:
             return [*commands, *self.task.probe_commands(control, payload, self.expected_present)]
         return [*commands, *native_file_edit_operations(self.output, base64.b64decode(payload).decode())]

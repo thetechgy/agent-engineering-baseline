@@ -36,7 +36,9 @@ def no_credentials():
     core.require(not any(os.environ.get(k) for k in ('OPENAI_API_KEY','ANTHROPIC_API_KEY','NVIDIA_API_KEY','COPILOT_GITHUB_TOKEN')), 'Credential-free campaign received credentials')
 
 
-def stage(root, task, mode):
+def stage(root, task, mode, *, qualification=None):
+    core.require(qualification is None or mode in ('oracle', 'probe'),
+                 'Runner comparison is credential-free qualification only')
     from skillevaluator.tier3.harbor.adapter import stage_native_harbor_tasks
     selected_runtime = read_profile(ROOT / task.definition['runtime_profile'])
     runtime = selected_runtime['resolved']; adapter = runtime_adapter.adapter_for(selected_runtime)
@@ -57,6 +59,8 @@ def stage(root, task, mode):
         for path in native:
             task.configure(path, task.cases(mode)[path.name], mode, present)
             adapter.prepare_task(path, mode, runtime)
+            if qualification is not None:
+                qualification.prepare_task(path, task.definition['skill'], present)
             actual = path / 'environment/skills' / task.definition['skill']
             core.require(adapter.manifest(actual) == adapter.manifest(deployed) if present else not actual.exists(), 'Matched APM/native deployment drift')
         tasks[variant['id']] = {path.name:path for path in native}
@@ -189,10 +193,12 @@ def preserve_interruption(task, record, field):
         primary.add_note(f"{field}: {type(error).__name__}")
 
 
-def run(root, task, mode, *, reference=None, fixture=None):
+def run(root, task, mode, *, reference=None, fixture=None, qualification=None):
     from harbor.models.task.task import Task
     from qualify_evaluator_candidate import run_native
     from evaluation_campaign_protocol import stop_reason
+    core.require(qualification is None or mode in ('oracle', 'probe'),
+                 'Runner comparison is credential-free qualification only')
     if mode != 'live': no_credentials()
     # Hold the future key only in this parent; staging, git, Docker observations,
     # accounting and report collection never inherit it.
@@ -254,7 +260,10 @@ def run(root, task, mode, *, reference=None, fixture=None):
     try:
         held = {k:os.environ.pop(k) for k in ('OPENAI_API_KEY','ANTHROPIC_API_KEY','NVIDIA_API_KEY') if k in os.environ}
         try:
-            bundle, tasks, captured, extra = stage(root, task, mode)
+            if qualification is None:
+                bundle, tasks, captured, extra = stage(root, task, mode)
+            else:
+                bundle, tasks, captured, extra = stage(root, task, mode, qualification=qualification)
             if experiment:
                 from evaluation_campaign_protocol import check
                 check(reference, artifact, task, qualified=mode == 'live')
@@ -275,13 +284,20 @@ def run(root, task, mode, *, reference=None, fixture=None):
             core.require(not trial.exists(), 'Duplicate native attempt refused')
             config, env = construct_launch(root, task, mode, native, present, trial_name, job, extra,
                 control=task.cases(mode)[row['case']], fixture=fixture, row=row, live_key=live_key)
+            if qualification is not None and mode == 'probe':
+                config.agent.kwargs['compare_skill_bundle'] = True
             path = root / 'launches' / (str(row['position']) + '.json')
             reports.write_json(path, json.loads(config.model_dump_json()))
             row.update(config_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), task_checksum=Task(native).checksum, native_trial=trial.relative_to(root).as_posix()); save()
             started = time.monotonic()
             try:
                 with path.with_suffix('.log').open('w') as log:
-                    code = run_native([str(Path(sys.executable).parent / 'harbor'), 'trials','start','--config',str(path)], env=env, log=log, timeout=1200)
+                    harbor = str(Path(sys.executable).parent / 'harbor')
+                    if qualification is None or not qualification.direct:
+                        code = run_native([harbor, 'trials','start','--config',str(path)], env=env, log=log, timeout=1200)
+                    else:
+                        code, trial = qualification.run_job(harbor, config, path, trial, env, log)
+                        row['native_trial'] = trial.relative_to(root).as_posix()
             finally:
                 from skillevaluator.utils.redaction import redact_sensitive_text
                 with preserve_interruption(task, row, 'launch_log_retention_failure'):
@@ -326,6 +342,13 @@ def run(root, task, mode, *, reference=None, fixture=None):
                 if mode == 'probe':
                     adapter.native_observation(trial, native, present, row, rows, task=task,
                                                runtime=ledger['runtime']['resolved'])
+                    if qualification is not None:
+                        try:
+                            inventory = artifact / 'skill-inventories' / f"{row['position']}.json"
+                            row['comparison_skill_bundle'] = qualification.observe(
+                                trial, definition['skill'], present, inventory)
+                        except (ValueError, OSError, KeyError):
+                            row['state'] = 'failed'; return 'security_or_identity_drift'
                 return 'unknown_usage' if row['usage']['estimated_usd'] is None else None
             reason = stop_reason(row)
             if not reason:

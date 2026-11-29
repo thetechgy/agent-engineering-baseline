@@ -38,11 +38,23 @@ class RetainedCampaign(unittest.TestCase):
         self.assertEqual(task.cases('replay'),{'pester-004':'retained'})
         self.assertEqual(task.definition['attempt_limit'],1)
         self.assertNotIn('protocol',task.definition)
-        profile,_,_=evidence.custom_contract(task.definition['skill'],purpose=purpose)
+        from evaluation_archive import archive_index
+        from evaluation_identity import REPLAY_ADAPTER, execution_binding
+
+        profile,_,contract=evidence.custom_contract(task.definition['skill'],purpose=purpose)
         self.assertTrue(evidence.oracle_purpose(purpose))
-        meta=replay.campaign_retrospective(profile,adapter_revision='a'*40)
-        self.assertEqual(meta['corrected_adapter_sha256'],
-            evidence.digest_bytes((ROOT/'.github/scripts/evaluation_codex.py').read_bytes()))
+        index = archive_index(ROOT)
+        archived = evidence.historical_blob(ROOT, f"{index['revision']}:{REPLAY_ADAPTER}")
+        meta = replay.campaign_retrospective(profile, adapter_revision=index['revision'])
+        self.assertEqual(meta['corrected_adapter_sha256'], evidence.digest_bytes(archived))
+        self.assertEqual(meta['corrected_adapter_sha256'], index['source_inputs']['runtime/evaluation_codex.py'])
+
+        current = copy.deepcopy(profile)
+        binding = execution_binding(ROOT, current, purpose, contract)
+        evidence.bind_custom_profile(current, binding)
+        active = replay.campaign_retrospective(current, adapter_revision=binding['revision'])
+        self.assertEqual(active['corrected_adapter_sha256'], evidence.digest_bytes((ROOT / REPLAY_ADAPTER).read_bytes()))
+        replay.validate_campaign_retrospective(active, current)
         self.assertEqual(set(meta['submission_digests']),{'with_skill'})
         self.assertIs(meta['new_inference'],False)
         replay.validate_campaign_retrospective(meta,profile)
