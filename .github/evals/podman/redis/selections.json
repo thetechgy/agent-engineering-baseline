@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "campaigns": {
+    "podman-redis-controls-v1-1720-sol62": {
+      "definition": ".github/evals/podman/redis/qualification.json",
+      "controls": [
+        ".github/evals/podman/redis/qualification.json"
+      ],
+      "producers": []
+    }
+  }
+}

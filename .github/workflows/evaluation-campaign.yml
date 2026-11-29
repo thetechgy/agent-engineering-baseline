@@ -13,11 +13,13 @@ on:
           - case-observation
           - gh-runtime-090-v1-sol62
           - gh-task-permission-v2-sol62
+          - gh-014-current-v1-1720-sol62
           - judge-calibration-090-v1-sol62
           - pester-return-development-current-v1-sol62
           - pester-return-development-current-v1-1710-sol62
           - podman-storage-v1-1710-sol62
           - podman-storage-current-v1-1720-sol62
+          - podman-redis-controls-v1-1720-sol62
           - pester-return-development-candidate-v1-sol62
           - pester-return-transfer-current-v3-sol62
           - pester-return-transfer-candidate-v3-sol62
@@ -42,7 +44,7 @@ env:
   OBSERVATION_SKILL: ${{ inputs.skill }}
   OBSERVATION_CASE: ${{ inputs.case }}
   CAMPAIGN_ID: ${{ inputs.campaign || 'boolean-effectiveness-v1-sol62' }}
-  CAMPAIGN_UV_VERSION: ${{ inputs.campaign == 'podman-storage-current-v1-1720-sol62' && '0.13.10' || '0.13.9' }}
+  CAMPAIGN_UV_VERSION: ${{ (inputs.campaign == 'podman-storage-current-v1-1720-sol62' || inputs.campaign == 'gh-014-current-v1-1720-sol62' || inputs.campaign == 'podman-redis-controls-v1-1720-sol62') && '0.13.10' || '0.13.9' }}
   CAMPAIGN_SETUP: ${{ inputs.campaign == 'judge-calibration-090-v1-sol62' && 'candidate-accounting' || (inputs.campaign == 'case-observation-1691' || inputs.campaign == 'case-observation' || inputs.campaign == 'gh-runtime-090-v1-sol62' || inputs.campaign == 'gh-task-permission-v2-sol62') && 'candidate-next' || 'candidate-current' }}
 concurrency:
   group: reusable-evaluation-${{ inputs.allocation != '' && format('live-{0}', github.ref) || format('diagnostic-{0}', github.run_id) }}
@@ -80,7 +82,7 @@ jobs:
             echo "APM_EXECUTABLE=$RUNNER_TEMP/apm/bin/apm" >> "$GITHUB_ENV"
           fi
       - name: Qualify actual authentication CLI before other tests
-        if: inputs.campaign != 'podman-storage-v1-1710-sol62'
+        if: inputs.campaign != 'podman-storage-v1-1710-sol62' && inputs.campaign != 'podman-redis-controls-v1-1720-sol62'
         run: |
           "$SKILL_AUTHENTICATION_PYTHON" -B .github/scripts/campaign_authentication_qualification.py \
             --campaign "$CAMPAIGN_ID" --output "$RUNNER_TEMP/authentication-qualification"
@@ -105,10 +107,10 @@ jobs:
             --campaign "$CAMPAIGN_ID" \
             --output "$RUNNER_TEMP/reusable-evaluation"
       - name: Acquire fresh verified Compose configuration for the experiment phase
-        if: inputs.campaign != 'judge-calibration-090-v1-sol62' && inputs.campaign != 'podman-storage-v1-1710-sol62'
+        if: inputs.campaign != 'judge-calibration-090-v1-sol62' && inputs.campaign != 'podman-storage-v1-1710-sol62' && inputs.campaign != 'podman-redis-controls-v1-1720-sol62'
         run: bash .github/scripts/setup-compose.sh
       - name: Qualify the selected protocol through the same execution loop
-        if: inputs.campaign != 'podman-storage-v1-1710-sol62'
+        if: inputs.campaign != 'podman-storage-v1-1710-sol62' && inputs.campaign != 'podman-redis-controls-v1-1720-sol62'
         timeout-minutes: 55
         run: |
           "$SKILL_CURRENT_PYTHON" -B .github/scripts/evaluation_campaign_selection.py prepare \
@@ -190,7 +192,7 @@ jobs:
   consume:
     name: Consume exact experiment preparation without credentials
     needs: qualify
-    if: inputs.campaign != 'podman-storage-v1-1710-sol62'
+    if: inputs.campaign != 'podman-storage-v1-1710-sol62' && inputs.campaign != 'podman-redis-controls-v1-1720-sol62'
     permissions:
       contents: read
     runs-on: ubuntu-latest

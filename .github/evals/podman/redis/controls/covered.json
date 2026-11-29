@@ -1,0 +1,5 @@
+{
+  "redis.container": "[Unit]\nDescription=Private Redis\n\n[Container]\nImage=docker.io/library/redis:8\nNetwork=redis.network\nVolume=redis-data.volume:/data\nHealthCmd=redis-cli ping\nNotify=healthy\nExec=redis-server --appendonly yes\n\n[Service]\nRestart=on-failure\n\n[Install]\nWantedBy=default.target\n",
+  "redis.network": "[Network]\nDriver=bridge\nInternal=true\n",
+  "redis-data.volume": "[Volume]\n"
+}

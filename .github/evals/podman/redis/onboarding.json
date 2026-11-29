@@ -1,0 +1,6 @@
+{
+  "adapter": "podman-redis",
+  "class": "PodmanRedis",
+  "dataset": "eval.json",
+  "source_fixtures": ["evals.json"]
+}

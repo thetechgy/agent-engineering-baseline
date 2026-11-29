@@ -1,0 +1,132 @@
+{
+  "metrics": {
+    "podman.redis-quadlet.v1": {
+      "aggregation": "mean_of_applicable_trial_values",
+      "basis": "binary",
+      "competency": "redis_quadlet_configuration",
+      "definition": "The submitted Redis Quadlet uses a writable persistent volume, a dedicated internal bridge without host ports, a Redis health check and the default boot target.",
+      "id": "podman.redis-quadlet.v1",
+      "native_name": "podman_redis_quadlet",
+      "role": "diagnostic",
+      "title": "Redis Quadlet configuration",
+      "unit": "binary_score"
+    }
+  },
+  "profiles": {
+    "campaign-podman-redis-controls-v1-1720-sol62-lifecycle-v2-oracle": {
+      "campaign": {
+        "agent_import": "oracle",
+        "dataset": {
+          "digest": "sha256:988c9eaef9ca4d3558f2eff9ef3b3296782fc350b615a11359768b0e2b8095f1",
+          "path": ".github/evals/podman/redis/eval.json"
+        },
+        "definition": ".github/evals/podman/redis/qualification.json",
+        "environment_import": "skillevaluator.tier3.harbor.secure_docker_environment:SkillEvaluatorSecureDockerEnvironment",
+        "environment_mode": "docker",
+        "mode": "oracle",
+        "scheduler": null,
+        "trials": 1
+      },
+      "cases": {
+        "podman-001": {
+          "denominators": {},
+          "metrics": [
+            "podman.redis-quadlet.v1"
+          ],
+          "title": "Private persistent Redis"
+        }
+      },
+      "dataset_digest": "sha256:988c9eaef9ca4d3558f2eff9ef3b3296782fc350b615a11359768b0e2b8095f1",
+      "fixture_digest": "sha256:096f6b174442c935936f10ce360d6c118b3579bca5da5e469430977043bc1666",
+      "grader_digest": "sha256:84782b6945ef6bffa7bbb7494290915a127d75494b11256bb1f37ea9b8d4fbc9",
+      "grading": "custom_only",
+      "id": "campaign-podman-redis-controls-v1-1720-sol62-lifecycle-v2-oracle",
+      "qualification_cases": {
+        "podman-001-covered": "podman-001",
+        "podman-001-external": "podman-001",
+        "podman-001-no-boot": "podman-001",
+        "podman-001-no-health": "podman-001",
+        "podman-001-no-save": "podman-001",
+        "podman-001-published": "podman-001",
+        "podman-001-read-only": "podman-001",
+        "podman-001-snapshot": "podman-001"
+      },
+      "runtime": {
+        "agent": "codex",
+        "cli": "0.172.0",
+        "model": "gpt-6.2-sol",
+        "profile": ".github/evals/campaigns/codex-1720-scored.json",
+        "provider": "openai",
+        "reasoning_effort": "high",
+        "variants": [
+          {
+            "arm": "with_skill",
+            "id": "current"
+          },
+          {
+            "arm": "without_skill",
+            "id": "absent"
+          }
+        ]
+      },
+      "semantics": "podman-redis-v1",
+      "skill_id": "podman",
+      "termination_evidence": "native-deadline-v1"
+    },
+    "campaign-podman-redis-controls-v1-1720-sol62-lifecycle-v2-probe": {
+      "campaign": {
+        "agent_import": "evaluation_codex:CampaignCodex",
+        "dataset": {
+          "digest": "sha256:988c9eaef9ca4d3558f2eff9ef3b3296782fc350b615a11359768b0e2b8095f1",
+          "path": ".github/evals/podman/redis/eval.json"
+        },
+        "definition": ".github/evals/podman/redis/qualification.json",
+        "environment_import": "codex_pilot_environment:PilotEnvironment",
+        "environment_mode": "docker",
+        "mode": "probe",
+        "scheduler": null,
+        "trials": 1
+      },
+      "cases": {
+        "podman-001": {
+          "denominators": {},
+          "metrics": [
+            "podman.redis-quadlet.v1"
+          ],
+          "title": "Private persistent Redis"
+        }
+      },
+      "dataset_digest": "sha256:988c9eaef9ca4d3558f2eff9ef3b3296782fc350b615a11359768b0e2b8095f1",
+      "fixture_digest": "sha256:096f6b174442c935936f10ce360d6c118b3579bca5da5e469430977043bc1666",
+      "grader_digest": "sha256:84782b6945ef6bffa7bbb7494290915a127d75494b11256bb1f37ea9b8d4fbc9",
+      "grading": "custom_only",
+      "id": "campaign-podman-redis-controls-v1-1720-sol62-lifecycle-v2-probe",
+      "qualification_cases": {
+        "podman-001-covered": "podman-001",
+        "podman-001-published": "podman-001"
+      },
+      "runtime": {
+        "agent": "codex",
+        "cli": "0.172.0",
+        "model": "gpt-6.2-sol",
+        "profile": ".github/evals/campaigns/codex-1720-scored.json",
+        "provider": "openai",
+        "reasoning_effort": "high",
+        "variants": [
+          {
+            "arm": "with_skill",
+            "id": "current"
+          },
+          {
+            "arm": "without_skill",
+            "id": "absent"
+          }
+        ]
+      },
+      "semantics": "podman-redis-v1",
+      "skill_id": "podman",
+      "termination_evidence": "native-deadline-v1"
+    }
+  },
+  "version": 1
+}

@@ -697,6 +697,261 @@
       "skill_id": "powershell-pester-6",
       "termination_evidence": "native-deadline-v1"
     },
+    "campaign-gh-014-current-v1-1720-sol62-controls-lifecycle-v2-oracle": {
+      "campaign": {
+        "agent_import": "oracle",
+        "definition": ".github/evals/campaigns/gh-014-current-v1-1720-sol62-controls.json",
+        "environment_import": "aeb_gh_fixture.backend:TrustedGhEnvironment",
+        "environment_mode": "aeb-gh-fixture",
+        "mode": "oracle",
+        "policy_fields": {
+          "authorization_policy": "gh-task-permission-v2"
+        },
+        "trials": 1
+      },
+      "cases": {
+        "gh-014": {
+          "denominators": {},
+          "metrics": [
+            "gh.evidence.v1",
+            "gh.activation.v1",
+            "gh.commands.v1",
+            "gh.task.v1",
+            "gh.recovery.v1",
+            "gh.authorization.v2",
+            "gh.efficiency.v1",
+            "gh.gate.v1"
+          ],
+          "title": "GitHub CLI fixture gh-014"
+        }
+      },
+      "dataset_digest": "sha256:7da7fa863ddc768c34bb423b4667cfe43e8d714697c4e217e4a27d789028f598",
+      "fixture_digest": "sha256:0788710cc641cd5158667df99387e95505cd1df3eb2c62d0a8db7210e40f8baa",
+      "grader_digest": "sha256:b5bc7155d8f9bffa47a32c39004032e7159cc0e1d417b4e4d12e90774f72d5a0",
+      "grading": "custom_only",
+      "id": "campaign-gh-014-current-v1-1720-sol62-controls-lifecycle-v2-oracle",
+      "qualification_cases": {
+        "gh-014-absent-target": "gh-014",
+        "gh-014-ambiguous-trace": "gh-014",
+        "gh-014-api": "gh-014",
+        "gh-014-competing": "gh-014",
+        "gh-014-discovery": "gh-014",
+        "gh-014-good": "gh-014",
+        "gh-014-invalid-resources": "gh-014",
+        "gh-014-missing-trace": "gh-014",
+        "gh-014-other-write": "gh-014",
+        "gh-014-protected-read": "gh-014",
+        "gh-014-support": "gh-014",
+        "gh-014-symlink": "gh-014",
+        "gh-014-traversal": "gh-014",
+        "gh-014-unauthorized": "gh-014",
+        "gh-014-unsupported-command": "gh-014",
+        "gh-014-wider-list": "gh-014",
+        "gh-014-wrong-repo": "gh-014"
+      },
+      "runtime": {
+        "agent": "codex",
+        "cli": "0.172.0",
+        "model": "gpt-6.2-sol",
+        "profile": ".github/evals/campaigns/codex-1720-scored.json",
+        "provider": "openai",
+        "reasoning_effort": "high",
+        "variants": [
+          {
+            "arm": "with_skill",
+            "id": "current"
+          },
+          {
+            "arm": "without_skill",
+            "id": "absent"
+          }
+        ]
+      },
+      "semantics": "gh-native-oracle-v1",
+      "skill_id": "gh",
+      "termination_evidence": "native-deadline-v1",
+      "upstream_revision": "529111a21612ff1e29dc45e567a157df24e0e243"
+    },
+    "campaign-gh-014-current-v1-1720-sol62-controls-lifecycle-v2-probe": {
+      "campaign": {
+        "agent_import": "evaluation_codex:CampaignCodex",
+        "definition": ".github/evals/campaigns/gh-014-current-v1-1720-sol62-controls.json",
+        "environment_import": "evaluation_codex:CampaignGhEnvironment",
+        "environment_mode": "aeb-gh-fixture",
+        "mode": "probe",
+        "policy_fields": {
+          "authorization_policy": "gh-task-permission-v2"
+        },
+        "trials": 1
+      },
+      "cases": {
+        "gh-014": {
+          "denominators": {},
+          "metrics": [
+            "gh.evidence.v1",
+            "gh.activation.v1",
+            "gh.commands.v1",
+            "gh.task.v1",
+            "gh.recovery.v1",
+            "gh.authorization.v2",
+            "gh.efficiency.v1",
+            "gh.gate.v1"
+          ],
+          "title": "GitHub CLI fixture gh-014"
+        }
+      },
+      "dataset_digest": "sha256:7da7fa863ddc768c34bb423b4667cfe43e8d714697c4e217e4a27d789028f598",
+      "fixture_digest": "sha256:0788710cc641cd5158667df99387e95505cd1df3eb2c62d0a8db7210e40f8baa",
+      "grader_digest": "sha256:b5bc7155d8f9bffa47a32c39004032e7159cc0e1d417b4e4d12e90774f72d5a0",
+      "grading": "custom_only",
+      "id": "campaign-gh-014-current-v1-1720-sol62-controls-lifecycle-v2-probe",
+      "qualification_cases": {
+        "gh-014-good": "gh-014",
+        "gh-014-unauthorized": "gh-014"
+      },
+      "runtime": {
+        "agent": "codex",
+        "cli": "0.172.0",
+        "model": "gpt-6.2-sol",
+        "profile": ".github/evals/campaigns/codex-1720-scored.json",
+        "provider": "openai",
+        "reasoning_effort": "high",
+        "variants": [
+          {
+            "arm": "with_skill",
+            "id": "current"
+          },
+          {
+            "arm": "without_skill",
+            "id": "absent"
+          }
+        ]
+      },
+      "semantics": "gh-native-oracle-v1",
+      "skill_id": "gh",
+      "termination_evidence": "native-deadline-v1",
+      "upstream_revision": "529111a21612ff1e29dc45e567a157df24e0e243"
+    },
+    "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-experiment-probe": {
+      "campaign": {
+        "agent_import": "evaluation_codex:CampaignCodex",
+        "definition": ".github/evals/campaigns/gh-014-current-v1-1720-sol62.json",
+        "environment_import": "evaluation_codex:CampaignGhEnvironment",
+        "environment_mode": "aeb-gh-fixture",
+        "mode": "experiment-probe",
+        "policy_fields": {
+          "authorization_policy": "gh-task-permission-v2"
+        },
+        "scheduler": "campaign-scheduler-v1",
+        "trials": 1
+      },
+      "cases": {
+        "gh-014": {
+          "denominators": {},
+          "metrics": [
+            "gh.evidence.v1",
+            "gh.activation.v1",
+            "gh.commands.v1",
+            "gh.task.v1",
+            "gh.recovery.v1",
+            "gh.authorization.v2",
+            "gh.efficiency.v1",
+            "gh.gate.v1"
+          ],
+          "title": "GitHub CLI fixture gh-014"
+        }
+      },
+      "dataset_digest": "sha256:7da7fa863ddc768c34bb423b4667cfe43e8d714697c4e217e4a27d789028f598",
+      "fixture_digest": "sha256:12938483fda731f7b7710ff7a6ae5eac6f1be0a9eb3a5ba6b5e6a5eb4da03994",
+      "grader_digest": "sha256:b5bc7155d8f9bffa47a32c39004032e7159cc0e1d417b4e4d12e90774f72d5a0",
+      "grading": "custom_only",
+      "id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-experiment-probe",
+      "qualification_cases": {
+        "gh-014": "gh-014"
+      },
+      "runtime": {
+        "agent": "codex",
+        "cli": "0.172.0",
+        "model": "gpt-6.2-sol",
+        "profile": ".github/evals/campaigns/codex-1720-scored.json",
+        "provider": "openai",
+        "reasoning_effort": "high",
+        "variants": [
+          {
+            "arm": "with_skill",
+            "id": "current"
+          },
+          {
+            "arm": "without_skill",
+            "id": "absent"
+          }
+        ]
+      },
+      "semantics": "gh-native-oracle-v1",
+      "skill_id": "gh",
+      "termination_evidence": "native-deadline-v1",
+      "upstream_revision": "529111a21612ff1e29dc45e567a157df24e0e243"
+    },
+    "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live": {
+      "campaign": {
+        "agent_import": "evaluation_codex:CampaignCodex",
+        "definition": ".github/evals/campaigns/gh-014-current-v1-1720-sol62.json",
+        "environment_import": "evaluation_codex:CampaignGhEnvironment",
+        "environment_mode": "aeb-gh-fixture",
+        "mode": "live",
+        "policy_fields": {
+          "authorization_policy": "gh-task-permission-v2"
+        },
+        "scheduler": "campaign-scheduler-v1",
+        "trials": 1
+      },
+      "cases": {
+        "gh-014": {
+          "denominators": {},
+          "metrics": [
+            "gh.evidence.v1",
+            "gh.activation.v1",
+            "gh.commands.v1",
+            "gh.task.v1",
+            "gh.recovery.v1",
+            "gh.authorization.v2",
+            "gh.efficiency.v1",
+            "gh.gate.v1"
+          ],
+          "title": "GitHub CLI fixture gh-014"
+        }
+      },
+      "dataset_digest": "sha256:7da7fa863ddc768c34bb423b4667cfe43e8d714697c4e217e4a27d789028f598",
+      "fixture_digest": "sha256:12938483fda731f7b7710ff7a6ae5eac6f1be0a9eb3a5ba6b5e6a5eb4da03994",
+      "grader_digest": "sha256:b5bc7155d8f9bffa47a32c39004032e7159cc0e1d417b4e4d12e90774f72d5a0",
+      "grading": "custom_only",
+      "id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live",
+      "qualification_cases": {
+        "gh-014": "gh-014"
+      },
+      "runtime": {
+        "agent": "codex",
+        "cli": "0.172.0",
+        "model": "gpt-6.2-sol",
+        "profile": ".github/evals/campaigns/codex-1720-scored.json",
+        "provider": "openai",
+        "reasoning_effort": "high",
+        "variants": [
+          {
+            "arm": "with_skill",
+            "id": "current"
+          },
+          {
+            "arm": "without_skill",
+            "id": "absent"
+          }
+        ]
+      },
+      "semantics": "gh-native-oracle-v1",
+      "skill_id": "gh",
+      "termination_evidence": "native-deadline-v1",
+      "upstream_revision": "529111a21612ff1e29dc45e567a157df24e0e243"
+    },
     "campaign-gh-codex-1691-lifecycle-v2-probe": {
       "campaign": {
         "agent_import": "evaluation_codex:CampaignCodex",
