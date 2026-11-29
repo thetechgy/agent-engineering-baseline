@@ -812,11 +812,14 @@ def benchmark_artifacts(workspace, root, name, destination):
     )
     carrier = 'codex'
     campaign_profile = None
+    campaign_family = None
     if (root / 'custom-metric-capture.json').exists():
         import skill_evidence as evidence
         candidate_capture = read_json(root / 'custom-metric-capture.json')
         if evidence.campaign_purpose(candidate_capture.get('purpose')):
+            from evaluation_evidence import registered_family
             campaign_profile, _ = evidence.validate_custom_capture(candidate_capture, name, workspace)
+            campaign_family = registered_family(campaign_profile, workspace)
             carrier = evidence.custom_carrier(campaign_profile)
             evidence.token(carrier)
     registered_cases = set()
@@ -881,11 +884,15 @@ def benchmark_artifacts(workspace, root, name, destination):
                 require('PESTER_VERIFIER_ONLY_' not in json.dumps(value), 'Protected verifier input in diagnostic artifact')
             original = value
             value = redact_sensitive_data(value)
+            comparison = (campaign_profile is not None
+                          and campaign_profile['campaign'].get('definition') ==
+                          '.github/evals/campaigns/pester-runner-comparison-1720-sol62.json')
             capture = (relative.as_posix() == 'custom-metric-capture.json'
-                       and (released_diagnostic or campaign_profile is not None
+                       and (released_diagnostic or campaign_family is not None or comparison
                             or (name == 'gh'
                                 and original.get('producer', {}).get('skillevaluator') in ('0.8.0', '0.9.0')
-                                and original.get('purpose') == 'oracle_qualification')))
+                                and (original.get('purpose') == 'oracle_qualification'
+                                     or campaign_profile is not None))))
             if capture:
                 value = preserve_custom_capture_hashes(original, value, workspace, name)
             if registered_cases:
