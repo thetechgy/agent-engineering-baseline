@@ -90,6 +90,7 @@ jobs:
             ${{ runner.temp }}/runner-comparison/*/*/*/evidence/qualification.json
             ${{ runner.temp }}/runner-comparison/*/*/*/evidence/launch-*.log
             ${{ runner.temp }}/runner-comparison/*/*/*/evidence/public/
+            ${{ runner.temp }}/runner-comparison/*/*/*/evidence/native/custom-metric-capture.json
           if-no-files-found: error
           retention-days: 90
   qualify:
