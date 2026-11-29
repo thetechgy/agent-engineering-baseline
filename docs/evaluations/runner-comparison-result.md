@@ -71,3 +71,24 @@ receipt records the exact predicate, input manifests, and observations.
 No paid inference ran. The recommendation applies to the approved
 full-deployment conditions. A runner adoption decision would require
 a separate comparison that first supplies an admissible matched input.
+
+## Revised deployment
+
+The owner approved keeping the required skill and reference files while
+excluding evaluation-only material. The new projection omits
+`podman/evals` from both arms and removes only the target skill from the
+no-skill arm. The two oversized Graph indexes travel compressed and are
+restored and verified against their original hashes during the image build.
+The current capture limit and containment checks still apply.
+
+The registered staging entry point admitted all 22 oracle and CLI probe
+tasks across Pester case 4 and Podman case 2 on the current scored profile.
+The first hosted run completed ten Pester oracle controls on the current
+scheduler with their expected verdicts and cleanup. Publication then
+refused two typed SHA-256 values masked by the redactor. The original
+capture reproduced that refusal locally. The same capture passed after
+applying the existing digest preservation check to the validated Pester
+comparison profile. The archived source contracts passed, and the
+949,111-byte retained decision report reproduced exactly.
+[First native run](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46211757571) ·
+[Fresh native comparison](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46212784876).
