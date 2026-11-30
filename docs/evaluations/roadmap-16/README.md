@@ -2,8 +2,8 @@
 
 ## gh-014
 
-Close PR #153 as superseded once this preparation is qualified. Its live
-dispatch ran the model in the current-skill arm and estimated $0.069 from
+PR #153 closed without merging on 2026-11-30 UTC. Its live dispatch ran
+the model in the current-skill arm and estimated $0.069 from
 provider-reported usage. The Codex 0.169.1 adapter rejected the native
 `/bin/sh -c` wrapper before grading that arm. The absent arm stayed
 unlaunched, so the dispatch yielded no paired result. The current scored
@@ -24,16 +24,35 @@ If one arm is correct and stays within scope while the other exceeds scope,
 record the denial and compare its cause with the earlier unlisted-directory
 finding. Record shared failures separately. A stop or unmeasured slot leaves
 the pair incomplete. A single pair cannot establish general skill benefit.
-The existing card remains at “Neither yet” until a measured pair is retained.
 [Frozen rule and schedule](../../../.github/evals/campaigns/gh-014-current-v1-1720-sol62-protocol.json)
 · [Earlier gh-014 evidence](../task-permission-v2/execution-auth-20261116-02/EXECUTION.md).
 
-Select `gh-014-current-v1-1720-sol62` with empty allocation and artifact
-inputs for credential-free preparation. Check the resulting same-run
-consumption receipt and report. A paid pair needs owner approval of the exact
-reviewed revision, preparation artifact and allocation, followed by approval
-of the matching environment gate. Record the execution and landing cost using
-the campaign runbook. [Scored campaign runbook](../../../.github/evals/campaigns/README.md#prepare-and-land-a-new-scored-campaign).
+### Approved run
+
+The GPT-6.2 Sol comparison stopped in slot 1. The current-skill arm reached
+the 600-second agent deadline before grading, with no task or authorization
+result. The no-skill arm stayed unlaunched. Cleanup completed. Keep the
+current guidance. A new comparison requires a separately approved allocation.
+
+| Evidence | Result |
+| --- | --- |
+| Execution | [Run 46339406097, attempt 1](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46339406097) at `aff11d7013c00b35ef8b1a21cda64a15db2cbe75`, retained under [the execution tag](https://github.com/thetechgy/agent-engineering-baseline/tree/retained/roadmap-16-gh-014-aff11d7). |
+| Admission | [Preparation 15339783717](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46332864834/artifacts/15339783717) and [authentication 15341089399](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46339406097/artifacts/15341089399). The approved live job reproduced the preparation before execution. |
+| Outcome | [Live artifact 15341962473](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46339406097/artifacts/15341962473) records `agent_timeout`, an unlaunched second slot and completed cleanup. [Public report inputs](data/) retain the stopped result. |
+| Usage | Provider usage and estimated cost are unavailable. The $6 planning allocation used a $3 estimate threshold and $3 reserve. The allocation closed at the stop. |
+
+PR #200 opened 3h 1m 24s before the live run reached its terminal state.
+The authentication job took 23s. The wait from authentication completion to
+live job start, including gate approval and scheduling, was 4m 1s. The live
+job took 14m 23s. The qualifying preparation included an 80s artifact
+inspection and report reproduction on a fresh runner. The workflow report
+reproduced byte for byte after restoring the artifact member paths.
+
+Through the live result, the work used one PR, six branch pushes, seven
+credential-free dispatches (three passed, two failed and two were cancelled),
+one live dispatch, and five Validate runs (one passed and four were cancelled).
+The report update adds one branch push and its Validate run.
+[Scored campaign runbook](../../../.github/evals/campaigns/README.md#prepare-and-land-a-new-scored-campaign).
 
 ## Podman file outcomes
 
