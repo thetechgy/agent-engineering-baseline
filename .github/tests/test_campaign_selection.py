@@ -348,6 +348,7 @@ class SelectionContracts(unittest.TestCase):
             self.assertEqual(probe['if'], "inputs.campaign == 'gh-014-current-v1-1720-sol62'")
             self.assertNotIn('secrets.', str(probe))
             self.assertFalse(probe.get('continue-on-error', False))
+            self.assertTrue(probe['run'].rstrip().endswith('bash .github/scripts/setup-compose.sh'))
             receipt, = [s for s in steps if s.get('name') == 'Retain gh-014 provider connectivity evidence']
             self.assertIn('always()', receipt['if'])
             self.assertTrue(receipt['with']['path'].endswith('/connectivity.json'))

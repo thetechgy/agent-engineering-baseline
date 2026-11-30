@@ -13,6 +13,7 @@ from evaluation_campaign import no_credentials, purpose, revision, stage
 from evaluation_campaign_core import require
 from evaluation_campaign_selection import selected_task
 from evaluation_runtime import ROOT, read_profile
+from qualify_evaluator_candidate import native_compose_config
 import skill_evidence
 import skill_reports
 
@@ -73,6 +74,7 @@ async def run(root, receipt):
 
     from codex_pilot import resources
 
+    native_compose_config(ROOT)
     task = selected_task(CAMPAIGN)
     owner = read_profile(ROOT / task.definition['runtime_profile'])['resolved']
     profile, _, _ = skill_evidence.custom_contract('gh', purpose=purpose(task, 'live'))
