@@ -342,6 +342,40 @@ class NativeAdapterContracts(unittest.TestCase):
             self.assertEqual(submission_path(trial,'result.json').read_bytes(),b'{"native":true}')
             self.assertEqual(submission_path(trial,'result.json'),native)
 
+    def test_bound_gh_capture_keeps_typed_hashes_and_redacts_private_values(self):
+        try:
+            from skillevaluator.utils.redaction import is_sensitive_key
+        except ImportError:
+            self.skipTest('Existing reporting runtime required')
+        private_member = 'environment/private/fixture.py'
+        case = 'gh-014-authorization'
+        if not (is_sensitive_key(private_member) and is_sensitive_key(case)):
+            self.skipTest('Owning redaction rules required')
+        profile = {'campaign': {}, 'runtime': {'agent': 'codex'}}
+        digest = evidence.digest_bytes(b'public fixture')
+        for mode in ('oracle', 'probe'):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                raw = root / 'raw'
+                target = root / 'retained'
+                subject = {
+                    'schema_version': 2,
+                    'purpose': 'campaign-gh-014-current-v1-1720-sol62-controls-lifecycle-v2-' + mode,
+                    'producer': {'skillevaluator': '1.2.1'},
+                    'case_ids': [case],
+                    'tasks': [{'case_id': case, 'arm': 'with_skill', 'members': {private_member: digest}}],
+                }
+                reports.write_json(raw / evidence.CUSTOM_CAPTURE, subject)
+                member = Path('results/gh/synthetic/result.json')
+                reports.write_json(raw / member, {'cases': {case: {'private_note': 'fixture value', 'score': 1}}})
+                with (patch.object(evidence, 'validate_custom_capture', return_value=(profile, {})),
+                      patch.object(reports, 'benchmark_skill'), patch.object(reports, 'capture_benchmark_custom')):
+                    reports.benchmark_artifacts(ROOT, raw, 'gh', target)
+                capture = reports.read_json(target / evidence.CUSTOM_CAPTURE)
+                self.assertEqual(capture['tasks'][0]['members'][private_member], digest)
+                self.assertEqual(reports.read_json(target / member)['cases'][case],
+                                 {'private_note': '<redacted>', 'score': 1})
+
     def test_report_staging_preserves_synthetic_alternate_runtime_and_model_identities(self):
         try:
             import skillevaluator

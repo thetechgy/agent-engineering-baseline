@@ -823,13 +823,18 @@ def benchmark_artifacts(workspace, root, name, destination):
             carrier = evidence.custom_carrier(campaign_profile)
             evidence.token(carrier)
     registered_cases = set()
+    gh_capture = False
     if released and name == "gh":
         from gh_evaluations import dataset
 
         registered_cases = {row["id"] for row in dataset(workspace)}
     elif name == 'gh' and (root / 'custom-metric-capture.json').exists():
         capture = read_json(root / 'custom-metric-capture.json')
-        if (capture.get('purpose') == 'oracle_qualification' or str(capture.get('purpose','')).startswith('campaign-')) and capture.get('producer', {}).get('skillevaluator') in ('0.8.0', '0.9.0'):
+        legacy_gh_capture = (capture.get('producer', {}).get('skillevaluator') in ('0.8.0', '0.9.0')
+                             and (capture.get('purpose') == 'oracle_qualification'
+                                  or str(capture.get('purpose', '')).startswith('campaign-')))
+        gh_capture = legacy_gh_capture or (campaign_profile is not None and capture.get('schema_version') == 2)
+        if gh_capture:
             import skill_evidence as evidence
             evidence.validate_custom_capture(capture, name, workspace)
             registered_cases = set(capture['case_ids'])
@@ -885,11 +890,7 @@ def benchmark_artifacts(workspace, root, name, destination):
             original = value
             value = redact_sensitive_data(value)
             capture = (relative.as_posix() == 'custom-metric-capture.json'
-                       and (released_diagnostic or campaign_family is not None
-                            or (name == 'gh'
-                                and original.get('producer', {}).get('skillevaluator') in ('0.8.0', '0.9.0')
-                                and (original.get('purpose') == 'oracle_qualification'
-                                     or campaign_profile is not None))))
+                       and (released_diagnostic or campaign_family is not None or gh_capture))
             if capture:
                 value = preserve_custom_capture_hashes(original, value, workspace, name)
             if registered_cases:
