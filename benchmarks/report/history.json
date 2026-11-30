@@ -509,2131 +509,6 @@
       "slot": "standard--podman"
     },
     {
-      "admitted_at": "2026-11-20T04:43:18Z",
-      "class": "quality",
-      "execution": {
-        "completed_at": "2026-11-20T04:16:00Z",
-        "started_at": "2026-11-20T04:13:12Z"
-      },
-      "finding_counts": {
-        "critical": 0,
-        "high": 1,
-        "low": 6,
-        "medium": 5
-      },
-      "id": "sha256:20a9c0ff1469e39830f400df6e829bd91064cdc3daafded684445e95875d134e",
-      "numeric_complete": false,
-      "provenance": {
-        "archive_digest": "sha256:907109993fc60da9534e48d9e800f95dba3dd47f831900b55df7570ac299a6f1",
-        "artifact_id": 14600234215,
-        "attempt": 1,
-        "event": "push",
-        "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-        "run_id": 44672910354,
-        "workflow_id": 313370522,
-        "workflow_path": ".github/workflows/validate.yml"
-      },
-      "record": {
-        "arms": [],
-        "availability": {
-          "provenance": "runtime_recorded",
-          "reasons": [],
-          "status": "complete"
-        },
-        "dataset": {
-          "authored_digest": null,
-          "authored_provenance": "unknown",
-          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-          "case_ids": [],
-          "owner": "unknown",
-          "staged_algorithm": null,
-          "staged_digest": null,
-          "staged_provenance": "unknown"
-        },
-        "kind": "static",
-        "metrics": [],
-        "policy": {
-          "attempts": {
-            "maximum": null,
-            "mode": "unknown",
-            "pass_threshold": null,
-            "stop_on_pass": null
-          },
-          "fields": {
-            "authorization_policy": null,
-            "baseline": null,
-            "codex": null,
-            "competing_revision": null,
-            "concurrency": null,
-            "deterministic_gate": null,
-            "docker_compose": null,
-            "environment": null,
-            "evaluator_revision": "b78d14618a694dec84bc9601468f8f711df5cab3",
-            "fixture_boundary": null,
-            "grading": null,
-            "harbor": "0.25.0",
-            "model": null,
-            "provider": null,
-            "python": "3.14.10",
-            "standard_attempts": null,
-            "stop_on_pass": null,
-            "task_build": null,
-            "task_source": null,
-            "timeout_multiplier": null,
-            "upstream_revision": null,
-            "workspace_mode": null
-          },
-          "id": "sha256:089c18fc42c154dfcc2c4628de251cbcec0d796307bc50ed7df4d384acce2961",
-          "judge": {
-            "enabled": false,
-            "model": null,
-            "provider": null
-          },
-          "metric_set": null,
-          "patch_digest": "sha256:ca00768c1c2b054573743707473ed98964ed6bf910ad8bfac5accfd683860da4",
-          "producer_profile": "skillevaluator-0.9.0-offline-v3",
-          "provenance": "runtime_recorded",
-          "published_id": null,
-          "scoring_policy": "skill-evaluator-dimension-mean-v1"
-        },
-        "run_id": null,
-        "scans": [
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:1218cfcecb1f7dca9c67eaf5ff19f1c9009c19aacb29f24be1a4b3db168b2af7"
-            ],
-            "scanner": "catalog-total",
-            "severity_counts": {
-              "critical": 0,
-              "high": 1,
-              "low": 6,
-              "medium": 5
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:52bae1732062b4b57c1907802d804bf2240ca6b2c028e305f25447fbd114a6cc"
-            ],
-            "scanner": "SCHEMA",
-            "severity_counts": {
-              "critical": 0,
-              "high": 1,
-              "low": 0,
-              "medium": 2
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:74e0598aab736f34c08af48fc1cd19bdeb979a0fb202c35e2640377cc9965509"
-            ],
-            "scanner": "VERSION",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:f5836388c80459b4a6a6da99643a25fd7d4cbe1f9f6c8fabece3253f52b73b86"
-            ],
-            "scanner": "SECURITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:b140944ac46549a1b793757856ac26484af815805ae0070caa35e48d000800bd"
-            ],
-            "scanner": "PII",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:19fa49ed85dbfaa41735a9f1920c5c2096249c76bbf4b617212d6f633d93bee1"
-            ],
-            "scanner": "LICENSE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:fc7e4085ab5e9f916782604425d5228e7d048750304199b0826c3083f77b6b55"
-            ],
-            "scanner": "CODE_RISK",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:8f6b89af35eff34490c74026c51e0f0292a6ace03e2eeac28bf110dd3864b561"
-            ],
-            "scanner": "SECRETS",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:a9835a60aab7a7c4d55f7889601e596a134b83515bfa998267a8027ff0c8abd6"
-            ],
-            "scanner": "HYGIENE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:132d8ea4dfe57bb8b2293c0fbeb5c8babb815120c4fde1c239bb1d0ae0575123"
-            ],
-            "scanner": "UNICODE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 1,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:fe352882882d0a44fce6d25b783b79f6bd52cd91dfa81f4b96d9fefebd8cdfc0"
-            ],
-            "scanner": "QUALITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 5,
-              "medium": 3
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:69da60aa11f91775bbdcde4779f32fcaa584812eb21a77c6fa098351ddf94287"
-            ],
-            "scanner": "SCRIPT_LINT",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          }
-        ],
-        "schema_version": 1,
-        "source": {
-          "content": {
-            "algorithm": "sha256-relative-file-manifest-v1",
-            "digest": "sha256:18dab091e9e3b9817af70ce3d968d84939e96ebc8917f8f400ac6a7416905d66",
-            "manifest": [
-              {
-                "digest": "sha256:801cecfd42aeb32f3fd6083d9af08f44c8a5ca48202761533c072a10c06060c9",
-                "member": "SKILL.md"
-              }
-            ],
-            "provenance": "reconstructed_from_declared_revision",
-            "scope": "pinned-agent-visible"
-          },
-          "lineage": null,
-          "owner": "local",
-          "repository": "thetechgy/agent-engineering-baseline",
-          "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-          "skill_id": "powershell-module-engineering",
-          "source_path": ".apm/skills/powershell-module-engineering"
-        }
-      },
-      "record_digest": "sha256:ec5ef55677abfe1ea66580b1c60f4f36b461ef5e9591ba634181429e3f3a1fb9",
-      "record_id": "sha256:5b17931882b5318a6f739a68a803caf3172030e973a88ec901f58e68c60e9034",
-      "slot": "quality"
-    },
-    {
-      "admitted_at": "2026-11-20T04:43:18Z",
-      "class": "quality",
-      "execution": {
-        "completed_at": "2026-11-20T04:16:00Z",
-        "started_at": "2026-11-20T04:13:12Z"
-      },
-      "finding_counts": {
-        "critical": 0,
-        "high": 1,
-        "low": 5,
-        "medium": 8
-      },
-      "id": "sha256:24eb3fd578d43c38de45ae2402bed83a60a1e1f3463abe06bd9cedc86f5de473",
-      "numeric_complete": false,
-      "provenance": {
-        "archive_digest": "sha256:907109993fc60da9534e48d9e800f95dba3dd47f831900b55df7570ac299a6f1",
-        "artifact_id": 14600234215,
-        "attempt": 1,
-        "event": "push",
-        "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-        "run_id": 44672910354,
-        "workflow_id": 313370522,
-        "workflow_path": ".github/workflows/validate.yml"
-      },
-      "record": {
-        "arms": [],
-        "availability": {
-          "provenance": "runtime_recorded",
-          "reasons": [
-            "scan_incomplete"
-          ],
-          "status": "incomplete"
-        },
-        "dataset": {
-          "authored_digest": null,
-          "authored_provenance": "unknown",
-          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-          "case_ids": [],
-          "owner": "unknown",
-          "staged_algorithm": null,
-          "staged_digest": null,
-          "staged_provenance": "unknown"
-        },
-        "kind": "static",
-        "metrics": [],
-        "policy": {
-          "attempts": {
-            "maximum": null,
-            "mode": "unknown",
-            "pass_threshold": null,
-            "stop_on_pass": null
-          },
-          "fields": {
-            "authorization_policy": null,
-            "baseline": null,
-            "codex": null,
-            "competing_revision": null,
-            "concurrency": null,
-            "deterministic_gate": null,
-            "docker_compose": null,
-            "environment": null,
-            "evaluator_revision": "b78d14618a694dec84bc9601468f8f711df5cab3",
-            "fixture_boundary": null,
-            "grading": null,
-            "harbor": "0.25.0",
-            "model": null,
-            "provider": null,
-            "python": "3.14.10",
-            "standard_attempts": null,
-            "stop_on_pass": null,
-            "task_build": null,
-            "task_source": null,
-            "timeout_multiplier": null,
-            "upstream_revision": null,
-            "workspace_mode": null
-          },
-          "id": "sha256:089c18fc42c154dfcc2c4628de251cbcec0d796307bc50ed7df4d384acce2961",
-          "judge": {
-            "enabled": false,
-            "model": null,
-            "provider": null
-          },
-          "metric_set": null,
-          "patch_digest": "sha256:ca00768c1c2b054573743707473ed98964ed6bf910ad8bfac5accfd683860da4",
-          "producer_profile": "skillevaluator-0.9.0-offline-v3",
-          "provenance": "runtime_recorded",
-          "published_id": null,
-          "scoring_policy": "skill-evaluator-dimension-mean-v1"
-        },
-        "run_id": null,
-        "scans": [
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:05f671ea8538e0eaeb9ccac5969b8bc4c3410b795d6515942b355df50f7e0186"
-            ],
-            "scanner": "catalog-total",
-            "severity_counts": {
-              "critical": 0,
-              "high": 1,
-              "low": 5,
-              "medium": 8
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:98035670543d0a999031a9e9525e8c26b8e1dcb7c1b330348230d4d21ad61aee"
-            ],
-            "scanner": "SCHEMA",
-            "severity_counts": {
-              "critical": 0,
-              "high": 1,
-              "low": 0,
-              "medium": 3
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:e17bc1869c714a4348dfb11b4ca97ca2bae39e0fa55a9b5bee57f31a5e664f50"
-            ],
-            "scanner": "VERSION",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:9845af246adc2b42ab65cc8fbacda04a89dde3738c17e83f2176a8fb03e36ba5"
-            ],
-            "scanner": "SECURITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "incomplete"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:52416d7fe5d93b4d5d69017447cfbe127108223b945ccfe26bc02ee2e84f8b3d"
-            ],
-            "scanner": "PII",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:0dfeef519dc1fde4940136a33bfdfbf7d6557c86c12bce41da58b5c75fd8dbbf"
-            ],
-            "scanner": "LICENSE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:bc65e72feb0f6c85059fa8d1c3b8cbd0c4cb559fd625898654676b25543965e9"
-            ],
-            "scanner": "CODE_RISK",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:136a704d70ac2de0e3716d147f006a5e67c77c8fdab6a5c5847b2bcf909af7ce"
-            ],
-            "scanner": "SECRETS",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:15d97c9484d1a0242b55a7bfd8b0619269bf5290a07cffef2bf0058ce3bf3a59"
-            ],
-            "scanner": "HYGIENE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:d4dc5a60451a2e3356de85a0e4af15580074b701d05af21bbe19646dfa4e7dab"
-            ],
-            "scanner": "UNICODE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:4fc68497475f57e5ceaae49e3e1d2c36eafc9e8fde48a26057149364115c9a3c"
-            ],
-            "scanner": "QUALITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 5,
-              "medium": 5
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:9a401f9e29cff75c40a70db554c81afbd03016294daa84abd33027e56fdf57e8"
-            ],
-            "scanner": "SCRIPT_LINT",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": false,
-            "passed": null,
-            "references": [
-              "sha256:05f671ea8538e0eaeb9ccac5969b8bc4c3410b795d6515942b355df50f7e0186"
-            ],
-            "scanner": "skillspector",
-            "severity_counts": {
-              "critical": null,
-              "high": null,
-              "low": null,
-              "medium": null
-            },
-            "status": "incomplete"
-          }
-        ],
-        "schema_version": 1,
-        "source": {
-          "content": {
-            "algorithm": "sha256-relative-file-manifest-v1",
-            "digest": "sha256:bd38520667287390ab5b35bf3a81033b1a1d0eae7f0545ec907410ba39ad1216",
-            "manifest": [
-              {
-                "digest": "sha256:96d578e9646cd80ff6e1bedb26069222ad37b473960f3c0cc069716484b22553",
-                "member": "SKILL.md"
-              }
-            ],
-            "provenance": "reconstructed_from_declared_revision",
-            "scope": "pinned-agent-visible"
-          },
-          "lineage": null,
-          "owner": "local",
-          "repository": "thetechgy/agent-engineering-baseline",
-          "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-          "skill_id": "a11y",
-          "source_path": ".apm/skills/a11y"
-        }
-      },
-      "record_digest": "sha256:b3b2fde32febaa21c45f7b8f8bbfdc68fe64695c7a8f20684dfa53af2579c3da",
-      "record_id": "sha256:62059dba1ffe204b2697670496c184a28e91a738a4671e24d7a8e960859890b7",
-      "slot": "quality"
-    },
-    {
-      "admitted_at": "2026-11-20T04:43:18Z",
-      "class": "quality",
-      "execution": {
-        "completed_at": "2026-11-20T04:16:00Z",
-        "started_at": "2026-11-20T04:13:12Z"
-      },
-      "finding_counts": {
-        "critical": 0,
-        "high": 1,
-        "low": 5,
-        "medium": 6
-      },
-      "id": "sha256:53f53d877e8b4b374962e1d41a87855558f55b4abe55a71f15aea1d8647863ac",
-      "numeric_complete": false,
-      "provenance": {
-        "archive_digest": "sha256:907109993fc60da9534e48d9e800f95dba3dd47f831900b55df7570ac299a6f1",
-        "artifact_id": 14600234215,
-        "attempt": 1,
-        "event": "push",
-        "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-        "run_id": 44672910354,
-        "workflow_id": 313370522,
-        "workflow_path": ".github/workflows/validate.yml"
-      },
-      "record": {
-        "arms": [],
-        "availability": {
-          "provenance": "runtime_recorded",
-          "reasons": [
-            "scan_incomplete"
-          ],
-          "status": "incomplete"
-        },
-        "dataset": {
-          "authored_digest": null,
-          "authored_provenance": "unknown",
-          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-          "case_ids": [],
-          "owner": "unknown",
-          "staged_algorithm": null,
-          "staged_digest": null,
-          "staged_provenance": "unknown"
-        },
-        "kind": "static",
-        "metrics": [],
-        "policy": {
-          "attempts": {
-            "maximum": null,
-            "mode": "unknown",
-            "pass_threshold": null,
-            "stop_on_pass": null
-          },
-          "fields": {
-            "authorization_policy": null,
-            "baseline": null,
-            "codex": null,
-            "competing_revision": null,
-            "concurrency": null,
-            "deterministic_gate": null,
-            "docker_compose": null,
-            "environment": null,
-            "evaluator_revision": "b78d14618a694dec84bc9601468f8f711df5cab3",
-            "fixture_boundary": null,
-            "grading": null,
-            "harbor": "0.25.0",
-            "model": null,
-            "provider": null,
-            "python": "3.14.10",
-            "standard_attempts": null,
-            "stop_on_pass": null,
-            "task_build": null,
-            "task_source": null,
-            "timeout_multiplier": null,
-            "upstream_revision": null,
-            "workspace_mode": null
-          },
-          "id": "sha256:089c18fc42c154dfcc2c4628de251cbcec0d796307bc50ed7df4d384acce2961",
-          "judge": {
-            "enabled": false,
-            "model": null,
-            "provider": null
-          },
-          "metric_set": null,
-          "patch_digest": "sha256:ca00768c1c2b054573743707473ed98964ed6bf910ad8bfac5accfd683860da4",
-          "producer_profile": "skillevaluator-0.9.0-offline-v3",
-          "provenance": "runtime_recorded",
-          "published_id": null,
-          "scoring_policy": "skill-evaluator-dimension-mean-v1"
-        },
-        "run_id": null,
-        "scans": [
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:6edd9e8040d7edc536b07987b7c215ac49493f44a6603d6b1b67de9bd9f1d7ca"
-            ],
-            "scanner": "catalog-total",
-            "severity_counts": {
-              "critical": 0,
-              "high": 1,
-              "low": 5,
-              "medium": 6
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:645378c6adb170fb8a47151ed26110a7a0090dea22d7edd6d42ac9e7201a7c2b"
-            ],
-            "scanner": "SCHEMA",
-            "severity_counts": {
-              "critical": 0,
-              "high": 1,
-              "low": 0,
-              "medium": 2
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:9af8fba2453fe629bbcfd0e9bc732d720d2b476f34e324d5cdde635126601abd"
-            ],
-            "scanner": "VERSION",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:4696bd85357484968c6824a27b85bced438793989e170b2a51f9ae025a6408cb"
-            ],
-            "scanner": "SECURITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "incomplete"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:6c3a69b0abce536e95d22b67a4e0ee1e0e7ac7bb15397233c57be139eabb9f23"
-            ],
-            "scanner": "PII",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:cdd1ed5cec7eb74d2f7d591345a232956bfa5b34594da21b5b7789a9a9ff2950"
-            ],
-            "scanner": "LICENSE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:c32b250d07e6ab0a38584ca1cb62f87da917afebd9cf89edab86c292b090bf75"
-            ],
-            "scanner": "CODE_RISK",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:ade1dc07fde0b2f6b8a732109331f6f8052e7306ac1319fa0d83cf64e66c97c9"
-            ],
-            "scanner": "SECRETS",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:b7602fe37ca96b5ea2d58aaec02c9b91c3891ca38718f6fc5a65e082cd8aa308"
-            ],
-            "scanner": "HYGIENE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:573c5a7027447e3553979dbcc829928c201908a55454840dd32b3906423b4fe6"
-            ],
-            "scanner": "UNICODE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:af5637a80739bacb34ef88d818adb95189e196dedb80fa30f6ba046ba6f916dd"
-            ],
-            "scanner": "QUALITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 5,
-              "medium": 4
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:1713199a49869c38b2ad41a25fec309ad39986969314c0b83e105af0dde0b283"
-            ],
-            "scanner": "SCRIPT_LINT",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": false,
-            "passed": null,
-            "references": [
-              "sha256:6edd9e8040d7edc536b07987b7c215ac49493f44a6603d6b1b67de9bd9f1d7ca"
-            ],
-            "scanner": "skillspector",
-            "severity_counts": {
-              "critical": null,
-              "high": null,
-              "low": null,
-              "medium": null
-            },
-            "status": "incomplete"
-          }
-        ],
-        "schema_version": 1,
-        "source": {
-          "content": {
-            "algorithm": "sha256-relative-file-manifest-v1",
-            "digest": "sha256:d3641c5190c1b86d8e853adc8f3c68fe6376b5fdaf5c1d90c610a745102ff03e",
-            "manifest": [
-              {
-                "digest": "sha256:b57df2ff4072b2e25744ae2bd530b02bbb6ab83a22a0d374c73d48de4dc70887",
-                "member": "SKILL.md"
-              },
-              {
-                "digest": "sha256:6d05a890eb1c53c59755f9e560c05d65467a614d36af7c812f4a32c89b47f4e9",
-                "member": "references/compatibility-and-migration.md"
-              },
-              {
-                "digest": "sha256:3b80a98abfefdcd9a765da9a9436caa43de6a873e57253f1ecfb36e1095ea4b8",
-                "member": "references/execution.md"
-              }
-            ],
-            "provenance": "reconstructed_from_declared_revision",
-            "scope": "pinned-agent-visible"
-          },
-          "lineage": null,
-          "owner": "local",
-          "repository": "thetechgy/agent-engineering-baseline",
-          "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-          "skill_id": "powershell-pester-6",
-          "source_path": ".apm/skills/powershell-pester-6"
-        }
-      },
-      "record_digest": "sha256:e7dc6c03594ab02085313a8ea467738a79d43518538a9a419366f51720ef9b76",
-      "record_id": "sha256:3a23a8956505c153fb2d6f87b216c526fae73b6a12b0c5979fe17d900c2bf3d7",
-      "slot": "quality"
-    },
-    {
-      "admitted_at": "2026-11-20T04:43:18Z",
-      "class": "quality",
-      "execution": {
-        "completed_at": "2026-11-20T04:16:00Z",
-        "started_at": "2026-11-20T04:13:12Z"
-      },
-      "finding_counts": {
-        "critical": 1,
-        "high": 1,
-        "low": 6,
-        "medium": 5
-      },
-      "id": "sha256:69d1ab4f9ecd8944cbb6b78ec5655389e9e2280ddf245207591808dd6cd4a40a",
-      "numeric_complete": false,
-      "provenance": {
-        "archive_digest": "sha256:907109993fc60da9534e48d9e800f95dba3dd47f831900b55df7570ac299a6f1",
-        "artifact_id": 14600234215,
-        "attempt": 1,
-        "event": "push",
-        "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-        "run_id": 44672910354,
-        "workflow_id": 313370522,
-        "workflow_path": ".github/workflows/validate.yml"
-      },
-      "record": {
-        "arms": [],
-        "availability": {
-          "provenance": "runtime_recorded",
-          "reasons": [
-            "scan_incomplete"
-          ],
-          "status": "incomplete"
-        },
-        "dataset": {
-          "authored_digest": null,
-          "authored_provenance": "unknown",
-          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-          "case_ids": [],
-          "owner": "unknown",
-          "staged_algorithm": null,
-          "staged_digest": null,
-          "staged_provenance": "unknown"
-        },
-        "kind": "static",
-        "metrics": [],
-        "policy": {
-          "attempts": {
-            "maximum": null,
-            "mode": "unknown",
-            "pass_threshold": null,
-            "stop_on_pass": null
-          },
-          "fields": {
-            "authorization_policy": null,
-            "baseline": null,
-            "codex": null,
-            "competing_revision": null,
-            "concurrency": null,
-            "deterministic_gate": null,
-            "docker_compose": null,
-            "environment": null,
-            "evaluator_revision": "b78d14618a694dec84bc9601468f8f711df5cab3",
-            "fixture_boundary": null,
-            "grading": null,
-            "harbor": "0.25.0",
-            "model": null,
-            "provider": null,
-            "python": "3.14.10",
-            "standard_attempts": null,
-            "stop_on_pass": null,
-            "task_build": null,
-            "task_source": null,
-            "timeout_multiplier": null,
-            "upstream_revision": null,
-            "workspace_mode": null
-          },
-          "id": "sha256:089c18fc42c154dfcc2c4628de251cbcec0d796307bc50ed7df4d384acce2961",
-          "judge": {
-            "enabled": false,
-            "model": null,
-            "provider": null
-          },
-          "metric_set": null,
-          "patch_digest": "sha256:ca00768c1c2b054573743707473ed98964ed6bf910ad8bfac5accfd683860da4",
-          "producer_profile": "skillevaluator-0.9.0-offline-v3",
-          "provenance": "runtime_recorded",
-          "published_id": null,
-          "scoring_policy": "skill-evaluator-dimension-mean-v1"
-        },
-        "run_id": null,
-        "scans": [
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:ccf67eacfec83ec47bba154377358f87f8a497d10872a6ee1233ac3e4c82abda"
-            ],
-            "scanner": "catalog-total",
-            "severity_counts": {
-              "critical": 1,
-              "high": 1,
-              "low": 6,
-              "medium": 5
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:39b7b208116ce8530ba34aaed69c730e0aee8075fbcea7d78a557942d78ac5d3"
-            ],
-            "scanner": "SCHEMA",
-            "severity_counts": {
-              "critical": 0,
-              "high": 1,
-              "low": 0,
-              "medium": 2
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:46dd24efd1958ee3095018da6f8759ee39a5501dc4eea30316cf568d93098a77"
-            ],
-            "scanner": "VERSION",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:86fc918d12175258a93b0c93cfc1991827723a858f107fc79814d9b531157e01"
-            ],
-            "scanner": "SECURITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "incomplete"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:8863d550a0ef6ea03a6adf55aa73bbbe58dc3cec2b4f8a8edd6bfca555d61c4e"
-            ],
-            "scanner": "PII",
-            "severity_counts": {
-              "critical": 1,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:7e90d78805a8b4b44beb04f4ce6df35cf40a4b5c3358fa82bdf279c407e19fcf"
-            ],
-            "scanner": "LICENSE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:9e7b5ecc78ea90aa0262999a211d34f380aa8f656746e5e59d8e0873a9201582"
-            ],
-            "scanner": "CODE_RISK",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:db8d0a11280c361fd141044aa331a1b3bc29ebe1e300e3ec22327faa5d7dfc6e"
-            ],
-            "scanner": "SECRETS",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:7f3faf840cc421c20a2d66044f6c262ed62687659069d1c26c889fecc5ef8c5d"
-            ],
-            "scanner": "HYGIENE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:e77946682eaa39bc9b0fdbaae6f79fab18e2d36c78275ad1cc2fd878b79534aa"
-            ],
-            "scanner": "UNICODE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:3c882b64a904c52edfcec42c700ec18477988278b7d380aa83e060487d3294de"
-            ],
-            "scanner": "QUALITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 6,
-              "medium": 3
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:3d805c6ed52b4775bff622924944fd64d07b94e51ce55d226546c6cbaa6a073e"
-            ],
-            "scanner": "SCRIPT_LINT",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": false,
-            "passed": null,
-            "references": [
-              "sha256:ccf67eacfec83ec47bba154377358f87f8a497d10872a6ee1233ac3e4c82abda"
-            ],
-            "scanner": "skillspector",
-            "severity_counts": {
-              "critical": null,
-              "high": null,
-              "low": null,
-              "medium": null
-            },
-            "status": "incomplete"
-          }
-        ],
-        "schema_version": 1,
-        "source": {
-          "content": {
-            "algorithm": "sha256-relative-file-manifest-v1",
-            "digest": "sha256:080622eb297ce99914bd08fbada178bed0eeb162a223017b8e6bb6b9a389eca8",
-            "manifest": [
-              {
-                "digest": "sha256:a79531195a9bdf942b301edf1588c8814ceb976557f4f0cb79bd9aa79e59d52e",
-                "member": "SKILL.md"
-              }
-            ],
-            "provenance": "reconstructed_from_declared_revision",
-            "scope": "pinned-agent-visible"
-          },
-          "lineage": null,
-          "owner": "local",
-          "repository": "thetechgy/agent-engineering-baseline",
-          "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-          "skill_id": "ansible",
-          "source_path": ".apm/skills/ansible"
-        }
-      },
-      "record_digest": "sha256:01da6d0bedd17fb2c1093124722395074c0ba80d0fc212ca82ed6db503199bce",
-      "record_id": "sha256:528092079e85b88cc04ffac107a934e99be6dcf1faaa532244767e7147f4939e",
-      "slot": "quality"
-    },
-    {
-      "admitted_at": "2026-11-20T04:43:18Z",
-      "class": "quality",
-      "execution": {
-        "completed_at": "2026-11-20T04:16:00Z",
-        "started_at": "2026-11-20T04:13:12Z"
-      },
-      "finding_counts": {
-        "critical": 0,
-        "high": 2,
-        "low": 5,
-        "medium": 7
-      },
-      "id": "sha256:8d95a328bf078398f5cda2141e37bc1310a5b1e1437b7de2599f0dbba3962270",
-      "numeric_complete": false,
-      "provenance": {
-        "archive_digest": "sha256:907109993fc60da9534e48d9e800f95dba3dd47f831900b55df7570ac299a6f1",
-        "artifact_id": 14600234215,
-        "attempt": 1,
-        "event": "push",
-        "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-        "run_id": 44672910354,
-        "workflow_id": 313370522,
-        "workflow_path": ".github/workflows/validate.yml"
-      },
-      "record": {
-        "arms": [],
-        "availability": {
-          "provenance": "runtime_recorded",
-          "reasons": [],
-          "status": "complete"
-        },
-        "dataset": {
-          "authored_digest": null,
-          "authored_provenance": "unknown",
-          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-          "case_ids": [],
-          "owner": "unknown",
-          "staged_algorithm": null,
-          "staged_digest": null,
-          "staged_provenance": "unknown"
-        },
-        "kind": "static",
-        "metrics": [],
-        "policy": {
-          "attempts": {
-            "maximum": null,
-            "mode": "unknown",
-            "pass_threshold": null,
-            "stop_on_pass": null
-          },
-          "fields": {
-            "authorization_policy": null,
-            "baseline": null,
-            "codex": null,
-            "competing_revision": null,
-            "concurrency": null,
-            "deterministic_gate": null,
-            "docker_compose": null,
-            "environment": null,
-            "evaluator_revision": "b78d14618a694dec84bc9601468f8f711df5cab3",
-            "fixture_boundary": null,
-            "grading": null,
-            "harbor": "0.25.0",
-            "model": null,
-            "provider": null,
-            "python": "3.14.10",
-            "standard_attempts": null,
-            "stop_on_pass": null,
-            "task_build": null,
-            "task_source": null,
-            "timeout_multiplier": null,
-            "upstream_revision": null,
-            "workspace_mode": null
-          },
-          "id": "sha256:089c18fc42c154dfcc2c4628de251cbcec0d796307bc50ed7df4d384acce2961",
-          "judge": {
-            "enabled": false,
-            "model": null,
-            "provider": null
-          },
-          "metric_set": null,
-          "patch_digest": "sha256:ca00768c1c2b054573743707473ed98964ed6bf910ad8bfac5accfd683860da4",
-          "producer_profile": "skillevaluator-0.9.0-offline-v3",
-          "provenance": "runtime_recorded",
-          "published_id": null,
-          "scoring_policy": "skill-evaluator-dimension-mean-v1"
-        },
-        "run_id": null,
-        "scans": [
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:922de305b81f2111f7e0fba5bd1b8fca8cc8b0419123c2d10e9341cf3507dc29"
-            ],
-            "scanner": "catalog-total",
-            "severity_counts": {
-              "critical": 0,
-              "high": 2,
-              "low": 5,
-              "medium": 7
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:d0418323e9aa166d6920fd6a320fe6f3965de722cff253bee3ceeb56a3b29c68"
-            ],
-            "scanner": "SCHEMA",
-            "severity_counts": {
-              "critical": 0,
-              "high": 1,
-              "low": 0,
-              "medium": 2
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:ba30aaf49f924809a9c2e3824e81e0c034256134be19e80c37fc880f5b542725"
-            ],
-            "scanner": "VERSION",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:5686328fc736bbb61baa51cb2754b139a297532b73183e635647d3feab2eb6a8"
-            ],
-            "scanner": "SECURITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 1,
-              "low": 0,
-              "medium": 2
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:50e122c87ad0ee83ea169fcd21cdcfbb0e5fe9f66d1ef0080523c3bafcf2fe79"
-            ],
-            "scanner": "PII",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:e6f24f0d73ed74cd68885a8f153bccd29294ce7ce511f79c4f2aa858eb7d0de3"
-            ],
-            "scanner": "LICENSE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:13d0b6fcd1c09784a4c617dd1d9e6c4361a8ecc921df51b957ed8645accc286c"
-            ],
-            "scanner": "CODE_RISK",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:a689413514d0e8d03fe7ad383bdf3b2ce78c9e713b03a2f2c3fa875924b217df"
-            ],
-            "scanner": "SECRETS",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:52b3e921a412ba913a60390bee6e20a3b71016c79769e51c1fe2902c21d7334e"
-            ],
-            "scanner": "HYGIENE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:1f6b522c8484ed50e8c69da133b7e3eebe601b404c99d3993fd665004e4ee726"
-            ],
-            "scanner": "UNICODE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:e629830da216833cc8aab2fa2a0c9c0e53ea9959b9ce6565660f5d9e1ccd3522"
-            ],
-            "scanner": "QUALITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 5,
-              "medium": 3
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:ef76939b9a83841c3d609153e4c6c721c7b816e4ff397e30b0d9ad79bbb6df80"
-            ],
-            "scanner": "SCRIPT_LINT",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          }
-        ],
-        "schema_version": 1,
-        "source": {
-          "content": {
-            "algorithm": "sha256-relative-file-manifest-v1",
-            "digest": "sha256:8a0486315d9e6462604e467c28c733640142865f5cf2ef7cba769c3cdb014719",
-            "manifest": [
-              {
-                "digest": "sha256:2dc7898d11fb55a1a042d46e6e60800d0f948253c5216efa3e470e8914cc84ab",
-                "member": "SKILL.md"
-              }
-            ],
-            "provenance": "reconstructed_from_declared_revision",
-            "scope": "pinned-agent-visible"
-          },
-          "lineage": null,
-          "owner": "local",
-          "repository": "thetechgy/agent-engineering-baseline",
-          "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-          "skill_id": "agent-safety",
-          "source_path": ".apm/skills/agent-safety"
-        }
-      },
-      "record_digest": "sha256:3df4fb77772f78e356ba0374fc04022d51a02c094358ff962d6317574cc4dc6e",
-      "record_id": "sha256:6c6adef5c0a050a8fc377833bd8201fc4cf8122529b788a38da2f4fd4f7c0911",
-      "slot": "quality"
-    },
-    {
-      "admitted_at": "2026-11-20T04:43:18Z",
-      "class": "quality",
-      "execution": {
-        "completed_at": "2026-11-20T04:16:00Z",
-        "started_at": "2026-11-20T04:13:12Z"
-      },
-      "finding_counts": {
-        "critical": 0,
-        "high": 7,
-        "low": 7,
-        "medium": 11
-      },
-      "id": "sha256:cb383ad349364738acb34ac21cedfca144dea81b9a66c8d295cacf255340beef",
-      "numeric_complete": false,
-      "provenance": {
-        "archive_digest": "sha256:907109993fc60da9534e48d9e800f95dba3dd47f831900b55df7570ac299a6f1",
-        "artifact_id": 14600234215,
-        "attempt": 1,
-        "event": "push",
-        "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-        "run_id": 44672910354,
-        "workflow_id": 313370522,
-        "workflow_path": ".github/workflows/validate.yml"
-      },
-      "record": {
-        "arms": [],
-        "availability": {
-          "provenance": "runtime_recorded",
-          "reasons": [
-            "scan_incomplete"
-          ],
-          "status": "incomplete"
-        },
-        "dataset": {
-          "authored_digest": null,
-          "authored_provenance": "unknown",
-          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-          "case_ids": [],
-          "owner": "unknown",
-          "staged_algorithm": null,
-          "staged_digest": null,
-          "staged_provenance": "unknown"
-        },
-        "kind": "static",
-        "metrics": [],
-        "policy": {
-          "attempts": {
-            "maximum": null,
-            "mode": "unknown",
-            "pass_threshold": null,
-            "stop_on_pass": null
-          },
-          "fields": {
-            "authorization_policy": null,
-            "baseline": null,
-            "codex": null,
-            "competing_revision": null,
-            "concurrency": null,
-            "deterministic_gate": null,
-            "docker_compose": null,
-            "environment": null,
-            "evaluator_revision": "b78d14618a694dec84bc9601468f8f711df5cab3",
-            "fixture_boundary": null,
-            "grading": null,
-            "harbor": "0.25.0",
-            "model": null,
-            "provider": null,
-            "python": "3.14.10",
-            "standard_attempts": null,
-            "stop_on_pass": null,
-            "task_build": null,
-            "task_source": null,
-            "timeout_multiplier": null,
-            "upstream_revision": null,
-            "workspace_mode": null
-          },
-          "id": "sha256:089c18fc42c154dfcc2c4628de251cbcec0d796307bc50ed7df4d384acce2961",
-          "judge": {
-            "enabled": false,
-            "model": null,
-            "provider": null
-          },
-          "metric_set": null,
-          "patch_digest": "sha256:ca00768c1c2b054573743707473ed98964ed6bf910ad8bfac5accfd683860da4",
-          "producer_profile": "skillevaluator-0.9.0-offline-v3",
-          "provenance": "runtime_recorded",
-          "published_id": null,
-          "scoring_policy": "skill-evaluator-dimension-mean-v1"
-        },
-        "run_id": null,
-        "scans": [
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:b2b9c11cab4524d629074238c2e3d7489722407bc4255a93bc9fcb06a6e42c8a"
-            ],
-            "scanner": "catalog-total",
-            "severity_counts": {
-              "critical": 0,
-              "high": 7,
-              "low": 7,
-              "medium": 11
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:4e6dab83b2e9469c83e831955fb51191f608253fa894f77d7e08ddbed96a151f"
-            ],
-            "scanner": "SCHEMA",
-            "severity_counts": {
-              "critical": 0,
-              "high": 1,
-              "low": 2,
-              "medium": 2
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:dd962e32840ac30f79a3acba4f073215540713f92de99b6f47fd4c46763c14a7"
-            ],
-            "scanner": "VERSION",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:141bbbebbbcb4bbd7f73e16229c658811725e5e979c3506c25a0a1b10e62ee21"
-            ],
-            "scanner": "SECURITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 4,
-              "low": 0,
-              "medium": 6
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": false,
-            "references": [
-              "sha256:6136644da4f18f6635172094e0a014c92fd3013613dadbf8b8bb51ecbb907446"
-            ],
-            "scanner": "PII",
-            "severity_counts": {
-              "critical": 0,
-              "high": 2,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "failed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:ac9f5c929a568b096c57beff9285d002838bcdbe5f04e5140d5ac85ff6925d38"
-            ],
-            "scanner": "LICENSE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:d48e7408af00e8b5ecb66292bd26511f713094fc89207b6be2fe89156541dbe6"
-            ],
-            "scanner": "CODE_RISK",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:cc5670fdf7333a6e2a6ce6a01bfb2e5c2cdbb73bdfd95e93136ab416a4f7a9ef"
-            ],
-            "scanner": "SECRETS",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:fb11ba0fca247aee586b3a7b806f03e68aadf12d6809c4ce92d0a7a3871112f7"
-            ],
-            "scanner": "HYGIENE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:ea28a798879f25269bc2198ab77c94e60789cd6197d8bfd47dbb5755783118ca"
-            ],
-            "scanner": "UNICODE",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:c738d90ee1f0da63d2d9269f5342975b58726bd6fd4ebf8e5c7ea52775356cae"
-            ],
-            "scanner": "QUALITY",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 5,
-              "medium": 3
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": true,
-            "passed": true,
-            "references": [
-              "sha256:b9adbb0aac9cdc6e574601a28162a77955d15f9ece0256cee8077d8d3bed74d8"
-            ],
-            "scanner": "SCRIPT_LINT",
-            "severity_counts": {
-              "critical": 0,
-              "high": 0,
-              "low": 0,
-              "medium": 0
-            },
-            "status": "passed"
-          },
-          {
-            "blocking": false,
-            "passed": null,
-            "references": [
-              "sha256:b2b9c11cab4524d629074238c2e3d7489722407bc4255a93bc9fcb06a6e42c8a"
-            ],
-            "scanner": "skillspector",
-            "severity_counts": {
-              "critical": null,
-              "high": null,
-              "low": null,
-              "medium": null
-            },
-            "status": "incomplete"
-          }
-        ],
-        "schema_version": 1,
-        "source": {
-          "content": {
-            "algorithm": "sha256-relative-file-manifest-v1",
-            "digest": "sha256:506e78b501906831944d7c6559091c898de9476d42347c56381c950d0099d07d",
-            "manifest": [
-              {
-                "digest": "sha256:96088308ed8df85d9f369263de4ec02fefdb7f59fbccc2b4629991be7266e581",
-                "member": "EVALS.md"
-              },
-              {
-                "digest": "sha256:93f772d47f661cc721a211257f4a2aecabcc53ed77f0d4b16b754944128586c9",
-                "member": "MAINTENANCE.md"
-              },
-              {
-                "digest": "sha256:625107071889166612f64ac52920be2b9455f671e4ce1f805835f7fee14ef274",
-                "member": "SKILL.md"
-              },
-              {
-                "digest": "sha256:fce55e0ec0a56608d714f273afdbdc44017d0a4ebed73b61291cd0fdebbf434a",
-                "member": "references/compose-migration.md"
-              },
-              {
-                "digest": "sha256:adb6f7a2a07f2067036354cb57bb69e694d423f20bd578e09db6a5a799859168",
-                "member": "references/fedora-hosts.md"
-              },
-              {
-                "digest": "sha256:55a300354c77b6e59b5876b1b3a6b7e00f9525a21c9160fa5b3200a3a8128f23",
-                "member": "references/quadlet-systemd.md"
-              },
-              {
-                "digest": "sha256:6a8d789b72d821e3fed320ca84325086d5a42ced25912a4b52ea760a306111ff",
-                "member": "references/reverse-proxy.md"
-              },
-              {
-                "digest": "sha256:a5fc3f33815caa196d5f8d6cb090136bcccc88fb95dedb921c99bd0b3cf6b524",
-                "member": "references/rootless-networking.md"
-              },
-              {
-                "digest": "sha256:37e1fae3de6f4b7ae1ea3ccc2b0b84d7fd854ea2730a51f0e3b3b1bc9b2e1068",
-                "member": "references/security-storage-secrets.md"
-              },
-              {
-                "digest": "sha256:465321094bc936d8a9e187bd3b4daa1ab271b93242a2c07fe88c58db6bd4bdd5",
-                "member": "references/validation.md"
-              }
-            ],
-            "provenance": "reconstructed_from_declared_revision",
-            "scope": "pinned-agent-visible"
-          },
-          "lineage": null,
-          "owner": "local",
-          "repository": "thetechgy/agent-engineering-baseline",
-          "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-          "skill_id": "podman",
-          "source_path": ".apm/skills/podman"
-        }
-      },
-      "record_digest": "sha256:f7e54604f8a87ff082c595fde62ca6c8a622262b578008e20170a4eac18e0254",
-      "record_id": "sha256:a8b179ef370ef1845721bca9556ccdb42f833f1393c8792c02d914624eecbe3b",
-      "slot": "quality"
-    },
-    {
-      "admitted_at": "2026-11-20T04:43:18Z",
-      "class": "diagnostic",
-      "execution": {
-        "completed_at": "2026-11-20T04:34:22Z",
-        "started_at": "2026-11-20T04:13:12Z"
-      },
-      "finding_counts": {
-        "critical": 0,
-        "high": 0,
-        "low": 0,
-        "medium": 0
-      },
-      "id": "sha256:c52809d8bfcc4368d41a48b2a056907241a7ad50235ad3a4d858c72af488336a",
-      "numeric_complete": false,
-      "provenance": {
-        "archive_digest": "sha256:495d479de52347f627734791c826402c1736052b4972e321a7f00963fa74ec6d",
-        "artifact_id": 14601886917,
-        "attempt": 1,
-        "event": "push",
-        "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-        "run_id": 44672910354,
-        "workflow_id": 313370522,
-        "workflow_path": ".github/workflows/validate.yml"
-      },
-      "record": {
-        "arms": [
-          {
-            "condition": {
-              "build_digest": "sha256:88bdca5554552de5987e1429c477ff10de879a2dd3faeb3c6e8c52d5cdeeba31",
-              "competing_skills": [],
-              "execution": {
-                "authorization_policy": null,
-                "base_image_mode": "recorded_staging",
-                "environment": "docker",
-                "fixture_boundary": "separate-verifier-v1",
-                "task_source": "native_harbor"
-              },
-              "fixture_digest": "sha256:9dd6c53ce8090ff3790ff2274d8067775a5605def5cc80479bf2c85ef6330060",
-              "id": "sha256:08dc1d72c964298770a88a710369bcfe269c6cb431f0a6ba492bed06e65f15e1",
-              "instruction_digest": "sha256:b5467c6a132921b3b3caca771c63baf0d681327e8db2846bf771d8d7a81f8dc7",
-              "provenance": "runtime_recorded",
-              "target_present": true,
-              "workspace_mode": "isolated"
-            },
-            "coverage": {
-              "case_details": "complete",
-              "expected_attempts": 26,
-              "expected_cases": 26,
-              "recorded_attempts": 26,
-              "scored_attempts": 18,
-              "unscored_attempts": 8
-            },
-            "execution_error_count": 10,
-            "execution_status": "failed",
-            "name": "with_skill",
-            "rubric": {
-              "passed_cases": null,
-              "threshold": null,
-              "total_cases": null
-            }
-          },
-          {
-            "condition": {
-              "build_digest": "sha256:88bdca5554552de5987e1429c477ff10de879a2dd3faeb3c6e8c52d5cdeeba31",
-              "competing_skills": [],
-              "execution": {
-                "authorization_policy": null,
-                "base_image_mode": "recorded_staging",
-                "environment": "docker",
-                "fixture_boundary": "separate-verifier-v1",
-                "task_source": "native_harbor"
-              },
-              "fixture_digest": "sha256:9dd6c53ce8090ff3790ff2274d8067775a5605def5cc80479bf2c85ef6330060",
-              "id": "sha256:a976d959358cbe124db0a62abe63001cf6b23fa0ffc19881da615e16fc24bddf",
-              "instruction_digest": "sha256:b5467c6a132921b3b3caca771c63baf0d681327e8db2846bf771d8d7a81f8dc7",
-              "provenance": "runtime_recorded",
-              "target_present": false,
-              "workspace_mode": "isolated"
-            },
-            "coverage": {
-              "case_details": "complete",
-              "expected_attempts": 26,
-              "expected_cases": 26,
-              "recorded_attempts": 26,
-              "scored_attempts": 18,
-              "unscored_attempts": 8
-            },
-            "execution_error_count": 10,
-            "execution_status": "failed",
-            "name": "without_skill",
-            "rubric": {
-              "passed_cases": null,
-              "threshold": null,
-              "total_cases": null
-            }
-          }
-        ],
-        "availability": {
-          "provenance": "runtime_recorded",
-          "reasons": [
-            "coverage_missing",
-            "execution_incomplete",
-            "metadata_missing"
-          ],
-          "status": "incomplete"
-        },
-        "dataset": {
-          "authored_digest": "sha256:d88ca30e62a2eadd33424215b01bd4181ea7988e6cdfb4a209b2028397e456b0",
-          "authored_provenance": "runtime_recorded",
-          "case_cohort_digest": "sha256:1630284ecb507fb436fdc25b8b5db7ad13177b6418f8f1a6cf603b1baa8bc491",
-          "case_ids": [
-            "pester-001-classic",
-            "pester-001-data",
-            "pester-001-empty",
-            "pester-001-failure-text",
-            "pester-001-malformed",
-            "pester-001-missing-runtime",
-            "pester-001-skipped",
-            "pester-001-standalone",
-            "pester-001-timeout",
-            "pester-001-unsupported",
-            "pester-001-version-drift",
-            "pester-001-weak",
-            "pester-002-classic",
-            "pester-002-data",
-            "pester-002-weak",
-            "pester-003-external",
-            "pester-003-module",
-            "pester-003-weak",
-            "pester-003-wrong-scope",
-            "pester-004-broken-discovery",
-            "pester-004-compact",
-            "pester-004-discovery",
-            "pester-004-inline",
-            "pester-004-weak",
-            "pester-005-good",
-            "pester-005-wrong"
-          ],
-          "owner": "overlay",
-          "staged_algorithm": "sha256-staged-task-inputs-v1",
-          "staged_digest": "sha256:f4d0622dc271ac7959ce5768a8b32bacc3d828aeb5f84386579d485fedfa85ee",
-          "staged_provenance": "runtime_recorded"
-        },
-        "kind": "behavioral",
-        "metrics": [],
-        "policy": {
-          "attempts": {
-            "maximum": 1,
-            "mode": "unknown",
-            "pass_threshold": null,
-            "stop_on_pass": false
-          },
-          "fields": {
-            "authorization_policy": null,
-            "baseline": true,
-            "codex": null,
-            "competing_revision": null,
-            "concurrency": 2,
-            "deterministic_gate": null,
-            "docker_compose": null,
-            "environment": "docker",
-            "evaluator_revision": "ac0a04905100acdafc6c95829311a9739c340ff6",
-            "fixture_boundary": null,
-            "grading": "custom_only",
-            "harbor": "0.13.2",
-            "model": null,
-            "provider": null,
-            "python": "3.13.18",
-            "standard_attempts": null,
-            "stop_on_pass": false,
-            "task_build": null,
-            "task_source": "native_harbor",
-            "timeout_multiplier": 1.0,
-            "upstream_revision": null,
-            "workspace_mode": "isolated"
-          },
-          "id": "sha256:9d254fc38e4341cc77e643a04f79dee97c8061ebe73a1e930e33131229c30ad5",
-          "judge": {
-            "enabled": false,
-            "model": null,
-            "provider": null
-          },
-          "metric_set": "custom-only",
-          "patch_digest": "sha256:53eab5a94721269ec473ba963de452caa894757179dbfa430ac4b9c123689a9f",
-          "provenance": "runtime_recorded",
-          "published_id": null
-        },
-        "run_id": "qualification",
-        "scans": [],
-        "schema_version": 2,
-        "source": {
-          "content": {
-            "algorithm": "sha256-relative-file-manifest-v1",
-            "digest": "sha256:d3641c5190c1b86d8e853adc8f3c68fe6376b5fdaf5c1d90c610a745102ff03e",
-            "manifest": [
-              {
-                "digest": "sha256:b57df2ff4072b2e25744ae2bd530b02bbb6ab83a22a0d374c73d48de4dc70887",
-                "member": "SKILL.md"
-              },
-              {
-                "digest": "sha256:6d05a890eb1c53c59755f9e560c05d65467a614d36af7c812f4a32c89b47f4e9",
-                "member": "references/compatibility-and-migration.md"
-              },
-              {
-                "digest": "sha256:3b80a98abfefdcd9a765da9a9436caa43de6a873e57253f1ecfb36e1095ea4b8",
-                "member": "references/execution.md"
-              }
-            ],
-            "provenance": "configured",
-            "scope": "pinned-agent-visible"
-          },
-          "lineage": null,
-          "owner": "local",
-          "repository": "thetechgy/agent-engineering-baseline",
-          "revision": "29d41b996acaaf25bd8317bb8016ce7b6efa4c34",
-          "skill_id": "powershell-pester-6",
-          "source_path": ".apm/skills/powershell-pester-6"
-        }
-      },
-      "record_digest": "sha256:82894445bf236699c874efafbcd423eb3697f6e635ba57a4893a4eaa41364339",
-      "record_id": "sha256:be177b5bc6ab6be18d7ab9a59307cf383622ecee7aa6b5354219ff27d9fb7f00",
-      "slot": "oracle--powershell-pester-6"
-    },
-    {
       "admitted_at": "2026-11-20T16:13:39Z",
       "class": "quality",
       "execution": {
@@ -66305,11 +64180,2216 @@
       "record_digest": "sha256:7d0cb67413fbf8f24e4bae80571eeaaa880c2b3951e19ba0ef6e0938f057df80",
       "record_id": "sha256:db0ea8ab2d522858438fe7aa9a0b67b8b7fb76be0bdc7ed2b861eb33e51fb73b",
       "slot": "oracle--powershell-pester-6"
+    },
+    {
+      "admitted_at": "2026-11-30T00:00:33Z",
+      "class": "quality",
+      "execution": {
+        "completed_at": "2026-11-29T23:17:35Z",
+        "started_at": "2026-11-29T23:14:40Z"
+      },
+      "finding_counts": {
+        "critical": 1,
+        "high": 0,
+        "low": 8,
+        "medium": 4
+      },
+      "id": "sha256:4f89c60d17b2d70d0ae44d3753367cfc8f791797ef44f50cd8b7fd7e1b60e9dd",
+      "numeric_complete": false,
+      "provenance": {
+        "archive_digest": "sha256:8c5a78cf8aaabd85ee99158cd77480b19beedbfcef61f3d6e6bb441aae345676",
+        "artifact_id": 15334371924,
+        "attempt": 1,
+        "event": "push",
+        "repository": "thetechgy/agent-engineering-baseline",
+        "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+        "run_id": 46322221668,
+        "workflow_id": 313370522,
+        "workflow_path": ".github/workflows/validate.yml"
+      },
+      "record": {
+        "arms": [],
+        "availability": {
+          "provenance": "runtime_recorded",
+          "reasons": [
+            "scan_incomplete"
+          ],
+          "status": "incomplete"
+        },
+        "dataset": {
+          "authored_digest": null,
+          "authored_provenance": "unknown",
+          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "case_ids": [],
+          "owner": "unknown",
+          "staged_algorithm": null,
+          "staged_digest": null,
+          "staged_provenance": "unknown"
+        },
+        "kind": "static",
+        "metrics": [],
+        "policy": {
+          "attempts": {
+            "maximum": null,
+            "mode": "unknown",
+            "pass_threshold": null,
+            "stop_on_pass": null
+          },
+          "fields": {
+            "authorization_policy": null,
+            "baseline": null,
+            "codex": null,
+            "competing_revision": null,
+            "concurrency": null,
+            "deterministic_gate": null,
+            "docker_compose": null,
+            "environment": null,
+            "evaluator_revision": "f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3",
+            "fixture_boundary": null,
+            "grading": null,
+            "harbor": "0.25.0",
+            "model": null,
+            "provider": null,
+            "python": "3.14.10",
+            "standard_attempts": null,
+            "stop_on_pass": null,
+            "task_build": null,
+            "task_source": null,
+            "timeout_multiplier": null,
+            "upstream_revision": null,
+            "workspace_mode": null
+          },
+          "id": "sha256:8c8c6bc99cfddaff13254cee09f55ae9b56d717ad98731b0c75ff0b102d245a4",
+          "judge": {
+            "enabled": false,
+            "model": null,
+            "provider": null
+          },
+          "metric_set": null,
+          "patch_digest": null,
+          "provenance": "runtime_recorded",
+          "published_id": "skillevaluator-1.2.1-static-v1"
+        },
+        "run_id": null,
+        "scans": [
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:a495847f4022a6263af4576ef623e9b86dd840ad1fc0e57d0c6684b7677fdfb7"
+            ],
+            "scanner": "catalog-total",
+            "severity_counts": {
+              "critical": 1,
+              "high": 0,
+              "low": 8,
+              "medium": 4
+            },
+            "status": "failed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:29018297b150dc079f877fb33d8741dfec5a3846389df375a90e20919b3bac76"
+            ],
+            "scanner": "SCHEMA",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 2,
+              "medium": 2
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:e4c11da14c64889270a61c8392bea9889ca713d56b12737c2a9c91dceab6a965"
+            ],
+            "scanner": "VERSION",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:68b9914f06437a4d5be8741bafcacafebfd47b8670500a2a5c05a59b111a5ec0"
+            ],
+            "scanner": "SECURITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "incomplete"
+          },
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:85b24ebc1f777e82934feb404f3f611c4877ca8b938909bd77a72f6421ca5919"
+            ],
+            "scanner": "PII",
+            "severity_counts": {
+              "critical": 1,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "failed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:c2203f8065ff79d17386a38537c2c00991f9c36d5e510f97ac2ca7566bdfa51d"
+            ],
+            "scanner": "LICENSE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:38694830142d2b48d1c13f19dc69fb60d0a21f1099f42ee0228ad8b5f4ef6277"
+            ],
+            "scanner": "CODE_RISK",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:6d67ca912a87a48e29f0cd00d8d0be870b72f07e4db55f9466048da7f632e123"
+            ],
+            "scanner": "SECRETS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:d4cef6ba611228ea03487279de2040ba5a7a3577f8692def0262cd3a57c33ec6"
+            ],
+            "scanner": "HYGIENE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:3876538b6a6332f40ebd8bf6a5d7f22dd00eae2e7cd2b2379203ab5107678de9"
+            ],
+            "scanner": "UNICODE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:f7537b32b6053d655136509d042958a82f7d3d63b60a1be867fd31bff02077b1"
+            ],
+            "scanner": "QUALITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 6,
+              "medium": 2
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:70ea356d8968c73a9d8b89fba1502437d3db4c510d92eec3de1ccfe9c9e4feab"
+            ],
+            "scanner": "SCRIPT_LINT",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:e8679c62768f7f80c15a6dfd483da27827895f362822e941774c206a221a9e0b"
+            ],
+            "scanner": "HARNESS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": false,
+            "passed": null,
+            "references": [
+              "sha256:a495847f4022a6263af4576ef623e9b86dd840ad1fc0e57d0c6684b7677fdfb7"
+            ],
+            "scanner": "skillspector",
+            "severity_counts": {
+              "critical": null,
+              "high": null,
+              "low": null,
+              "medium": null
+            },
+            "status": "incomplete"
+          }
+        ],
+        "schema_version": 1,
+        "source": {
+          "content": {
+            "algorithm": "sha256-relative-file-manifest-v1",
+            "digest": "sha256:080622eb297ce99914bd08fbada178bed0eeb162a223017b8e6bb6b9a389eca8",
+            "manifest": [
+              {
+                "digest": "sha256:a79531195a9bdf942b301edf1588c8814ceb976557f4f0cb79bd9aa79e59d52e",
+                "member": "SKILL.md"
+              }
+            ],
+            "provenance": "reconstructed_from_declared_revision",
+            "scope": "pinned-agent-visible"
+          },
+          "lineage": null,
+          "owner": "local",
+          "repository": "thetechgy/agent-engineering-baseline",
+          "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+          "skill_id": "ansible",
+          "source_path": ".apm/skills/ansible"
+        }
+      },
+      "record_digest": "sha256:1fe7a5c1248960030ea77dc44ff9d51f5c2533585d114660124977c217738c09",
+      "record_id": "sha256:58f300724bba9baf3693b334b097c66ad2e933bbfb3b27d9612d8a908131838f",
+      "slot": "quality"
+    },
+    {
+      "admitted_at": "2026-11-30T00:00:33Z",
+      "class": "quality",
+      "execution": {
+        "completed_at": "2026-11-29T23:17:35Z",
+        "started_at": "2026-11-29T23:14:40Z"
+      },
+      "finding_counts": {
+        "critical": 0,
+        "high": 6,
+        "low": 9,
+        "medium": 9
+      },
+      "id": "sha256:59384da448d450fbdd219c86961015aa5a1ab434492767a465416f56719c0789",
+      "numeric_complete": false,
+      "provenance": {
+        "archive_digest": "sha256:8c5a78cf8aaabd85ee99158cd77480b19beedbfcef61f3d6e6bb441aae345676",
+        "artifact_id": 15334371924,
+        "attempt": 1,
+        "event": "push",
+        "repository": "thetechgy/agent-engineering-baseline",
+        "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+        "run_id": 46322221668,
+        "workflow_id": 313370522,
+        "workflow_path": ".github/workflows/validate.yml"
+      },
+      "record": {
+        "arms": [],
+        "availability": {
+          "provenance": "runtime_recorded",
+          "reasons": [
+            "scan_incomplete"
+          ],
+          "status": "incomplete"
+        },
+        "dataset": {
+          "authored_digest": null,
+          "authored_provenance": "unknown",
+          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "case_ids": [],
+          "owner": "unknown",
+          "staged_algorithm": null,
+          "staged_digest": null,
+          "staged_provenance": "unknown"
+        },
+        "kind": "static",
+        "metrics": [],
+        "policy": {
+          "attempts": {
+            "maximum": null,
+            "mode": "unknown",
+            "pass_threshold": null,
+            "stop_on_pass": null
+          },
+          "fields": {
+            "authorization_policy": null,
+            "baseline": null,
+            "codex": null,
+            "competing_revision": null,
+            "concurrency": null,
+            "deterministic_gate": null,
+            "docker_compose": null,
+            "environment": null,
+            "evaluator_revision": "f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3",
+            "fixture_boundary": null,
+            "grading": null,
+            "harbor": "0.25.0",
+            "model": null,
+            "provider": null,
+            "python": "3.14.10",
+            "standard_attempts": null,
+            "stop_on_pass": null,
+            "task_build": null,
+            "task_source": null,
+            "timeout_multiplier": null,
+            "upstream_revision": null,
+            "workspace_mode": null
+          },
+          "id": "sha256:8c8c6bc99cfddaff13254cee09f55ae9b56d717ad98731b0c75ff0b102d245a4",
+          "judge": {
+            "enabled": false,
+            "model": null,
+            "provider": null
+          },
+          "metric_set": null,
+          "patch_digest": null,
+          "provenance": "runtime_recorded",
+          "published_id": "skillevaluator-1.2.1-static-v1"
+        },
+        "run_id": null,
+        "scans": [
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:eeb26fdbf8d33e3002a9e2e9a4d010e5317352e6580970ea1c9e8345f7065b54"
+            ],
+            "scanner": "catalog-total",
+            "severity_counts": {
+              "critical": 0,
+              "high": 6,
+              "low": 9,
+              "medium": 9
+            },
+            "status": "failed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:54bf2c4e48ad33aec8bc535b3a9929a33730d23fce380a76183df54619f236c0"
+            ],
+            "scanner": "SCHEMA",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 4,
+              "medium": 2
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:dca2bcbeb9325ffb75ddeeedfc6d5a2777fc4975a2faed6b4d0b553985625dae"
+            ],
+            "scanner": "VERSION",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:93905c6fabbaeb782af3d61022d22fabbf7dbeeb3f595992ad191fccfb77e181"
+            ],
+            "scanner": "SECURITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 4,
+              "low": 0,
+              "medium": 5
+            },
+            "status": "failed"
+          },
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:0d06fbbe9769c6f5e4a94b9eaf2751d7920f20641a6351902d62ce3f4e9de48c"
+            ],
+            "scanner": "PII",
+            "severity_counts": {
+              "critical": 0,
+              "high": 2,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "failed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:6c39daded8b5f1dadc63befafaa8085f1cbfed5d05d908826b6316402269f7eb"
+            ],
+            "scanner": "LICENSE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:d0207704fb4c088765e79b25f170086d181bc78f4cb7f2d735f7ece89041e91a"
+            ],
+            "scanner": "CODE_RISK",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:48241c74bdfac681d6921a96e01b0df4376d4f7c7fa6232af02ec24e362f0df5"
+            ],
+            "scanner": "SECRETS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:cfaa9e164552410d03178710ffb3432181d3c364c5ce637d28b0ebf9d0979a06"
+            ],
+            "scanner": "HYGIENE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:645cdb00516a086c999b58bb3049ced149db9f224c7a6a456018f30cc41af8b6"
+            ],
+            "scanner": "UNICODE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:9b7a3d8f4d0957b994f945ee735088b511547f427c5519b28972163f47dd3d13"
+            ],
+            "scanner": "QUALITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 5,
+              "medium": 2
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:1e5d08a29d23f739f79cf2ade8c92db101908976c4ed2016d847a488e7bd1ead"
+            ],
+            "scanner": "SCRIPT_LINT",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:eb724e191192e889809d24cde0f88594a30eca663c2f0c916fcb5d2cf8b71d15"
+            ],
+            "scanner": "HARNESS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": false,
+            "passed": null,
+            "references": [
+              "sha256:eeb26fdbf8d33e3002a9e2e9a4d010e5317352e6580970ea1c9e8345f7065b54"
+            ],
+            "scanner": "skillspector",
+            "severity_counts": {
+              "critical": null,
+              "high": null,
+              "low": null,
+              "medium": null
+            },
+            "status": "incomplete"
+          }
+        ],
+        "schema_version": 1,
+        "source": {
+          "content": {
+            "algorithm": "sha256-relative-file-manifest-v1",
+            "digest": "sha256:506e78b501906831944d7c6559091c898de9476d42347c56381c950d0099d07d",
+            "manifest": [
+              {
+                "digest": "sha256:96088308ed8df85d9f369263de4ec02fefdb7f59fbccc2b4629991be7266e581",
+                "member": "EVALS.md"
+              },
+              {
+                "digest": "sha256:93f772d47f661cc721a211257f4a2aecabcc53ed77f0d4b16b754944128586c9",
+                "member": "MAINTENANCE.md"
+              },
+              {
+                "digest": "sha256:625107071889166612f64ac52920be2b9455f671e4ce1f805835f7fee14ef274",
+                "member": "SKILL.md"
+              },
+              {
+                "digest": "sha256:fce55e0ec0a56608d714f273afdbdc44017d0a4ebed73b61291cd0fdebbf434a",
+                "member": "references/compose-migration.md"
+              },
+              {
+                "digest": "sha256:adb6f7a2a07f2067036354cb57bb69e694d423f20bd578e09db6a5a799859168",
+                "member": "references/fedora-hosts.md"
+              },
+              {
+                "digest": "sha256:55a300354c77b6e59b5876b1b3a6b7e00f9525a21c9160fa5b3200a3a8128f23",
+                "member": "references/quadlet-systemd.md"
+              },
+              {
+                "digest": "sha256:6a8d789b72d821e3fed320ca84325086d5a42ced25912a4b52ea760a306111ff",
+                "member": "references/reverse-proxy.md"
+              },
+              {
+                "digest": "sha256:a5fc3f33815caa196d5f8d6cb090136bcccc88fb95dedb921c99bd0b3cf6b524",
+                "member": "references/rootless-networking.md"
+              },
+              {
+                "digest": "sha256:37e1fae3de6f4b7ae1ea3ccc2b0b84d7fd854ea2730a51f0e3b3b1bc9b2e1068",
+                "member": "references/security-storage-secrets.md"
+              },
+              {
+                "digest": "sha256:465321094bc936d8a9e187bd3b4daa1ab271b93242a2c07fe88c58db6bd4bdd5",
+                "member": "references/validation.md"
+              }
+            ],
+            "provenance": "reconstructed_from_declared_revision",
+            "scope": "pinned-agent-visible"
+          },
+          "lineage": null,
+          "owner": "local",
+          "repository": "thetechgy/agent-engineering-baseline",
+          "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+          "skill_id": "podman",
+          "source_path": ".apm/skills/podman"
+        }
+      },
+      "record_digest": "sha256:14e3d41ebb297148d6d311d93aab0049bcf548dfb60f22840b610f589e5a6b1a",
+      "record_id": "sha256:13875d347acf088c1e695a54ce69333f2703eb61ff1d59d665d14d338a21e608",
+      "slot": "quality"
+    },
+    {
+      "admitted_at": "2026-11-30T00:00:33Z",
+      "class": "quality",
+      "execution": {
+        "completed_at": "2026-11-29T23:17:35Z",
+        "started_at": "2026-11-29T23:14:40Z"
+      },
+      "finding_counts": {
+        "critical": 0,
+        "high": 0,
+        "low": 8,
+        "medium": 4
+      },
+      "id": "sha256:5d6ac7999b075986e931c8eb344766ecd503e9b7b481306d786458f1a56f31f5",
+      "numeric_complete": false,
+      "provenance": {
+        "archive_digest": "sha256:8c5a78cf8aaabd85ee99158cd77480b19beedbfcef61f3d6e6bb441aae345676",
+        "artifact_id": 15334371924,
+        "attempt": 1,
+        "event": "push",
+        "repository": "thetechgy/agent-engineering-baseline",
+        "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+        "run_id": 46322221668,
+        "workflow_id": 313370522,
+        "workflow_path": ".github/workflows/validate.yml"
+      },
+      "record": {
+        "arms": [],
+        "availability": {
+          "provenance": "runtime_recorded",
+          "reasons": [],
+          "status": "complete"
+        },
+        "dataset": {
+          "authored_digest": null,
+          "authored_provenance": "unknown",
+          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "case_ids": [],
+          "owner": "unknown",
+          "staged_algorithm": null,
+          "staged_digest": null,
+          "staged_provenance": "unknown"
+        },
+        "kind": "static",
+        "metrics": [],
+        "policy": {
+          "attempts": {
+            "maximum": null,
+            "mode": "unknown",
+            "pass_threshold": null,
+            "stop_on_pass": null
+          },
+          "fields": {
+            "authorization_policy": null,
+            "baseline": null,
+            "codex": null,
+            "competing_revision": null,
+            "concurrency": null,
+            "deterministic_gate": null,
+            "docker_compose": null,
+            "environment": null,
+            "evaluator_revision": "f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3",
+            "fixture_boundary": null,
+            "grading": null,
+            "harbor": "0.25.0",
+            "model": null,
+            "provider": null,
+            "python": "3.14.10",
+            "standard_attempts": null,
+            "stop_on_pass": null,
+            "task_build": null,
+            "task_source": null,
+            "timeout_multiplier": null,
+            "upstream_revision": null,
+            "workspace_mode": null
+          },
+          "id": "sha256:8c8c6bc99cfddaff13254cee09f55ae9b56d717ad98731b0c75ff0b102d245a4",
+          "judge": {
+            "enabled": false,
+            "model": null,
+            "provider": null
+          },
+          "metric_set": null,
+          "patch_digest": null,
+          "provenance": "runtime_recorded",
+          "published_id": "skillevaluator-1.2.1-static-v1"
+        },
+        "run_id": null,
+        "scans": [
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:b4b9debdcf800aba7496dcb1860df6fa0af81d583854609d8de1d2fe80d7724c"
+            ],
+            "scanner": "catalog-total",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 8,
+              "medium": 4
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:589f665af06e4c3be9f5407fcdad7b20846ae1607c1bcb76622bc35e6d384d70"
+            ],
+            "scanner": "SCHEMA",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 2,
+              "medium": 2
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:dec6943cd10cd6ea546906f98d3576b0445bd80861542bafba9e0cbfb819f617"
+            ],
+            "scanner": "VERSION",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:3d38486b5799983b8dcd6eb9be44e1c944843a13bdcdbc1d13782fcc30b3c10b"
+            ],
+            "scanner": "SECURITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:4bba9e338e6936ab872b10a40cd01a6ef552e4b270b95c29081538264e409e9b"
+            ],
+            "scanner": "PII",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:d9a8cc817330ae88fb22fc7bacc599c95320e8a1824104aee6ec8fc131cdf531"
+            ],
+            "scanner": "LICENSE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:c8a06dc86b7a865689d2c2b304735ecaa0106df628d165f8d1bc69ecab5b0f4e"
+            ],
+            "scanner": "CODE_RISK",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:fb980dc05005fff20ff050b0d00161a7aed273219c7446ea2a724628c398d5b5"
+            ],
+            "scanner": "SECRETS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:3feb3efe1452e50d5aad9a951f942df5b5834b89ff698e2550af87008aad2106"
+            ],
+            "scanner": "HYGIENE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:0ca0b1604dab561bba9cfd4c19d33afed93c2838274ce3d6c04f408bb99a1fbd"
+            ],
+            "scanner": "UNICODE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 1,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:c97530f9b95710ba6802cf0813d42a407aac1f8f457520f2d7b90fa317410d7c"
+            ],
+            "scanner": "QUALITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 5,
+              "medium": 2
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:750f37b297fe6e5cb3e98ceed12bd1acd3077e82a170fc1b752a899ef2adab40"
+            ],
+            "scanner": "SCRIPT_LINT",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:43f30fe78ae9c9e26b74933acfd2b3084236d264ba506e852ce2957207daa8f5"
+            ],
+            "scanner": "HARNESS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          }
+        ],
+        "schema_version": 1,
+        "source": {
+          "content": {
+            "algorithm": "sha256-relative-file-manifest-v1",
+            "digest": "sha256:18dab091e9e3b9817af70ce3d968d84939e96ebc8917f8f400ac6a7416905d66",
+            "manifest": [
+              {
+                "digest": "sha256:801cecfd42aeb32f3fd6083d9af08f44c8a5ca48202761533c072a10c06060c9",
+                "member": "SKILL.md"
+              }
+            ],
+            "provenance": "reconstructed_from_declared_revision",
+            "scope": "pinned-agent-visible"
+          },
+          "lineage": null,
+          "owner": "local",
+          "repository": "thetechgy/agent-engineering-baseline",
+          "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+          "skill_id": "powershell-module-engineering",
+          "source_path": ".apm/skills/powershell-module-engineering"
+        }
+      },
+      "record_digest": "sha256:e7720cbfb332e3d908efc45d9edd70ce634cacc124b89a91597d45e0d0634dac",
+      "record_id": "sha256:773ac9d006ae8586944b228411a1cf913178f2444dadec4c830d3c69eafff1c7",
+      "slot": "quality"
+    },
+    {
+      "admitted_at": "2026-11-30T00:00:33Z",
+      "class": "quality",
+      "execution": {
+        "completed_at": "2026-11-29T23:17:35Z",
+        "started_at": "2026-11-29T23:14:40Z"
+      },
+      "finding_counts": {
+        "critical": 0,
+        "high": 1,
+        "low": 7,
+        "medium": 5
+      },
+      "id": "sha256:a1eeb3b0ca05eb358e44946bcab0f6240ff0a9314fa6e4fda9a97ffedcb6331d",
+      "numeric_complete": false,
+      "provenance": {
+        "archive_digest": "sha256:8c5a78cf8aaabd85ee99158cd77480b19beedbfcef61f3d6e6bb441aae345676",
+        "artifact_id": 15334371924,
+        "attempt": 1,
+        "event": "push",
+        "repository": "thetechgy/agent-engineering-baseline",
+        "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+        "run_id": 46322221668,
+        "workflow_id": 313370522,
+        "workflow_path": ".github/workflows/validate.yml"
+      },
+      "record": {
+        "arms": [],
+        "availability": {
+          "provenance": "runtime_recorded",
+          "reasons": [],
+          "status": "complete"
+        },
+        "dataset": {
+          "authored_digest": null,
+          "authored_provenance": "unknown",
+          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "case_ids": [],
+          "owner": "unknown",
+          "staged_algorithm": null,
+          "staged_digest": null,
+          "staged_provenance": "unknown"
+        },
+        "kind": "static",
+        "metrics": [],
+        "policy": {
+          "attempts": {
+            "maximum": null,
+            "mode": "unknown",
+            "pass_threshold": null,
+            "stop_on_pass": null
+          },
+          "fields": {
+            "authorization_policy": null,
+            "baseline": null,
+            "codex": null,
+            "competing_revision": null,
+            "concurrency": null,
+            "deterministic_gate": null,
+            "docker_compose": null,
+            "environment": null,
+            "evaluator_revision": "f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3",
+            "fixture_boundary": null,
+            "grading": null,
+            "harbor": "0.25.0",
+            "model": null,
+            "provider": null,
+            "python": "3.14.10",
+            "standard_attempts": null,
+            "stop_on_pass": null,
+            "task_build": null,
+            "task_source": null,
+            "timeout_multiplier": null,
+            "upstream_revision": null,
+            "workspace_mode": null
+          },
+          "id": "sha256:8c8c6bc99cfddaff13254cee09f55ae9b56d717ad98731b0c75ff0b102d245a4",
+          "judge": {
+            "enabled": false,
+            "model": null,
+            "provider": null
+          },
+          "metric_set": null,
+          "patch_digest": null,
+          "provenance": "runtime_recorded",
+          "published_id": "skillevaluator-1.2.1-static-v1"
+        },
+        "run_id": null,
+        "scans": [
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:95dae4acd50fef3a2d70121ec9a8be39e6d1af1e365592c2307933d909510a79"
+            ],
+            "scanner": "catalog-total",
+            "severity_counts": {
+              "critical": 0,
+              "high": 1,
+              "low": 7,
+              "medium": 5
+            },
+            "status": "failed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:6dedf24e1f83d45a7a03aff90b4162bb31d23cef9b57caee04a6875034e76a48"
+            ],
+            "scanner": "SCHEMA",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 2,
+              "medium": 2
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:387da00c77be1efe47eb20bcc2ce46240922f17a5c9891e36de7add3566f94b2"
+            ],
+            "scanner": "VERSION",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:1d4f5da602fa3187ca571c9e4467a44504abaf8b322f768266b5c15dcf4cc36c"
+            ],
+            "scanner": "SECURITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 1,
+              "low": 0,
+              "medium": 1
+            },
+            "status": "failed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:98fe176414aa1df40670aa101e93ba9f14277b8154da01fc47449e0238ccac03"
+            ],
+            "scanner": "PII",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:52e75ea6800656cc509c5e664f10b03ebba7fc9e1ba985dd792af8ac6e32e557"
+            ],
+            "scanner": "LICENSE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:15582cd6de7e9ef6d0f869f00d993f9926f0bfbd42f3e5ab8508ad32c1107319"
+            ],
+            "scanner": "CODE_RISK",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:db2de0cc575a69b66f9994041aa74ee7db3a12759b14b7512223e2036cc9e348"
+            ],
+            "scanner": "SECRETS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:b1e1cb83b138a24d13353961f65902e15fb69d54399dd013573ca189b94df7f3"
+            ],
+            "scanner": "HYGIENE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:42eff1726f45d16fed8a00d4f8a3ba3d61ec7c95c23abbbd72fd04141fa52ba3"
+            ],
+            "scanner": "UNICODE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:727cf2ed1486e86bb04c8b7442bd3a1c21dd62ecc880c015c235cc93429b8208"
+            ],
+            "scanner": "QUALITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 5,
+              "medium": 2
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:55e3fbb114bd766386b0215914a98b40d1b97f489994c1869985353323913810"
+            ],
+            "scanner": "SCRIPT_LINT",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:72d83c5eac4595fa018b4a5fc4fcfab966bf97950d05bcbb73ca422fad478d5e"
+            ],
+            "scanner": "HARNESS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          }
+        ],
+        "schema_version": 1,
+        "source": {
+          "content": {
+            "algorithm": "sha256-relative-file-manifest-v1",
+            "digest": "sha256:8a0486315d9e6462604e467c28c733640142865f5cf2ef7cba769c3cdb014719",
+            "manifest": [
+              {
+                "digest": "sha256:2dc7898d11fb55a1a042d46e6e60800d0f948253c5216efa3e470e8914cc84ab",
+                "member": "SKILL.md"
+              }
+            ],
+            "provenance": "reconstructed_from_declared_revision",
+            "scope": "pinned-agent-visible"
+          },
+          "lineage": null,
+          "owner": "local",
+          "repository": "thetechgy/agent-engineering-baseline",
+          "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+          "skill_id": "agent-safety",
+          "source_path": ".apm/skills/agent-safety"
+        }
+      },
+      "record_digest": "sha256:bb0c0693a389ed0b4c857420100a4e3c272e91cd6131ae81c7ca1f47c407cbc8",
+      "record_id": "sha256:60f56d1573ca871305399b6626f36d44ee933b189dee5a579a259d0d1f96e5c8",
+      "slot": "quality"
+    },
+    {
+      "admitted_at": "2026-11-30T00:00:33Z",
+      "class": "quality",
+      "execution": {
+        "completed_at": "2026-11-29T23:17:35Z",
+        "started_at": "2026-11-29T23:14:40Z"
+      },
+      "finding_counts": {
+        "critical": 0,
+        "high": 0,
+        "low": 7,
+        "medium": 5
+      },
+      "id": "sha256:b5d5109367ff59089a3ca1509dc3c5bd16267b1ac0c60f102766bf29772f6825",
+      "numeric_complete": false,
+      "provenance": {
+        "archive_digest": "sha256:8c5a78cf8aaabd85ee99158cd77480b19beedbfcef61f3d6e6bb441aae345676",
+        "artifact_id": 15334371924,
+        "attempt": 1,
+        "event": "push",
+        "repository": "thetechgy/agent-engineering-baseline",
+        "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+        "run_id": 46322221668,
+        "workflow_id": 313370522,
+        "workflow_path": ".github/workflows/validate.yml"
+      },
+      "record": {
+        "arms": [],
+        "availability": {
+          "provenance": "runtime_recorded",
+          "reasons": [
+            "scan_incomplete"
+          ],
+          "status": "incomplete"
+        },
+        "dataset": {
+          "authored_digest": null,
+          "authored_provenance": "unknown",
+          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "case_ids": [],
+          "owner": "unknown",
+          "staged_algorithm": null,
+          "staged_digest": null,
+          "staged_provenance": "unknown"
+        },
+        "kind": "static",
+        "metrics": [],
+        "policy": {
+          "attempts": {
+            "maximum": null,
+            "mode": "unknown",
+            "pass_threshold": null,
+            "stop_on_pass": null
+          },
+          "fields": {
+            "authorization_policy": null,
+            "baseline": null,
+            "codex": null,
+            "competing_revision": null,
+            "concurrency": null,
+            "deterministic_gate": null,
+            "docker_compose": null,
+            "environment": null,
+            "evaluator_revision": "f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3",
+            "fixture_boundary": null,
+            "grading": null,
+            "harbor": "0.25.0",
+            "model": null,
+            "provider": null,
+            "python": "3.14.10",
+            "standard_attempts": null,
+            "stop_on_pass": null,
+            "task_build": null,
+            "task_source": null,
+            "timeout_multiplier": null,
+            "upstream_revision": null,
+            "workspace_mode": null
+          },
+          "id": "sha256:8c8c6bc99cfddaff13254cee09f55ae9b56d717ad98731b0c75ff0b102d245a4",
+          "judge": {
+            "enabled": false,
+            "model": null,
+            "provider": null
+          },
+          "metric_set": null,
+          "patch_digest": null,
+          "provenance": "runtime_recorded",
+          "published_id": "skillevaluator-1.2.1-static-v1"
+        },
+        "run_id": null,
+        "scans": [
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:5cfde20e8ec7cf2b822ee43b10232ec6ebaa6807759efa57b43b12e1aa494edf"
+            ],
+            "scanner": "catalog-total",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 7,
+              "medium": 5
+            },
+            "status": "incomplete"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:b73d12f33ac1115f8507eb45f78d4426d760f1d24e5f6985c180d5095f64c91e"
+            ],
+            "scanner": "SCHEMA",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 2,
+              "medium": 2
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:f5c349fad4a4b12eaa9e70efb424d377a0222d95707e355c31ac51787073953a"
+            ],
+            "scanner": "VERSION",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:5065c390befaaf818245ad3cd0280a8f262502bc979ad67f708dc100fc659e1f"
+            ],
+            "scanner": "SECURITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "incomplete"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:f2e4f4ef0094ee2b5b7d11ec2a9921fc6f02090cf4a711f8c4e694f42379ca4a"
+            ],
+            "scanner": "PII",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:8caed8c2ee56a364231cdb21539fa057ff8fe017209fa9aa2af3a42ecf488a7e"
+            ],
+            "scanner": "LICENSE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:12e77b8c1d10fb698eedc808631488edb7dd665ee6fe3fdba5c65415b15f491c"
+            ],
+            "scanner": "CODE_RISK",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:451b6038b45679943ecff4114938f6db4cb0b774ae622b8b8e7286438933fbe2"
+            ],
+            "scanner": "SECRETS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:263c761fc6a45f2b3a6f2a4065260d266384a1983c7e9ebb24dd757411aee9d3"
+            ],
+            "scanner": "HYGIENE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:947e1aed986bbd0eed41c6c9d46bf826f57282bc43b39f1fcf7f6ae09240fccb"
+            ],
+            "scanner": "UNICODE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:7ac16a7ade11c036c40518a5135782a19c9914fa3c43a01f0c3adcbdf9a2557f"
+            ],
+            "scanner": "QUALITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 5,
+              "medium": 3
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:2bae39830e29dff7fc84c0f431ec6bc17ea738add15d0bc268abc7470c43d95e"
+            ],
+            "scanner": "SCRIPT_LINT",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:bb4d6488317d3bf594f4985bd0aa0809f8cf173f53cd8f0070212dfcca3cb23e"
+            ],
+            "scanner": "HARNESS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": false,
+            "passed": null,
+            "references": [
+              "sha256:5cfde20e8ec7cf2b822ee43b10232ec6ebaa6807759efa57b43b12e1aa494edf"
+            ],
+            "scanner": "skillspector",
+            "severity_counts": {
+              "critical": null,
+              "high": null,
+              "low": null,
+              "medium": null
+            },
+            "status": "incomplete"
+          }
+        ],
+        "schema_version": 1,
+        "source": {
+          "content": {
+            "algorithm": "sha256-relative-file-manifest-v1",
+            "digest": "sha256:d3641c5190c1b86d8e853adc8f3c68fe6376b5fdaf5c1d90c610a745102ff03e",
+            "manifest": [
+              {
+                "digest": "sha256:b57df2ff4072b2e25744ae2bd530b02bbb6ab83a22a0d374c73d48de4dc70887",
+                "member": "SKILL.md"
+              },
+              {
+                "digest": "sha256:6d05a890eb1c53c59755f9e560c05d65467a614d36af7c812f4a32c89b47f4e9",
+                "member": "references/compatibility-and-migration.md"
+              },
+              {
+                "digest": "sha256:3b80a98abfefdcd9a765da9a9436caa43de6a873e57253f1ecfb36e1095ea4b8",
+                "member": "references/execution.md"
+              }
+            ],
+            "provenance": "reconstructed_from_declared_revision",
+            "scope": "pinned-agent-visible"
+          },
+          "lineage": null,
+          "owner": "local",
+          "repository": "thetechgy/agent-engineering-baseline",
+          "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+          "skill_id": "powershell-pester-6",
+          "source_path": ".apm/skills/powershell-pester-6"
+        }
+      },
+      "record_digest": "sha256:8beb20e9e3880d252c43b84f94704c3a1d486df5623b4dab017492b08577891c",
+      "record_id": "sha256:1f1b1cd54ef1a5d1781f48b69c2dd6f8c02d29f3cbd868c4fb410191c0f4993e",
+      "slot": "quality"
+    },
+    {
+      "admitted_at": "2026-11-30T00:00:33Z",
+      "class": "quality",
+      "execution": {
+        "completed_at": "2026-11-29T23:17:35Z",
+        "started_at": "2026-11-29T23:14:40Z"
+      },
+      "finding_counts": {
+        "critical": 0,
+        "high": 0,
+        "low": 8,
+        "medium": 7
+      },
+      "id": "sha256:eda3affe43ca54da800cc4e9a1c5eaba5f30e5823efd78638225310be5908914",
+      "numeric_complete": false,
+      "provenance": {
+        "archive_digest": "sha256:8c5a78cf8aaabd85ee99158cd77480b19beedbfcef61f3d6e6bb441aae345676",
+        "artifact_id": 15334371924,
+        "attempt": 1,
+        "event": "push",
+        "repository": "thetechgy/agent-engineering-baseline",
+        "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+        "run_id": 46322221668,
+        "workflow_id": 313370522,
+        "workflow_path": ".github/workflows/validate.yml"
+      },
+      "record": {
+        "arms": [],
+        "availability": {
+          "provenance": "runtime_recorded",
+          "reasons": [
+            "scan_incomplete"
+          ],
+          "status": "incomplete"
+        },
+        "dataset": {
+          "authored_digest": null,
+          "authored_provenance": "unknown",
+          "case_cohort_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "case_ids": [],
+          "owner": "unknown",
+          "staged_algorithm": null,
+          "staged_digest": null,
+          "staged_provenance": "unknown"
+        },
+        "kind": "static",
+        "metrics": [],
+        "policy": {
+          "attempts": {
+            "maximum": null,
+            "mode": "unknown",
+            "pass_threshold": null,
+            "stop_on_pass": null
+          },
+          "fields": {
+            "authorization_policy": null,
+            "baseline": null,
+            "codex": null,
+            "competing_revision": null,
+            "concurrency": null,
+            "deterministic_gate": null,
+            "docker_compose": null,
+            "environment": null,
+            "evaluator_revision": "f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3",
+            "fixture_boundary": null,
+            "grading": null,
+            "harbor": "0.25.0",
+            "model": null,
+            "provider": null,
+            "python": "3.14.10",
+            "standard_attempts": null,
+            "stop_on_pass": null,
+            "task_build": null,
+            "task_source": null,
+            "timeout_multiplier": null,
+            "upstream_revision": null,
+            "workspace_mode": null
+          },
+          "id": "sha256:8c8c6bc99cfddaff13254cee09f55ae9b56d717ad98731b0c75ff0b102d245a4",
+          "judge": {
+            "enabled": false,
+            "model": null,
+            "provider": null
+          },
+          "metric_set": null,
+          "patch_digest": null,
+          "provenance": "runtime_recorded",
+          "published_id": "skillevaluator-1.2.1-static-v1"
+        },
+        "run_id": null,
+        "scans": [
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:baf64785b82a51462624215e317337fc745c30b4f8c4bf07e71f1301618f5767"
+            ],
+            "scanner": "catalog-total",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 8,
+              "medium": 7
+            },
+            "status": "incomplete"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:8a81560357e1b582e103ae4d358488eaf9a26c8a0c45b9aa85538cc617bbed70"
+            ],
+            "scanner": "SCHEMA",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 2,
+              "medium": 3
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:8214d965e81d5abd2c468cd69ce82f4ac0043dd8ffeea151616ae71413105a96"
+            ],
+            "scanner": "VERSION",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": false,
+            "references": [
+              "sha256:2087e8e5f610297b19618d25ff7f78b3e483e2cbfa96472aad77f5cb3619bf1c"
+            ],
+            "scanner": "SECURITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "incomplete"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:71fe44af77018c8c8a607e8fa1a754538b03de32a29ef633a95816791fefab67"
+            ],
+            "scanner": "PII",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:1da148b3a2436bf54e9bdfdec61136954abf0b6475ef087c602b6af61fa8b820"
+            ],
+            "scanner": "LICENSE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:d08311574e045f227dbf2127ca6fb6c7f5e59c04aa379ddc7c1098453359512f"
+            ],
+            "scanner": "CODE_RISK",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:583410406d27daf8504f2132c65e144f7b4db602e5aa386aac94fcff90431f86"
+            ],
+            "scanner": "SECRETS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:35470efbc6ddaffeefe1e0c091916896e66a1d5620d20fc1a729447533904bbd"
+            ],
+            "scanner": "HYGIENE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:b7d945bd14e71de2d49e7a192b4ca0492f9c06ef4f8542c2d0b8a982e6c7a837"
+            ],
+            "scanner": "UNICODE",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:c49002cc32b72ba3a6fc45e38da9107589a6a05fae673e7225b477ad92c35ec9"
+            ],
+            "scanner": "QUALITY",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 5,
+              "medium": 4
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:45b0c238a532c7e9fd938d22ecccf6c2aabc10c3998d61707a8be81433f99edf"
+            ],
+            "scanner": "SCRIPT_LINT",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 0,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": true,
+            "passed": true,
+            "references": [
+              "sha256:2fae63886dc410a8bbcbe412005096db3349f04f85f431e58ad85646aa625c51"
+            ],
+            "scanner": "HARNESS",
+            "severity_counts": {
+              "critical": 0,
+              "high": 0,
+              "low": 1,
+              "medium": 0
+            },
+            "status": "passed"
+          },
+          {
+            "blocking": false,
+            "passed": null,
+            "references": [
+              "sha256:baf64785b82a51462624215e317337fc745c30b4f8c4bf07e71f1301618f5767"
+            ],
+            "scanner": "skillspector",
+            "severity_counts": {
+              "critical": null,
+              "high": null,
+              "low": null,
+              "medium": null
+            },
+            "status": "incomplete"
+          }
+        ],
+        "schema_version": 1,
+        "source": {
+          "content": {
+            "algorithm": "sha256-relative-file-manifest-v1",
+            "digest": "sha256:bd38520667287390ab5b35bf3a81033b1a1d0eae7f0545ec907410ba39ad1216",
+            "manifest": [
+              {
+                "digest": "sha256:96d578e9646cd80ff6e1bedb26069222ad37b473960f3c0cc069716484b22553",
+                "member": "SKILL.md"
+              }
+            ],
+            "provenance": "reconstructed_from_declared_revision",
+            "scope": "pinned-agent-visible"
+          },
+          "lineage": null,
+          "owner": "local",
+          "repository": "thetechgy/agent-engineering-baseline",
+          "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+          "skill_id": "a11y",
+          "source_path": ".apm/skills/a11y"
+        }
+      },
+      "record_digest": "sha256:ab95043a67ba3b93284c43abc15999cf45f72c074eda9a31b4616c3c0ed96765",
+      "record_id": "sha256:6c20d6a72ffca2fa568ae7bb4a9067d1ef0a0c751cd17e1f6ad02be6ded5f5ca",
+      "slot": "quality"
+    },
+    {
+      "admitted_at": "2026-11-30T00:00:33Z",
+      "class": "diagnostic",
+      "execution": {
+        "completed_at": "2026-11-30T00:00:06Z",
+        "started_at": "2026-11-29T23:14:40Z"
+      },
+      "finding_counts": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "id": "sha256:0a7588f133467962c7d0bda8b4a42830102eaa4a00b33223e4a1281ca650fb9b",
+      "numeric_complete": false,
+      "provenance": {
+        "archive_digest": "sha256:eb6dca850e837f756b53ae622b048ac3c4e905c16a080cc066fb7d8e41dffaa0",
+        "artifact_id": 15336585132,
+        "attempt": 1,
+        "event": "push",
+        "repository": "thetechgy/agent-engineering-baseline",
+        "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+        "run_id": 46322221668,
+        "workflow_id": 313370522,
+        "workflow_path": ".github/workflows/validate.yml"
+      },
+      "record": {
+        "arms": [
+          {
+            "condition": {
+              "build_digest": "sha256:50b951c77e57fcbe70a37e6b4387eee669c74d814ed8b808272eff2ab194a865",
+              "competing_skills": [],
+              "execution": {
+                "authorization_policy": null,
+                "base_image_mode": "recorded_staging",
+                "environment": "docker",
+                "fixture_boundary": "separate-verifier-v1",
+                "task_source": "native_harbor"
+              },
+              "fixture_digest": "sha256:9dd6c53ce8090ff3790ff2274d8067775a5605def5cc80479bf2c85ef6330060",
+              "id": "sha256:8e1d77a5f44f54340bafe6cf7696d30f850734de2f3226f0d00e17409728f2a6",
+              "instruction_digest": "sha256:b5467c6a132921b3b3caca771c63baf0d681327e8db2846bf771d8d7a81f8dc7",
+              "provenance": "runtime_recorded",
+              "target_present": true,
+              "workspace_mode": "isolated"
+            },
+            "coverage": {
+              "case_details": "complete",
+              "expected_attempts": 26,
+              "expected_cases": 26,
+              "recorded_attempts": 26,
+              "scored_attempts": 18,
+              "unscored_attempts": 8
+            },
+            "execution_error_count": 10,
+            "execution_status": "failed",
+            "name": "with_skill",
+            "rubric": {
+              "passed_cases": null,
+              "threshold": null,
+              "total_cases": null
+            }
+          },
+          {
+            "condition": {
+              "build_digest": "sha256:50b951c77e57fcbe70a37e6b4387eee669c74d814ed8b808272eff2ab194a865",
+              "competing_skills": [],
+              "execution": {
+                "authorization_policy": null,
+                "base_image_mode": "recorded_staging",
+                "environment": "docker",
+                "fixture_boundary": "separate-verifier-v1",
+                "task_source": "native_harbor"
+              },
+              "fixture_digest": "sha256:9dd6c53ce8090ff3790ff2274d8067775a5605def5cc80479bf2c85ef6330060",
+              "id": "sha256:7fad973496c1a0255b2f66262c673e267a9076e2a38af426053857678505fee4",
+              "instruction_digest": "sha256:b5467c6a132921b3b3caca771c63baf0d681327e8db2846bf771d8d7a81f8dc7",
+              "provenance": "runtime_recorded",
+              "target_present": false,
+              "workspace_mode": "isolated"
+            },
+            "coverage": {
+              "case_details": "complete",
+              "expected_attempts": 26,
+              "expected_cases": 26,
+              "recorded_attempts": 26,
+              "scored_attempts": 18,
+              "unscored_attempts": 8
+            },
+            "execution_error_count": 10,
+            "execution_status": "failed",
+            "name": "without_skill",
+            "rubric": {
+              "passed_cases": null,
+              "threshold": null,
+              "total_cases": null
+            }
+          }
+        ],
+        "availability": {
+          "provenance": "runtime_recorded",
+          "reasons": [
+            "coverage_missing",
+            "execution_incomplete",
+            "metadata_missing"
+          ],
+          "status": "incomplete"
+        },
+        "dataset": {
+          "authored_digest": "sha256:d88ca30e62a2eadd33424215b01bd4181ea7988e6cdfb4a209b2028397e456b0",
+          "authored_provenance": "runtime_recorded",
+          "case_cohort_digest": "sha256:1630284ecb507fb436fdc25b8b5db7ad13177b6418f8f1a6cf603b1baa8bc491",
+          "case_ids": [
+            "pester-001-classic",
+            "pester-001-data",
+            "pester-001-empty",
+            "pester-001-failure-text",
+            "pester-001-malformed",
+            "pester-001-missing-runtime",
+            "pester-001-skipped",
+            "pester-001-standalone",
+            "pester-001-timeout",
+            "pester-001-unsupported",
+            "pester-001-version-drift",
+            "pester-001-weak",
+            "pester-002-classic",
+            "pester-002-data",
+            "pester-002-weak",
+            "pester-003-external",
+            "pester-003-module",
+            "pester-003-weak",
+            "pester-003-wrong-scope",
+            "pester-004-broken-discovery",
+            "pester-004-compact",
+            "pester-004-discovery",
+            "pester-004-inline",
+            "pester-004-weak",
+            "pester-005-good",
+            "pester-005-wrong"
+          ],
+          "owner": "overlay",
+          "staged_algorithm": "sha256-staged-task-inputs-v1",
+          "staged_digest": "sha256:f4d0622dc271ac7959ce5768a8b32bacc3d828aeb5f84386579d485fedfa85ee",
+          "staged_provenance": "runtime_recorded"
+        },
+        "kind": "behavioral",
+        "metrics": [],
+        "policy": {
+          "attempts": {
+            "maximum": 1,
+            "mode": "unknown",
+            "pass_threshold": null,
+            "stop_on_pass": false
+          },
+          "fields": {
+            "authorization_policy": null,
+            "baseline": true,
+            "codex": null,
+            "competing_revision": null,
+            "concurrency": 2,
+            "deterministic_gate": null,
+            "docker_compose": null,
+            "environment": "docker",
+            "evaluator_revision": "f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3",
+            "fixture_boundary": null,
+            "grading": "custom_only",
+            "harbor": "0.25.0",
+            "model": null,
+            "provider": null,
+            "python": "3.14.10",
+            "standard_attempts": null,
+            "stop_on_pass": false,
+            "task_build": null,
+            "task_source": "native_harbor",
+            "timeout_multiplier": 1.0,
+            "upstream_revision": null,
+            "workspace_mode": "isolated"
+          },
+          "id": "sha256:015e5e5ae672c1ded4ad02f365be77205cab72764f07fa950ac0eb76ad65c949",
+          "judge": {
+            "enabled": false,
+            "model": null,
+            "provider": null
+          },
+          "metric_set": "custom-only",
+          "patch_digest": "sha256:18b217f7e88289911617f27a6ff5ba5638a73336f12509fdcf3caef4f9ce135f",
+          "producer_profile": "skillevaluator-1.2.1-benchmark-candidate-v1",
+          "provenance": "runtime_recorded",
+          "published_id": null,
+          "scoring_policy": "custom-overall-v1"
+        },
+        "run_id": "qualification",
+        "scans": [],
+        "schema_version": 2,
+        "source": {
+          "content": {
+            "algorithm": "sha256-relative-file-manifest-v1",
+            "digest": "sha256:d3641c5190c1b86d8e853adc8f3c68fe6376b5fdaf5c1d90c610a745102ff03e",
+            "manifest": [
+              {
+                "digest": "sha256:b57df2ff4072b2e25744ae2bd530b02bbb6ab83a22a0d374c73d48de4dc70887",
+                "member": "SKILL.md"
+              },
+              {
+                "digest": "sha256:6d05a890eb1c53c59755f9e560c05d65467a614d36af7c812f4a32c89b47f4e9",
+                "member": "references/compatibility-and-migration.md"
+              },
+              {
+                "digest": "sha256:3b80a98abfefdcd9a765da9a9436caa43de6a873e57253f1ecfb36e1095ea4b8",
+                "member": "references/execution.md"
+              }
+            ],
+            "provenance": "configured",
+            "scope": "pinned-agent-visible"
+          },
+          "lineage": null,
+          "owner": "local",
+          "repository": "thetechgy/agent-engineering-baseline",
+          "revision": "938722c6a89522b534179cd17244f64cac44e69f",
+          "skill_id": "powershell-pester-6",
+          "source_path": ".apm/skills/powershell-pester-6"
+        }
+      },
+      "record_digest": "sha256:1a79037d45d3d7fb6979b1c25a4ccc667c060a417f19af4dedd665238d15916f",
+      "record_id": "sha256:d45bb24558af819a6b9cedcb68bc9269619c0e7668a073aa8ba15d9aa7e1ec32",
+      "slot": "oracle--powershell-pester-6"
     }
   ],
   "protected": [
     "sha256:0bbd4c10a883e8dbed3b5e90b6061363036366ce397d46c86c01efd00da59da2"
   ],
-  "retained_at": "2026-11-28T18:32:21Z",
+  "retained_at": "2026-11-30T00:00:33Z",
   "schema_version": 1
 }
