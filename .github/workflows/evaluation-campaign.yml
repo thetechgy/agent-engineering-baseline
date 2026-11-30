@@ -1,5 +1,5 @@
 name: Reusable evaluation qualification
-run-name: ${{ inputs.allocation != '' && format('Evaluation campaign {0}', inputs.allocation) || 'Credential-free reusable campaign preparation' }}
+run-name: ${{ inputs.provider_connectivity && 'gh-014 credential-free provider connectivity' || inputs.allocation != '' && format('Evaluation campaign {0}', inputs.allocation) || 'Credential-free reusable campaign preparation' }}
 on:
   workflow_dispatch:
     inputs:
@@ -35,6 +35,10 @@ on:
         description: 'Credential-free fresh admission of an existing preparation artifact ID; allocation must be empty.'
         type: string
         default: ''
+      provider_connectivity:
+        description: 'Run the gh-014 one-shot credential-free connectivity diagnostic on its diagnostic branch.'
+        type: boolean
+        default: false
       allocation:
         description: 'Empty for credential-free preparation. Future approval: campaign-<SHA>-<campaign>-prep<ID>-usd<reviewed budget>-<nonce>.'
         type: string
@@ -50,8 +54,48 @@ concurrency:
   group: reusable-evaluation-${{ inputs.allocation != '' && format('live-{0}', github.ref) || format('diagnostic-{0}', github.run_id) }}
   cancel-in-progress: false
 jobs:
+  gh-connectivity:
+    name: gh-014 provider connectivity without credentials
+    if: github.ref == 'refs/heads/diag/roadmap-16-gh-connectivity' && github.run_attempt == 1 && inputs.provider_connectivity && inputs.campaign == 'gh-014-current-v1-1720-sol62' && inputs.allocation == '' && inputs.preparation_artifact == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHON_DOTENV_DISABLED: '1'
+      HARBOR_TELEMETRY: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.CAMPAIGN_UV_VERSION }}
+          enable-cache: false
+      - name: Acquire the same pinned runtime and Compose setup as the live job
+        run: |
+          bash .github/scripts/setup-campaign-authentication.sh "$CAMPAIGN_ID"
+          bash .github/scripts/setup-compose.sh
+          APM_INSTALL_DIR="$RUNNER_TEMP/apm/bin" bash scripts/bootstrap.sh --cli-only
+          echo "APM_EXECUTABLE=$RUNNER_TEMP/apm/bin/apm" >> "$GITHUB_ENV"
+      - name: Check unauthenticated HTTPS from the host and agent container
+        run: |
+          "$SKILL_CURRENT_PYTHON" -B .github/scripts/diagnose_gh_014_connectivity.py \
+            --output "$RUNNER_TEMP/gh-014-connectivity"
+      - name: Retain network measurements
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gh-014-provider-connectivity
+          path: ${{ runner.temp }}/gh-014-connectivity/connectivity.json
+          if-no-files-found: warn
+          retention-days: 90
+
   qualify:
-    if: inputs.allocation == '' && inputs.preparation_artifact == ''
+    if: github.ref != 'refs/heads/diag/roadmap-16-gh-connectivity' && inputs.provider_connectivity == false && inputs.allocation == '' && inputs.preparation_artifact == ''
     outputs:
       artifact-id: ${{ steps.preparation-artifact.outputs.artifact-id }}
     permissions:
@@ -146,7 +190,7 @@ jobs:
 
   retrospective:
     name: Grade authenticated retained submission without inference
-    if: inputs.allocation == '' && inputs.preparation_artifact == '' && inputs.campaign == 'boolean-effectiveness-v1-sol62'
+    if: github.ref != 'refs/heads/diag/roadmap-16-gh-connectivity' && inputs.allocation == '' && inputs.preparation_artifact == '' && inputs.campaign == 'boolean-effectiveness-v1-sol62'
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -240,7 +284,7 @@ jobs:
 
   inspect:
     name: Inspect selected artifact on a fresh runner without credentials
-    if: github.event_name == 'workflow_dispatch' && inputs.allocation == '' && inputs.preparation_artifact != ''
+    if: github.ref != 'refs/heads/diag/roadmap-16-gh-connectivity' && github.event_name == 'workflow_dispatch' && inputs.allocation == '' && inputs.preparation_artifact != ''
     permissions:
       contents: read
       actions: read
@@ -291,7 +335,7 @@ jobs:
 
   authenticate:
     name: Authenticate a future separately approved dispatch
-    if: github.event_name == 'workflow_dispatch' && inputs.allocation != '' && inputs.preparation_artifact == '' && github.run_attempt == 1
+    if: github.ref != 'refs/heads/diag/roadmap-16-gh-connectivity' && github.event_name == 'workflow_dispatch' && inputs.allocation != '' && inputs.preparation_artifact == '' && github.run_attempt == 1
     permissions:
       contents: read
       actions: read
@@ -339,7 +383,7 @@ jobs:
   live:
     name: Future approved selected comparison
     needs: authenticate
-    if: github.event_name == 'workflow_dispatch' && inputs.allocation != '' && inputs.preparation_artifact == '' && github.run_attempt == 1
+    if: github.ref != 'refs/heads/diag/roadmap-16-gh-connectivity' && github.event_name == 'workflow_dispatch' && inputs.allocation != '' && inputs.preparation_artifact == '' && github.run_attempt == 1
     environment:
       name: skill-benchmark
       deployment: false
