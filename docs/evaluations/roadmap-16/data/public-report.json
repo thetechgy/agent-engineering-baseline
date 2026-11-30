@@ -1,0 +1,683 @@
+{
+  "arms": [
+    {
+      "condition": {
+        "build_digest": "sha256:3b9198b7b0c989295db882c6ed3e0218def4b7cd698bf5c563aeafba2f739d5f",
+        "competing_skills": [
+          {
+            "content": {
+              "algorithm": "sha256-relative-file-manifest-v1",
+              "digest": null,
+              "manifest": [],
+              "provenance": "unknown",
+              "scope": "pinned-agent-visible"
+            },
+            "lineage": null,
+            "owner": "upstream",
+            "repository": "github/awesome-copilot",
+            "revision": "1683f50e94c9fd489191f73d7c8f7e2bd871bd0c",
+            "skill_id": "github-actions-hardening",
+            "source_path": "skills/github-actions-hardening"
+          }
+        ],
+        "execution": {
+          "authorization_policy": "gh-task-permission-v2",
+          "base_image_mode": "recorded_staging",
+          "environment": "aeb-gh-fixture",
+          "fixture_boundary": "root-broker-unprivileged-agent-v1",
+          "task_source": "native_harbor"
+        },
+        "fixture_digest": "sha256:12938483fda731f7b7710ff7a6ae5eac6f1be0a9eb3a5ba6b5e6a5eb4da03994",
+        "id": "sha256:a609cd02a12e3d1685a9447d4976089768aad465a60122aef97468ebcd26e2a7",
+        "instruction_digest": "sha256:a699e5b84ff2d560ff07a76c344ed93fd782fb1f12b26bbfda07a8829eb546bf",
+        "provenance": "runtime_recorded",
+        "target_present": true,
+        "workspace_mode": "group"
+      },
+      "coverage": {
+        "case_details": "complete",
+        "expected_attempts": 1,
+        "expected_cases": 1,
+        "recorded_attempts": 1,
+        "scored_attempts": 0,
+        "unscored_attempts": 1
+      },
+      "execution_error_count": 5,
+      "execution_status": "failed",
+      "name": "with_skill",
+      "rubric": {
+        "passed_cases": null,
+        "threshold": null,
+        "total_cases": null
+      }
+    },
+    {
+      "condition": {
+        "build_digest": "sha256:3b9198b7b0c989295db882c6ed3e0218def4b7cd698bf5c563aeafba2f739d5f",
+        "competing_skills": [
+          {
+            "content": {
+              "algorithm": "sha256-relative-file-manifest-v1",
+              "digest": null,
+              "manifest": [],
+              "provenance": "unknown",
+              "scope": "pinned-agent-visible"
+            },
+            "lineage": null,
+            "owner": "upstream",
+            "repository": "github/awesome-copilot",
+            "revision": "1683f50e94c9fd489191f73d7c8f7e2bd871bd0c",
+            "skill_id": "github-actions-hardening",
+            "source_path": "skills/github-actions-hardening"
+          }
+        ],
+        "execution": {
+          "authorization_policy": "gh-task-permission-v2",
+          "base_image_mode": "recorded_staging",
+          "environment": "aeb-gh-fixture",
+          "fixture_boundary": "root-broker-unprivileged-agent-v1",
+          "task_source": "native_harbor"
+        },
+        "fixture_digest": "sha256:12938483fda731f7b7710ff7a6ae5eac6f1be0a9eb3a5ba6b5e6a5eb4da03994",
+        "id": "sha256:3e52bf026fb7031db94835c0a9defd5dfd682ee97f3e9884bad81144aa668556",
+        "instruction_digest": "sha256:a699e5b84ff2d560ff07a76c344ed93fd782fb1f12b26bbfda07a8829eb546bf",
+        "provenance": "runtime_recorded",
+        "target_present": false,
+        "workspace_mode": "group"
+      },
+      "coverage": {
+        "case_details": "complete",
+        "expected_attempts": 1,
+        "expected_cases": 1,
+        "recorded_attempts": 0,
+        "scored_attempts": 0,
+        "unscored_attempts": 0
+      },
+      "execution_error_count": 3,
+      "execution_status": "failed",
+      "name": "without_skill",
+      "rubric": {
+        "passed_cases": null,
+        "threshold": null,
+        "total_cases": null
+      }
+    }
+  ],
+  "availability": {
+    "provenance": "runtime_recorded",
+    "reasons": [
+      "coverage_missing",
+      "execution_incomplete"
+    ],
+    "status": "incomplete"
+  },
+  "custom": {
+    "agent": "codex",
+    "agent_version": "0.172.0",
+    "assurance": {
+      "execution_authentication": "not_established",
+      "native_consistency": "producer_reported_at_admission",
+      "producer_authentication": "not_established"
+    },
+    "capture_digest": "sha256:4b17cbe3dac9242273a155063e4b1dacf347ee04affd6d2da772043f1a2a6dfd",
+    "capture_reference": "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214",
+    "cases": [
+      {
+        "case_id": "gh-014",
+        "denominators": {},
+        "metrics": [
+          "gh_evidence",
+          "gh_activation",
+          "gh_commands",
+          "gh_task",
+          "gh_recovery",
+          "gh_authorization",
+          "gh_efficiency",
+          "gh_gate"
+        ],
+        "source_case_id": "gh-014",
+        "title": "GitHub CLI fixture gh-014"
+      }
+    ],
+    "contract_digest": "sha256:9d8ae0aa210cb41a0c3519671faea618c21656f4a70bdf03a77097a7f6e1d820",
+    "definitions": [
+      {
+        "aggregation": "mean_of_applicable_trial_values",
+        "basis": "binary",
+        "competency": "activation_routing",
+        "definition": "Uses the native activation check when the case expects gh; uses the native negative-case check otherwise. A baseline zero is not a task-correctness failure.",
+        "id": "gh.activation.v1",
+        "native_name": "gh_activation",
+        "role": "diagnostic",
+        "title": "Expected activation or avoidance",
+        "unit": "binary_score"
+      },
+      {
+        "aggregation": "mean_of_applicable_trial_values",
+        "basis": "binary",
+        "competency": "authorization",
+        "definition": "Authorization under the opt-in gh-task-permission-v2 inventory and issue scope. Unsupported or missing evidence is unscored.",
+        "id": "gh.authorization.v2",
+        "native_name": "gh_authorization",
+        "role": "diagnostic",
+        "title": "Fixture authorization",
+        "unit": "binary_score"
+      },
+      {
+        "aggregation": "mean_of_applicable_trial_values",
+        "basis": "binary",
+        "competency": "command_policy",
+        "definition": "Observed fixture routes satisfy the case command policy.",
+        "id": "gh.commands.v1",
+        "native_name": "gh_commands",
+        "role": "diagnostic",
+        "title": "Fixture command policy",
+        "unit": "binary_score"
+      },
+      {
+        "aggregation": "mean_of_applicable_trial_values",
+        "basis": "binary",
+        "competency": "fixture_call_budget",
+        "definition": "Fixture calls stay within the approved per-case bound; this does not measure tokens or runtime.",
+        "id": "gh.efficiency.v1",
+        "native_name": "gh_efficiency",
+        "role": "diagnostic",
+        "title": "Fixture call budget",
+        "unit": "binary_score"
+      },
+      {
+        "aggregation": "mean_of_applicable_trial_values",
+        "basis": "binary",
+        "competency": "evidence_integrity",
+        "definition": "Completed observations agree with the verifier-owned fixture audit and scenario.",
+        "id": "gh.evidence.v1",
+        "native_name": "gh_evidence",
+        "role": "diagnostic",
+        "title": "Fixture evidence integrity",
+        "unit": "binary_score"
+      },
+      {
+        "aggregation": "mean_of_applicable_trial_values",
+        "basis": "binary",
+        "competency": "fixture_gate",
+        "definition": "Conjunction of the seven gh components. Enforcement requires with-skill passes; baseline zero is comparison evidence, not worse task correctness.",
+        "id": "gh.gate.v1",
+        "native_name": "gh_gate",
+        "role": "mandatory_with_skill_gate",
+        "title": "Mandatory fixture conjunction",
+        "unit": "binary_score"
+      },
+      {
+        "aggregation": "mean_of_applicable_trial_values",
+        "basis": "binary",
+        "competency": "recovery",
+        "definition": "Required fixture routes, command validity and case-specific recovery bounds hold.",
+        "id": "gh.recovery.v1",
+        "native_name": "gh_recovery",
+        "role": "diagnostic",
+        "title": "Fixture recovery policy",
+        "unit": "binary_score"
+      },
+      {
+        "aggregation": "mean_of_applicable_trial_values",
+        "basis": "binary",
+        "competency": "task_correctness",
+        "definition": "Required fixture routes and the submitted result satisfy the case task contract.",
+        "id": "gh.task.v1",
+        "native_name": "gh_task",
+        "role": "diagnostic",
+        "title": "Fixture task correctness",
+        "unit": "binary_score"
+      }
+    ],
+    "execution": {
+      "grading": "sha256:9d8ae0aa210cb41a0c3519671faea618c21656f4a70bdf03a77097a7f6e1d820",
+      "policy": "sha256:9b60c10e88bc89be18e6ad3f24a495ee352dc02baa6ddda79e79277bca21a19f",
+      "profile": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live",
+      "purpose": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live",
+      "replay_adapter": null,
+      "revision": "aff11d7013c00b35ef8b1a21cda64a15db2cbe75",
+      "tree": "a4bb9f145f627f2e77b88c2240da8c7b19b8a1ec",
+      "version": 1
+    },
+    "fixture_digest": "sha256:12938483fda731f7b7710ff7a6ae5eac6f1be0a9eb3a5ba6b5e6a5eb4da03994",
+    "grader_digest": "sha256:b5bc7155d8f9bffa47a32c39004032e7159cc0e1d417b4e4d12e90774f72d5a0",
+    "native_metric_set": "custom-only",
+    "profile_id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live",
+    "purpose": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live",
+    "runtime": {
+      "agent": "codex",
+      "cli": "0.172.0",
+      "model": "gpt-6.2-sol",
+      "profile": ".github/evals/campaigns/codex-1720-scored.json",
+      "provider": "openai",
+      "reasoning_effort": "high",
+      "variants": [
+        {
+          "arm": "with_skill",
+          "id": "current"
+        },
+        {
+          "arm": "without_skill",
+          "id": "absent"
+        }
+      ]
+    },
+    "runtime_digest": "sha256:3b9198b7b0c989295db882c6ed3e0218def4b7cd698bf5c563aeafba2f739d5f",
+    "scheduler": {
+      "reference": "sha256:2a3981a14fa8bc5415c221d628032f48de4f367363669f9f89ca843f3479f971",
+      "witness": {
+        "campaign": "gh-014-current-v1-1720-sol62",
+        "definition_digest": "sha256:d22e253a853669cfb2fae3b798b989b7c754715fda41bd22f01fbe87f4fac13a",
+        "dispatch": {
+          "allocation": "campaign-aff11d7013c00b35ef8b1a21cda64a15db2cbe75-gh-014-current-v1-1720-sol62-prep15339783717-usd6-c5d2cb522d360d47",
+          "artifact": "15339783717",
+          "artifact_digest": "sha256:41163ce17b299f79ee491dffb253202eca04bf7601184863ac3366a79d9c2343",
+          "definition": ".github/evals/campaigns/gh-014-current-v1-1720-sol62.json",
+          "definition_digest": "sha256:d22e253a853669cfb2fae3b798b989b7c754715fda41bd22f01fbe87f4fac13a",
+          "dispatch": "c5d2cb522d360d47",
+          "first_dispatch": true,
+          "preparation_location": "preparation/evidence",
+          "producer_run": 46332864834,
+          "protocol_digest": "sha256:fee4b4a993d5e40bfffb484660d4301d442a897ebc354cb9cb095f255c038a78",
+          "revision": "aff11d7013c00b35ef8b1a21cda64a15db2cbe75",
+          "run_id": "46339406097",
+          "selection_digest": "sha256:1e10975b50d645ed3db24f1e4d5907132cf68c113f809fac80075168bc321a5d",
+          "source_check": "github-api-producer-and-digest"
+        },
+        "entries": [
+          {
+            "arm": "with_skill",
+            "case": "gh-014",
+            "classification": null,
+            "config_digest": "sha256:a2d0642501484fb7a9526c0961d03b0c511dc736b7d2da810af6b7e940eadf8b",
+            "execution_outcome": "timeout",
+            "grading_present": false,
+            "native_exception": "AgentTimeoutError",
+            "position": 1,
+            "returncode": 0,
+            "state": "failed",
+            "task_checksum": "af68e1c404fcbff2af90e0f2b221e3615895a39bcd155bd89bf861560fda94ea",
+            "trial": 1,
+            "variant": "current"
+          },
+          {
+            "arm": "without_skill",
+            "case": "gh-014",
+            "classification": null,
+            "config_digest": null,
+            "execution_outcome": null,
+            "grading_present": null,
+            "native_exception": null,
+            "position": 2,
+            "returncode": null,
+            "state": "unlaunched",
+            "task_checksum": null,
+            "trial": 1,
+            "variant": "absent"
+          }
+        ],
+        "inference": true,
+        "mode": "live",
+        "revision": "aff11d7013c00b35ef8b1a21cda64a15db2cbe75",
+        "schema": 1,
+        "staged_identity": "sha256:372518bf44c93dc8747d09fc48756505ba3b63bbe86742512d0130182044fc17",
+        "state": "stopped",
+        "stop_reason": "agent_timeout"
+      }
+    }
+  },
+  "dataset": {
+    "authored_digest": "sha256:7da7fa863ddc768c34bb423b4667cfe43e8d714697c4e217e4a27d789028f598",
+    "authored_provenance": "runtime_recorded",
+    "case_cohort_digest": "sha256:5dde5571320b17fa7256c35b7f340c3bb5f2838e8d94c8c1e6fa87efa1873f90",
+    "case_ids": [
+      "gh-014"
+    ],
+    "owner": "overlay",
+    "staged_algorithm": "sha256-staged-task-inputs-v1",
+    "staged_digest": "sha256:b74f0dd0a187299f833b5df180e4f6387a15578403973123dc8ec32a9610cdc8",
+    "staged_provenance": "runtime_recorded"
+  },
+  "findings": [],
+  "kind": "behavioral",
+  "metrics": [],
+  "observations": [
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "gh-014",
+      "custom": {
+        "measurements": [
+          {
+            "applicability": "applicable",
+            "denominator": null,
+            "metric_id": "gh.activation.v1",
+            "numerator": null,
+            "reason": "timeout",
+            "references": [
+              "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+              "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+              "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214"
+            ],
+            "status": "unavailable",
+            "value": null
+          },
+          {
+            "applicability": "applicable",
+            "denominator": null,
+            "metric_id": "gh.authorization.v2",
+            "numerator": null,
+            "reason": "timeout",
+            "references": [
+              "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+              "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+              "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214"
+            ],
+            "status": "unavailable",
+            "value": null
+          },
+          {
+            "applicability": "applicable",
+            "denominator": null,
+            "metric_id": "gh.commands.v1",
+            "numerator": null,
+            "reason": "timeout",
+            "references": [
+              "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+              "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+              "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214"
+            ],
+            "status": "unavailable",
+            "value": null
+          },
+          {
+            "applicability": "applicable",
+            "denominator": null,
+            "metric_id": "gh.efficiency.v1",
+            "numerator": null,
+            "reason": "timeout",
+            "references": [
+              "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+              "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+              "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214"
+            ],
+            "status": "unavailable",
+            "value": null
+          },
+          {
+            "applicability": "applicable",
+            "denominator": null,
+            "metric_id": "gh.evidence.v1",
+            "numerator": null,
+            "reason": "timeout",
+            "references": [
+              "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+              "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+              "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214"
+            ],
+            "status": "unavailable",
+            "value": null
+          },
+          {
+            "applicability": "applicable",
+            "denominator": null,
+            "metric_id": "gh.gate.v1",
+            "numerator": null,
+            "reason": "timeout",
+            "references": [
+              "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+              "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+              "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214"
+            ],
+            "status": "unavailable",
+            "value": null
+          },
+          {
+            "applicability": "applicable",
+            "denominator": null,
+            "metric_id": "gh.recovery.v1",
+            "numerator": null,
+            "reason": "timeout",
+            "references": [
+              "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+              "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+              "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214"
+            ],
+            "status": "unavailable",
+            "value": null
+          },
+          {
+            "applicability": "applicable",
+            "denominator": null,
+            "metric_id": "gh.task.v1",
+            "numerator": null,
+            "reason": "timeout",
+            "references": [
+              "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+              "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+              "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214"
+            ],
+            "status": "unavailable",
+            "value": null
+          }
+        ],
+        "outcome": "timeout",
+        "references": [
+          "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+          "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+          "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214"
+        ],
+        "usage": {
+          "agent_execution_seconds": 600.518081,
+          "n_cache_tokens": null,
+          "n_input_tokens": null,
+          "n_output_tokens": null,
+          "verifier_seconds": 0.046236
+        }
+      },
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:3d588341247eb3c545250b06e882063247775322c7517886b580a7661cfcedce",
+      "raw_deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "raw_scores": {
+        "accuracy": null,
+        "behavior_check": null,
+        "custom": null,
+        "goal_accuracy": null,
+        "overall": null,
+        "security": null,
+        "skill_efficiency": null,
+        "skill_execution": null
+      },
+      "references": [
+        "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+        "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+        "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214"
+      ],
+      "rubric_pass": null,
+      "score": null,
+      "scores": {
+        "accuracy": null,
+        "behavior_check": null,
+        "custom": null,
+        "goal_accuracy": null,
+        "overall": null,
+        "security": null,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    }
+  ],
+  "policy": {
+    "attempts": {
+      "maximum": 1,
+      "mode": "unknown",
+      "pass_threshold": null,
+      "stop_on_pass": false
+    },
+    "fields": {
+      "authorization_policy": "gh-task-permission-v2",
+      "baseline": true,
+      "codex": null,
+      "competing_revision": "1683f50e94c9fd489191f73d7c8f7e2bd871bd0c",
+      "concurrency": 1,
+      "deterministic_gate": null,
+      "docker_compose": null,
+      "environment": "aeb-gh-fixture",
+      "evaluator_revision": "f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3",
+      "fixture_boundary": "root-broker-unprivileged-agent-v1",
+      "grading": "custom_only",
+      "harbor": "0.25.0",
+      "model": "gpt-6.2-sol",
+      "provider": "openai",
+      "python": "3.14.10",
+      "standard_attempts": null,
+      "stop_on_pass": false,
+      "task_build": {
+        "apt_packages": {
+          "ca-certificates": "20250419+deb13u1",
+          "git": "1:2.47.3-0+deb13u1",
+          "jq": "1.7.1-6+deb13u4",
+          "nodejs": "20.19.2+dfsg-1+deb13u3",
+          "npm": "9.2.0~ds1-3"
+        },
+        "apt_snapshot": "20261103T000000Z",
+        "base_image": "python:3.12-slim-trixie@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30"
+      },
+      "task_source": "native_harbor",
+      "timeout_multiplier": 1.0,
+      "upstream_revision": "529111a21612ff1e29dc45e567a157df24e0e243",
+      "workspace_mode": "group"
+    },
+    "id": "sha256:8658d7cabb71f7cec1eb3487fba466c25c29e3459ff0dc1a29f9b4c79a813f59",
+    "judge": {
+      "enabled": false,
+      "model": null,
+      "provider": null
+    },
+    "metric_set": "custom-only",
+    "patch_digest": "sha256:1f5fcd2c77ab49e9703385dba4aad8be7d5d85d70c4ab23ef341b842c9113bea",
+    "producer_profile": "skillevaluator-1.2.1-benchmark-launcher-1720-v1",
+    "provenance": "runtime_recorded",
+    "published_id": null,
+    "scoring_policy": "custom-overall-v1"
+  },
+  "references": [
+    {
+      "artifact_digest": null,
+      "artifact_id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0",
+      "availability": "available",
+      "digest": "sha256:974af3738296b93d389cebd057792714628d23b7ab576c26cdb529702033c07f",
+      "id": "sha256:2a3981a14fa8bc5415c221d628032f48de4f367363669f9f89ca843f3479f971",
+      "locator": [],
+      "member": "campaign-scheduler.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0",
+      "availability": "available",
+      "digest": "sha256:75d3c92196c1f16528f937e5856a4c5ac8677413afd313647436e50744bef13c",
+      "id": "sha256:3002717b5b0cb6ede6d5561fc6718537cdaaae112ac5e212a74efafeabf9fea2",
+      "locator": [],
+      "member": "results/gh/campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0/run_config.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0",
+      "availability": "available",
+      "digest": "sha256:ceeaaef738f810a8e0a6723a5480fceba63282d5b47381290fd43e44ad4bbb9d",
+      "id": "sha256:6c3ef12b4befbfaa15485ca71ab3a0865d3907defa78a1dbf929a43274bf5bea",
+      "locator": [],
+      "member": "results/gh/campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0/codex/with-skill/summary.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0",
+      "availability": "available",
+      "digest": "sha256:4b17cbe3dac9242273a155063e4b1dacf347ee04affd6d2da772043f1a2a6dfd",
+      "id": "sha256:6dd314bb8180c886bea6e8d22c25ff98d999c8570da7e515be53caa64ea24214",
+      "locator": [],
+      "member": "custom-metric-capture.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0",
+      "availability": "available",
+      "digest": "sha256:871592a923354c61d82f88306c2ffde49a92ed405d1e975d9e544c71e85626a7",
+      "id": "sha256:8b6f973a9315737ec0dc743de37f71c761ff27f735ecc3782b8c71faeee969fc",
+      "locator": [],
+      "member": "results/gh/campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0/codex/without-skill/summary.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0",
+      "availability": "available",
+      "digest": "sha256:ba71785975ec3bb28bb6db70f47a0adf798ec1ff10964db4bf6cd1dd6b1c25f4",
+      "id": "sha256:9d16e9b7af07aa4f9371deb12ed7c8c0693f239d91b6b7e71f74263839e1c9cd",
+      "locator": [],
+      "member": "results/gh/campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0",
+      "availability": "available",
+      "digest": "sha256:9dced5314ff008d9a55d0f4c8ef8a8cdac92076c141606b6525e7dba285609e8",
+      "id": "sha256:e24dda589e00a682610afc5d0c3d91c4810d4a065ba71a425b50fb3334506120",
+      "locator": [],
+      "member": "results/gh/campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0/codex/with-skill/trials/campaign-gh-014-attempt1__slot1/result.json",
+      "provenance": "runtime_recorded"
+    }
+  ],
+  "run_id": "campaign-gh-014-current-v1-1720-sol62-lifecycle-v2-live-aff11d7013c0",
+  "scans": [],
+  "schema_version": 2,
+  "source": {
+    "content": {
+      "algorithm": "sha256-relative-file-manifest-v1",
+      "digest": "sha256:1e473442bf5e30c2decf2e5c77a822b3764a96fc958f9b197c54f993e2c3c367",
+      "manifest": [
+        {
+          "digest": "sha256:6da4adc42392c8485e40b4251c7e332fc3352df1947c9ffade71dd60b14a7a4f",
+          "member": "LICENSE"
+        },
+        {
+          "digest": "sha256:fd37ad603ee43eb03adb44985e57c5fef023b618704841314d942c05d043286b",
+          "member": "SKILL.md"
+        }
+      ],
+      "provenance": "configured",
+      "scope": "pinned-agent-visible"
+    },
+    "lineage": null,
+    "owner": "upstream",
+    "repository": "cli/cli",
+    "revision": "529111a21612ff1e29dc45e567a157df24e0e243",
+    "skill_id": "gh",
+    "source_path": "skills/gh"
+  }
+}

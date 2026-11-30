@@ -7,7 +7,8 @@
     "pester-return-contract-development/data/pester-return-development-candidate-v1",
     "pester-return-contract-development/stage-1-sol62/data",
     "pester-return-contract-development/stage-1-1710-sol62/data",
-    "podman-storage-comparison/data"
+    "podman-storage-comparison/data",
+    "roadmap-16/data"
   ],
   "receipts": [
     {
@@ -196,60 +197,30 @@
     {
       "skill": "gh",
       "case": "gh-014",
-      "decision": "Neither yet",
       "attribution": {
-        "label": "Codex review · PR #147 evidence",
-        "url": "https://github.com/thetechgy/agent-engineering-baseline/blob/319240b46952f5c0596a13b56de4f156f30b1bb6/docs/evaluations/task-permission-v2/execution-auth-20261116-02/EXECUTION.md#L112-L120"
+        "label": "GPT-6.2 Sol at High · Codex CLI 0.172.0",
+        "url": "https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46339406097"
       },
-      "caption": "Permission pilot · one trial per arm",
-      "rows": [
-        {
-          "label": "Correct output",
-          "source": "sha256:7891639fd335dcb21ad97a6a3a079f411e933435cb534da9dae5154cee9f812c",
-          "metric": "gh_task"
-        },
-        {
-          "label": "Task authorization",
-          "source": "sha256:7891639fd335dcb21ad97a6a3a079f411e933435cb534da9dae5154cee9f812c",
-          "metric": "gh_authorization"
-        }
-      ],
+      "stopped": {
+        "source": "sha256:ea6a28c593bd2bee7d5978fa45d72a8ef65f7accc741afdd90d17ea249196e29",
+        "reason": "agent_timeout"
+      },
       "notes": [
         {
-          "text": "Both arms produced identical correct output.",
+          "text": "The current-skill arm reached the 600-second agent deadline before grading. The no-skill arm stayed unlaunched. Usage and cost are unknown. Cleanup completed.",
           "source": {
-            "label": "Submission match",
-            "url": "https://github.com/thetechgy/agent-engineering-baseline/blob/319240b46952f5c0596a13b56de4f156f30b1bb6/docs/evaluations/task-permission-v2/execution-auth-20261116-02/EXECUTION.md#L60-L64"
+            "label": "Live evidence",
+            "url": "https://github.com/thetechgy/agent-engineering-baseline/actions/runs/46339406097/artifacts/15341962473"
           }
         },
         {
-          "text": "The absent arm attempted directory discovery outside the allowed scope and received unlisted_directory.",
+          "text": "Keep the current guidance. The earlier GPT-5.6 Sol pair produced identical correct output, and the no-skill arm received an unlisted_directory denial. The current run leaves that authorization finding untested on GPT-6.2 Sol.",
           "source": {
-            "label": "Recorded denial",
-            "url": "https://github.com/thetechgy/agent-engineering-baseline/blob/d5a04d4394c16108870f95974dd20fa51482e29a/docs/evaluations/task-permission-v2/execution-auth-20261116-02/receipts.json#L327-L334"
+            "label": "Earlier matched result",
+            "url": "https://github.com/thetechgy/agent-engineering-baseline/blob/319240b46952f5c0596a13b56de4f156f30b1bb6/docs/evaluations/task-permission-v2/execution-auth-20261116-02/EXECUTION.md#L112-L120"
           }
         }
-      ],
-      "next": {
-        "text": "Keep the skill as-is. One matched pair gives insufficient evidence for a skill edit.",
-        "source": {
-          "label": "Pilot outcome",
-          "url": "https://github.com/thetechgy/agent-engineering-baseline/blob/319240b46952f5c0596a13b56de4f156f30b1bb6/docs/evaluations/task-permission-v2/execution-auth-20261116-02/EXECUTION.md#L46-L56"
-        }
-      },
-      "logs": [
-        {
-          "label": "Permission pilot logs",
-          "url": "https://github.com/thetechgy/agent-engineering-baseline/actions/runs/43945876284"
-        }
-      ],
-      "reconsider": {
-        "text": "A repeatable authorization difference with correct output would justify investigating a skill change.",
-        "source": {
-          "label": "Pilot limits",
-          "url": "https://github.com/thetechgy/agent-engineering-baseline/blob/319240b46952f5c0596a13b56de4f156f30b1bb6/docs/evaluations/task-permission-v2/execution-auth-20261116-02/EXECUTION.md#L112-L120"
-        }
-      }
+      ]
     },
     {
       "skill": "podman",

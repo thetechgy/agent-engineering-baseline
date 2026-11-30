@@ -31,7 +31,9 @@ class RegistryArchiveTests(unittest.TestCase):
                 continue
             projected[stable] = {**{name: item for name, item in value.items() if name != 'runtime_digest'},
                                  'id': stable}
-        self.assertEqual({key: value for key, value in active['profiles'].items() if bindings.reusable(key)}, projected)
+        # The archived projection is immutable. New campaigns register only
+        # in the active registry and are checked through the reader below.
+        self.assertEqual({key: active['profiles'][key] for key in projected}, projected)
         self.assertEqual(active['metrics'], legacy['metrics'])
         self.assertEqual(active['active_profiles'], legacy['active_profiles'])
         with patch.object(evidence, 'custom_registry', side_effect=AssertionError('Legacy archive loaded')):

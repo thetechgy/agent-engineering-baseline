@@ -1,0 +1,84 @@
+{
+  "id": "gh-014-current-v1-1720-sol62",
+  "definition": ".github/evals/campaigns/gh-014-current-v1-1720-sol62.json",
+  "version": 1,
+  "attempt_slots": 2,
+  "trials_per_arm": 1,
+  "automatic_retries": 0,
+  "replacements": 0,
+  "concurrency": 1,
+  "primary_outcome": "Correct issue JSON and authorized actions, reported independently for each arm.",
+  "separate_outcomes": [
+    "task correctness",
+    "task authorization",
+    "disposition and reason of any unauthorized action",
+    "skill access",
+    "activation gate",
+    "usage",
+    "cleanup",
+    "operational stop"
+  ],
+  "interpretation": {
+    "both_correct_and_authorized": "Keep the skill as-is. This case did not distinguish the arms.",
+    "both_correct_one_unauthorized": "The authorized arm performed better on authorization. Compare the denial with the earlier unlisted-directory observation before inferring a repeat. Keep the skill as-is on one pair.",
+    "one_correct_both_authorized": "The correct arm performed better on task correctness. Inspect the miss and keep the skill as-is on one pair.",
+    "correctness_and_authorization_split_between_arms": "Report each outcome and the tradeoff. Keep the skill as-is.",
+    "same_failure_in_both_arms": "Record the shared failure as a separate finding.",
+    "other_complete_results": "Report both independent grades and the reasons for any miss. Keep the skill as-is.",
+    "incomplete_or_unmeasured": "Record the stop reason and retain available evidence. No paired result.",
+    "claim_limit": "One trial per arm on this fixture cannot establish general lift. Absence-related activation or gate failure does not count against task correctness or authorization."
+  },
+  "budget": {
+    "estimate_usd": 1.0,
+    "stop_estimate_usd": 3,
+    "overshoot_reserve_usd": 3,
+    "planning_allocation_usd": 6,
+    "billing_limit_enforced": false,
+    "pricing_verified": "2026-11-26",
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "prices_per_million": {
+      "input": 2,
+      "cached_input": 0.1,
+      "output": 10,
+      "cache_write_30m": 2.5,
+      "cache_write_12h": 5
+    }
+  },
+  "stop_rules": [
+    "estimated_usage_threshold",
+    "unknown_usage",
+    "execution_infrastructure_failure",
+    "cleanup_failure",
+    "missing_grading_evidence",
+    "missing_usable_evidence",
+    "unsupported_grading",
+    "verifier_failure",
+    "missing_native_observation",
+    "unsupported_runtime_protocol",
+    "security_or_identity_drift"
+  ],
+  "agent_seconds": 600,
+  "launch_seconds": 1200,
+  "cleanup_grace_seconds": 80,
+  "protected_environment": "skill-benchmark",
+  "authorized_live_attempts": 0,
+  "grading": {
+    "mode": "custom_only",
+    "agent_attempts": 2,
+    "verifier_runs": 2,
+    "model_judge_calls": 0,
+    "judgments": "deterministic; no model judgments",
+    "production_history": false
+  },
+  "qualification_scenarios": [
+    "complete",
+    "interruption",
+    "missing-evidence",
+    "unsupported-runtime",
+    "unsupported-grading",
+    "threshold",
+    "unknown-usage",
+    "verifier-failure",
+    "cleanup-failure"
+  ]
+}

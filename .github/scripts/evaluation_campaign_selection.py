@@ -24,6 +24,8 @@ def registry_path(identity):
             require(not any(identity in reports.read_json(ROOT / member)['campaigns']
                             for member in (*LEGACY_SELECTIONS, REGISTRY)), 'Duplicate campaign selection owner')
             return family.registry
+    if identity == 'gh-014-current-v1-1720-sol62':
+        return ROOT / '.github/evals/campaigns/selections-gh-014-1720-sol62.json'
     if identity.endswith('-1710-sol62'):
         return ROOT / '.github/evals/campaigns/selections-1710-sol62.json'
     if identity.endswith('-sol62'):

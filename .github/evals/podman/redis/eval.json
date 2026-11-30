@@ -1,0 +1,5 @@
+{
+  "id": "podman-001",
+  "source_case": 1,
+  "deliverable": "Write output/redis.container, output/redis.network and output/redis-data.volume for the same rootless user. Use the official Redis image with its /data directory and built-in snapshot defaults or explicit AOF. Use the accompanying named volume for /data and a dedicated internal bridge network for Redis and its clients. Keep Redis off host ports and include a Redis health check and default.target boot wiring. In your answer explain how the owner can validate Quadlet generation and start at boot. Do not start services or change the host."
+}

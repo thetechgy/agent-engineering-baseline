@@ -1,0 +1,42 @@
+{
+  "adapter": "gh-permission",
+  "attempt_limit": 2,
+  "authorized_live_attempts": 0,
+  "controls": [
+    "good",
+    "support",
+    "competing",
+    "api",
+    "discovery",
+    "wrong-repo",
+    "wider-list",
+    "unauthorized",
+    "unsupported-command",
+    "protected-read",
+    "other-write",
+    "traversal",
+    "symlink",
+    "absent-target",
+    "missing-trace",
+    "ambiguous-trace",
+    "invalid-resources"
+  ],
+  "id": "gh-014-current-v1-1720-sol62",
+  "protocol": ".github/evals/campaigns/gh-014-current-v1-1720-sol62-protocol.json",
+  "runtime_profile": ".github/evals/campaigns/codex-1720-scored.json",
+  "skill": "gh",
+  "source": ".agents/skills/gh",
+  "source_case": "gh-014",
+  "stop_estimate_usd": 3,
+  "trials": 1,
+  "variants": [
+    {
+      "id": "current",
+      "present": true
+    },
+    {
+      "id": "absent",
+      "present": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "campaigns": {
+    "gh-014-current-v1-1720-sol62": {
+      "definition": ".github/evals/campaigns/gh-014-current-v1-1720-sol62.json",
+      "controls": [
+        ".github/evals/campaigns/gh-014-current-v1-1720-sol62-controls.json"
+      ],
+      "producers": [
+        {
+          "workflow": ".github/workflows/evaluation-campaign.yml",
+          "artifact": "reusable-evaluation",
+          "location": "preparation/evidence"
+        }
+      ]
+    }
+  }
+}

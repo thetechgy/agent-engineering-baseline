@@ -11,7 +11,7 @@ from codex_pilot_agent import PilotCodex
 from codex_pilot_cohort import launch_config
 from codex_pilot_contract import CATALOG_SHA256, MODEL_CATALOG, needs_model_catalog
 from evaluation_campaign import no_credentials
-from evaluation_campaign_selection import selected_task
+from evaluation_campaign_selection import registry_path, selected_task
 from evaluation_codex import agent_config
 from evaluation_runtime import ROOT, read_profile
 from evaluation_registration import LEGACY_SELECTIONS, task_families
@@ -31,6 +31,7 @@ def qualify(root):
                                      "arm": "with_skill"}, root / "pester-001")
     routes[pilot["cli"]].append(("pester-cohort", pilot, read_json(config)["agent"]["model_name"]))
     registries = [ROOT / member for member in LEGACY_SELECTIONS]
+    registries.append(registry_path("gh-014-current-v1-1720-sol62"))
     registries.extend(family.registry for family in task_families(ROOT).values())
     choices = {name for registry in registries for name in read_json(registry)["campaigns"]}
     import yaml
