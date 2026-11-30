@@ -305,4 +305,57 @@ class SelectionContracts(unittest.TestCase):
         self.assertNotIn('${{ inputs.campaign }}',raw.split('run: |',1)[1])
 
 
+    def test_gh_provider_preflight_fails_closed(self):
+        import gh_014_provider_preflight as preflight
+
+        provider_ok = 'dns 0\n401 0.003000 0.008000 0.017000 0\ncurl 0\n'
+        host = preflight.measurements(provider_ok + '200 0.002000 0.004000 0.014000 0\ncurl 0\n')
+        agent = preflight.measurements(provider_ok + '000 0.005000 0.006000 0.000000 1\ncurl 35\n')
+        ready = dict(host=host, agent=agent, containment_verified=True, cleanup_complete=True)
+        preflight.require_ready(ready)
+
+        faults = (
+            (('host', 'dns_exit'), 2),
+            (('agent', 'provider', 'http'), 403),
+            (('agent', 'provider', 'tls_verify_code'), 60),
+            (('agent', 'provider', 'tls_seconds'), 0),
+            (('host', 'denied_control', 'curl_exit'), 28),
+            (('agent', 'denied_control', 'http'), 200),
+            (('agent', 'denied_control', 'curl_exit'), 28),
+            (('agent', 'denied_control', 'tls_seconds'), 0.01),
+            (('containment_verified',), False),
+            (('cleanup_complete',), False),
+        )
+        for keys, value in faults:
+            with self.subTest(keys=keys, value=value):
+                receipt = copy.deepcopy(ready)
+                target = receipt
+                for key in keys[:-1]:
+                    target = target[key]
+                target[keys[-1]] = value
+                with self.assertRaises(ValueError):
+                    preflight.require_ready(receipt)
+        with self.assertRaises(ValueError):
+            preflight.measurements(provider_ok + 'unstructured control failure\n')
+
+    def test_gh_provider_preflight_precedes_credential_delivery(self):
+        import yaml
+
+        workflow = yaml.safe_load((ROOT / '.github/workflows/evaluation-campaign.yml').read_text())
+        qualify, live = (workflow['jobs'][name]['steps'] for name in ('qualify', 'live'))
+        for steps in (qualify, live):
+            probe, = [s for s in steps if 'gh_014_provider_preflight.py' in s.get('run', '')]
+            self.assertEqual(probe['if'], "inputs.campaign == 'gh-014-current-v1-1720-sol62'")
+            self.assertNotIn('secrets.', str(probe))
+            self.assertFalse(probe.get('continue-on-error', False))
+            receipt, = [s for s in steps if s.get('name') == 'Retain gh-014 provider connectivity evidence']
+            self.assertIn('always()', receipt['if'])
+            self.assertTrue(receipt['with']['path'].endswith('/connectivity.json'))
+        execution, = [s for s in live if 'OPENAI_API_KEY' in s.get('env', {})]
+        previous = live[live.index(execution) - 1]
+        self.assertEqual(previous['id'], 'gh-provider-preflight')
+        self.assertIn('gh_014_provider_preflight.py', previous['run'])
+        self.assertIn("steps.gh-provider-preflight.outcome == 'success'", execution['if'])
+
+
 if __name__=='__main__':unittest.main()
