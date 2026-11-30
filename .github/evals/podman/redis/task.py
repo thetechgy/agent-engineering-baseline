@@ -81,6 +81,7 @@ class PodmanRedis(Task):
         entry = {"id": case, "grading_mode": "custom_only", "has_skill": arm == "with_skill"}
         return {
             "instruction.md": (self.entry()["prompt"] + "\n").encode(),
+            "environment/input/redis-task.json": (HOME / "eval.json").read_bytes(),
             "tests/test.sh": (STORAGE / "test.sh").read_bytes(),
             "tests/verifier/grader.py": (HOME / "grade.py").read_bytes(),
             "tests/entry.json": (json.dumps(entry, indent=2) + "\n").encode(),
@@ -90,6 +91,8 @@ class PodmanRedis(Task):
         arm = "with_skill" if present else "without_skill"
         (task / "tests/docker-compose.yaml").write_text("services:\n  main:\n    network_mode: none\n")
         (task / "tests/entry.json").write_bytes(self.expected_members(task.name, arm)["tests/entry.json"])
+        with (task / "environment/Dockerfile").open("a") as dockerfile:
+            dockerfile.write("RUN chmod -R a+rX /workspace/input\n")
         if mode == "oracle":
             descriptor = task / "task.toml"
             descriptor.write_text(descriptor.read_text().replace('network_mode = "public"', 'network_mode = "no-network"'))
