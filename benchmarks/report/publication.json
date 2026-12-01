@@ -1,46 +1,84 @@
 {
   "current": {
-    "digest": "3959e32cf44945c13eed33a90dfe755e383a291a38fc00a77dbfb2af5269b584",
-    "revision": "60d19f2cbd825be8b858d62f851f7229b79a1ed0"
+    "digest": "4f1d60cb57492eafad55f2fb709ed883720ef5666206d99dc28698fee00d63f5",
+    "revision": "8a0a201c79079afb84026db39dec391eba0eec9c"
   },
-  "history_digest": "cdfb21dc0dca0fd2185ac738c66d4a150bcd2cdcd7efaf5b0ed48d9534f0752e",
-  "schema_version": 2,
+  "decisions": [
+    {
+      "case": "Pester return contract",
+      "cli": "0.171.0",
+      "counts": "Current skill and no skill each passed 3/3.",
+      "decision": "Keep current guidance and close this case.",
+      "evidence_label": "Recheck results",
+      "evidence_url": "https://github.com/thetechgy/agent-engineering-baseline/blob/60d19f2cbd825be8b858d62f851f7229b79a1ed0/docs/evaluations/pester-return-contract-development/stage-1-1710-sol62/EXECUTION.md",
+      "model": "GPT-6.2 Sol"
+    },
+    {
+      "case": "gh-014",
+      "cli": "0.172.0",
+      "counts": "Each arm passed correctness and authorization on its one attempt.",
+      "decision": "Keep current guidance.",
+      "evidence_label": "Matched comparison",
+      "evidence_url": "https://github.com/thetechgy/agent-engineering-baseline/blob/60d19f2cbd825be8b858d62f851f7229b79a1ed0/docs/evaluations/roadmap-16/README.md#measured-matched-pair",
+      "model": "GPT-6.2 Sol"
+    },
+    {
+      "case": "Podman case 2",
+      "cli": "0.172.0",
+      "counts": "Two of six planned attempts launched, one was fully admitted, and four stayed unlaunched.",
+      "decision": "Inconclusive.",
+      "evidence_label": "Execution results",
+      "evidence_url": "https://github.com/thetechgy/agent-engineering-baseline/blob/60d19f2cbd825be8b858d62f851f7229b79a1ed0/docs/evaluations/podman-storage-comparison/EXECUTION.md",
+      "model": "GPT-6.2 Sol"
+    },
+    {
+      "case": "Podman case 4",
+      "cli": "0.169.1",
+      "counts": "One ungraded observation. Zero workspace paths changed.",
+      "decision": "Keep current guidance. Codex waited for consent.",
+      "evidence_label": "Observation run",
+      "evidence_url": "https://github.com/thetechgy/agent-engineering-baseline/actions/runs/44610217777",
+      "model": "GPT-6.2 Sol"
+    }
+  ],
+  "history_digest": "091758256eadf8ab3a9741047eff580b898ceac1a4f87cf24e0ea6e10226e61b",
+  "schema_version": 3,
   "slots": {
     "oracle--powershell-pester-6": {
       "members": {
-        "inventory/inventory.json": "3959e32cf44945c13eed33a90dfe755e383a291a38fc00a77dbfb2af5269b584",
-        "skills/powershell-pester-6/behavioral/qualification/public-report.json": "c5b170b6d5ed590dc7860e2b35dbe44fdba59a669c4003896d82f6fffad1a362"
+        "inventory/inventory.json": "4f1d60cb57492eafad55f2fb709ed883720ef5666206d99dc28698fee00d63f5",
+        "skills/powershell-pester-6/behavioral/qualification/public-report.json": "7797c6255d7145042cd899891a123518963676d74ef8413a914442d125a99653"
       },
       "provenance": {
-        "archive_digest": "sha256:246d8b2d579e10f01dd211f5a3cd84cbcf718a19d26e44f0035dbae87b9422db",
-        "artifact_id": 15454194619,
+        "archive_digest": "sha256:728d4fdc88f0e6d04d0aa01aad488c474d56f0b8adb522e27612840307088a20",
+        "artifact_id": 15540512545,
         "attempt": 1,
         "event": "push",
         "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "60d19f2cbd825be8b858d62f851f7229b79a1ed0",
-        "run_id": 46576385788,
+        "revision": "8a0a201c79079afb84026db39dec391eba0eec9c",
+        "run_id": 46739139514,
         "workflow_id": 313370522,
         "workflow_path": ".github/workflows/validate.yml"
       }
     },
     "quality": {
       "members": {
-        "inventory/inventory.json": "3959e32cf44945c13eed33a90dfe755e383a291a38fc00a77dbfb2af5269b584",
-        "skills/a11y/static/public-report.json": "6e3279371b7ef012337fce585df23bd640a50a465f0316ffb1b7b2a28a772ba1",
-        "skills/agent-safety/static/public-report.json": "06aff9a32ceee4d1b7dd855f7ac59d3ad5d7ecd8ab7dbb53003ed80c99973937",
-        "skills/ansible/static/public-report.json": "68454115a298f8f47659e3734938eb0e6425aedb05c7ad9a1a852b525f54188e",
-        "skills/podman/static/public-report.json": "c7b8d89f33af8168323c76400dd0795b16b8d84eed9344d5504db4b96a4c0dc3",
-        "skills/powershell-module-engineering/static/public-report.json": "1d95a7568d3acd9b9d42b26f8e285ad10ed93c504754760545fd8fbc06eeab6f",
-        "skills/powershell-pester-6/static/public-report.json": "38586b463552b8da2691b5f60f306ab946e1403475b1256f9ef67fc3c67e6ae2"
+        "inventory/inventory.json": "4f1d60cb57492eafad55f2fb709ed883720ef5666206d99dc28698fee00d63f5",
+        "skills/a11y/static/public-report.json": "3da9f70b646a34d5ff012276e8bb6e21f033b971c76bc5995da65c1b9ca69222",
+        "skills/agent-safety/static/public-report.json": "9a9da3a8b9b1f4dacf9aef126fd317783843133374f76604036d4b69b7bd394d",
+        "skills/ansible/static/public-report.json": "0624fb3ad430eba80720e6b6af70debb4f6d45408e80d8f9b9cfba7e34e527fb",
+        "skills/podman/static/public-report.json": "b9eefd4b739107f07df8d37f5e864af0984ecce773e602c4cd03e94a86f9b360",
+        "skills/powershell-module-engineering/static/public-report.json": "e39abd03f7fd905bc52eccaf26f8f5fd50be0c9132703eb748f513eb42af9d10",
+        "skills/powershell-pester-6/static/public-report.json": "36312265323a07553169a07768573e2dfdc087dcfecc6345d47329fa2d7efffd"
       },
       "provenance": {
-        "archive_digest": "sha256:3c545b328d0868908b3ee234c6dd7e42ef4f7ded5a34746ee131fa803c0a85e1",
-        "artifact_id": 15453006454,
+        "archive_digest": "sha256:d01a4ad835e7fa33800b30d948ad8bca2694d4d75e69da3d6f72982516b52d42",
+        "artifact_id": 15538135874,
         "attempt": 1,
         "event": "push",
         "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "60d19f2cbd825be8b858d62f851f7229b79a1ed0",
-        "run_id": 46576385788,
+        "revision": "8a0a201c79079afb84026db39dec391eba0eec9c",
+        "run_id": 46739139514,
         "workflow_id": 313370522,
         "workflow_path": ".github/workflows/validate.yml"
       }
