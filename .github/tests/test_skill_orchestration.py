@@ -928,12 +928,17 @@ class WorkflowAndUsageTests(unittest.TestCase):
         self.assertEqual(tests[0]['env']['SKILL_EVALUATION_KIND'], 'benchmark')
         validate = yaml.safe_load((ROOT / '.github/workflows/validate.yml').read_text())
         validate_steps = validate['jobs']['ci-contracts']['steps']
-        for steps in (context['steps'], validate_steps):
+        for steps, setup_mode in ((context['steps'], 'review-contracts'), (validate_steps, 'review-candidate')):
             setup = next(step for step in steps
-                         if step.get('run') == 'bash .github/scripts/setup-static-evaluator.sh review-contracts')
+                         if step.get('run') == f'bash .github/scripts/setup-static-evaluator.sh {setup_mode}')
             review = next(step for step in steps if step.get('run') == expected[1])
             self.assertLess(steps.index(setup), steps.index(review))
             self.assertNotIn('secrets.', json.dumps([setup, review]))
+            if steps is validate_steps:
+                overlay = next(step for step in steps if '.github/requirements/review-tests-121.txt' in step.get('run', ''))
+                self.assertLess(steps.index(setup), steps.index(overlay))
+                self.assertLess(steps.index(overlay), steps.index(review))
+                self.assertNotIn('secrets.', json.dumps(overlay))
             release = next(step for step in steps if step.get('run') ==
                            'bash .github/scripts/setup-static-evaluator.sh native-benchmark-candidate')
             gh = next(step for step in steps if 'test_gh_evaluations.GhNativeTests' in step.get('run', ''))

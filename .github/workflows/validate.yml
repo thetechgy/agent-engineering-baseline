@@ -176,7 +176,15 @@ jobs:
         run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-121
 
       - name: Install the pinned private-review test environment
-        run: bash .github/scripts/setup-static-evaluator.sh review-contracts
+        run: bash .github/scripts/setup-static-evaluator.sh review-candidate
+      - name: Install the pinned private-review test dependencies
+        env:
+          UV_CACHE_DIR: ${{ runner.temp }}/skill-review-candidate/uv-cache
+        run: |
+          lock=.github/requirements/review-tests-121.txt
+          printf '%s  %s\n' e611069f24ec74312ae7c61b1ec2aeec0eb5e82475b515a275964ba715990475 "$lock" | sha256sum --check --strict
+          uv pip install --python "$SKILL_REVIEW_CANDIDATE_PYTHON" --no-deps --only-binary :all: --require-hashes --requirement "$lock"
+          uv pip check --python "$SKILL_REVIEW_CANDIDATE_PYTHON"
       - name: Install retained private-review validators
         run: bash .github/scripts/setup-static-evaluator.sh review-retained-101
       - name: Install retained SkillEvaluator 1.2.1 private-review validator
