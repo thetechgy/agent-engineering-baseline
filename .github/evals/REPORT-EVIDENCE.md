@@ -2555,8 +2555,12 @@ The publication tree under `gh-pages:benchmarks/` retains:
   enters qualified performance history or enables custom-metric comparisons.
 - `report/publication.json`: versioned slot provenance and hashes of every retained
   public member; `report/analysis.json`: saved consolidated analysis; `index.html`:
-  the existing consolidated renderer with explicit public Pages context. Private
-  analyst attachments are excluded. The private offline report remains the default.
+  the existing consolidated renderer with explicit public Pages context. Manifest
+  version 3 also saves the approved decision summaries from the verified main
+  commit's [public decisions file](public-report-decisions.json). The cards lead
+  the page and carry only the skill and case label, decision, measured counts,
+  recorded model and CLI, and a link to existing public evidence. Private analyst
+  attachments and the private decision manifest are excluded.
 - `<skill>/<policy>/data.js`: unchanged native ledger downloads. The fixed assignment
   is parsed as bounded JSON, never evaluated as JavaScript. Compatibility `index.html`
   pages link to canonical history anchors and require no CDN or chart library.
@@ -2594,10 +2598,12 @@ git clone --single-branch --branch gh-pages \
 
 Once a publication manifest is present, this revalidates bundles and hashes, rebuilds
 saved analysis, reloads and verifies it, and reproduces canonical HTML without network
-access. The current inventory remains the saved snapshot for deterministic offline
-reproduction. Open `benchmarks/index.html`; links, disclosures, history and evidence
-remain readable with JavaScript disabled. JavaScript only enhances appearance and
-anchor disclosure navigation. No analyst attachments, raw trajectories, native
+access. The current inventory and decision summaries use the saved snapshots for
+reproduction. Use a publisher revision that supports the saved manifest version to
+rebuild or recover that publication. The current publisher also reads versions 1
+and 2, which predate the decision summaries. In `benchmarks/index.html`, links,
+disclosures, history and evidence remain readable with JavaScript disabled.
+JavaScript only enhances appearance and anchor disclosure navigation. No analyst attachments, raw trajectories, native
 prompts, external assets, or network requests enter the page.
 
 ### Recovery and troubleshooting
