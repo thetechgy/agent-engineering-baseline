@@ -70,7 +70,7 @@ if [[ "$kind" == review-* ]]; then
   uv pip install --python "$python" --no-deps --only-binary :all: --require-hashes --requirement "$overlay"
   if [ "$kind" = review-contracts ]; then
     tests="$root/.github/requirements/review-tests-101.txt"
-    printf '%s  %s\n' d481a93aba488792854fc18b9376d0eafeadc3e25320db8e18ac2c52a1d347d5 "$tests" | sha256sum --check --strict
+    printf '%s  %s\n' e611069f24ec74312ae7c61b1ec2aeec0eb5e82475b515a275964ba715990475 "$tests" | sha256sum --check --strict
     uv pip install --python "$python" --no-deps --only-binary :all: --require-hashes --requirement "$tests"
   fi
   uv pip check --python "$python"

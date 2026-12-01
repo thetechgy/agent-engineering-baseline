@@ -1,5 +1,5 @@
-# Test-only schema validation for the lean SkillEvaluator 1.0.1 review owner.
-# These versions and wheel hashes were reviewed in semgrep.txt.
+# Test-only schema validation for the private-review contract suite.
+# This lock is installed in a separate environment from Semgrep.
 attrs==26.1.0 \
     --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309 \
     --hash=sha256:d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32
