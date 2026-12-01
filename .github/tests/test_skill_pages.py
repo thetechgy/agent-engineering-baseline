@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 import yaml
@@ -450,9 +451,31 @@ class PagesTests(unittest.TestCase):
         pages.git(retained, '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '--quiet', '-m', 'Retained ledger')
         api.parent = pages.git(retained, 'rev-parse', 'HEAD')
         output = self.root / 'candidate'
-        result = pages.prepare(ROOT, retained, output, 'workflow_run', {'workflow_run': {'id': 20, 'run_attempt': 1}}, api)
+        read_bytes = Path.read_bytes
+
+        def read_public_inputs(path):
+            # The decision source must come from the authenticated commit, even if the checkout changed.
+            self.assertNotEqual(path, ROOT / pages.DECISIONS_SOURCE)
+            self.assertNotEqual(path, ROOT / 'docs/evaluations/report-decisions.json')
+            return read_bytes(path)
+
+        with patch.object(Path, 'read_bytes', read_public_inputs):
+            result = pages.prepare(ROOT, retained, output, 'workflow_run', {'workflow_run': {'id': 20, 'run_attempt': 1}}, api)
         self.assertIn('detailed evidence unavailable for 1', result[-1])
         seal = pages.verify_candidate(output)
+        site = output / 'benchmarks'
+        state = pages.load_state(site)
+        self.assertEqual(state['schema_version'], 3)
+        self.assertEqual(state['decisions'], pages.parse(pages.git(ROOT, 'show', f'{self.revision}:{pages.DECISIONS_SOURCE}').encode()))
+        html = (site / 'index.html').read_text()
+        self.assertLess(Document(html).ids.index('decisions'), Document(html).ids.index('overview'))
+        section = Document(html.split('<h2 id="decisions">', 1)[1].split('</section>', 1)[0])
+        self.assertEqual(section.links, [row['evidence_url'] for row in state['decisions']])
+        for row in state['decisions']:
+            with self.subTest(case=row['case']):
+                for field in ('case', 'decision', 'counts', 'evidence_label'):
+                    self.assertIn(row[field], section.visible)
+                self.assertIn(f'{row["model"]} · Codex CLI {row["cli"]}', section.visible)
         historical = pages.parse((output / 'benchmarks/report/history.json').read_bytes())
         self.assertEqual(len(historical['observations']), 1)
         self.assertEqual(historical['observations'][0]['class'], 'quality')
@@ -460,7 +483,7 @@ class PagesTests(unittest.TestCase):
         shutil.rmtree(retained / 'benchmarks')
         shutil.copytree(output / 'benchmarks', retained / 'benchmarks')
         pages.git(retained, 'add', '.')
-        pages.git(retained, '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '--quiet', '-m', 'Retained v2')
+        pages.git(retained, '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '--quiet', '-m', 'Retained v3')
         api.parent = pages.git(retained, 'rev-parse', 'HEAD')
         replay = self.root / 'replay'
         pages.prepare(ROOT, retained, replay, 'workflow_run', {'workflow_run': {'id': 20, 'run_attempt': 1}}, api)
@@ -471,6 +494,20 @@ class PagesTests(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(before, pages.tree(output / 'benchmarks'))
         self.assertEqual(seal, pages.verify_candidate(output))
+
+        # A retained manifest cannot add private fields or redirect an evidence link.
+        for changes, message in (({'notes': 'Private diagnostic'}, 'Unexpected public decision fields'),
+                                 ({'evidence_url': state['decisions'][0]['evidence_url'] + '?token=secret'},
+                                  'Invalid public decision evidence URL')):
+            with self.subTest(changes=changes):
+                invalid = copy.deepcopy(state)
+                invalid['decisions'][0].update(changes)
+                pages.write(site, 'report/publication.json', pages.encoded(invalid))
+                with self.assertRaisesRegex(ValueError, message):
+                    pages.build(site)
+                self.assertEqual((site / 'index.html').read_text(), html)
+                with self.assertRaisesRegex(ValueError, 'Candidate member hashes differ'):
+                    pages.verify_candidate(output)
 
     def test_pages_excludes_analyst_attachments(self):
         captured = analysis.capture_inputs([self.site / 'report/current'])
