@@ -1,0 +1,38 @@
+[
+  {
+    "case": "Pester return contract",
+    "decision": "Keep current guidance and close this case.",
+    "counts": "Current skill and no skill each passed 3/3.",
+    "model": "GPT-6.2 Sol",
+    "cli": "0.171.0",
+    "evidence_label": "Recheck results",
+    "evidence_url": "https://github.com/thetechgy/agent-engineering-baseline/blob/60d19f2cbd825be8b858d62f851f7229b79a1ed0/docs/evaluations/pester-return-contract-development/stage-1-1710-sol62/EXECUTION.md"
+  },
+  {
+    "case": "gh-014",
+    "decision": "Keep current guidance.",
+    "counts": "Each arm passed correctness and authorization on its one attempt.",
+    "model": "GPT-6.2 Sol",
+    "cli": "0.172.0",
+    "evidence_label": "Matched comparison",
+    "evidence_url": "https://github.com/thetechgy/agent-engineering-baseline/blob/60d19f2cbd825be8b858d62f851f7229b79a1ed0/docs/evaluations/roadmap-16/README.md#measured-matched-pair"
+  },
+  {
+    "case": "Podman case 2",
+    "decision": "Inconclusive.",
+    "counts": "Two of six planned attempts launched, one was fully admitted, and four stayed unlaunched.",
+    "model": "GPT-6.2 Sol",
+    "cli": "0.172.0",
+    "evidence_label": "Execution results",
+    "evidence_url": "https://github.com/thetechgy/agent-engineering-baseline/blob/60d19f2cbd825be8b858d62f851f7229b79a1ed0/docs/evaluations/podman-storage-comparison/EXECUTION.md"
+  },
+  {
+    "case": "Podman case 4",
+    "decision": "Keep current guidance. Codex waited for consent.",
+    "counts": "One ungraded observation. Zero workspace paths changed.",
+    "model": "GPT-6.2 Sol",
+    "cli": "0.169.1",
+    "evidence_label": "Observation run",
+    "evidence_url": "https://github.com/thetechgy/agent-engineering-baseline/actions/runs/44610217777"
+  }
+]
