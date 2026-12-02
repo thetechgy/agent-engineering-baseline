@@ -134,7 +134,7 @@
         },
         {
           "path": ".github/scripts/setup-static-evaluator.sh",
-          "pattern": "^test .*uv --version.* = \\'(?P<version>[^\\']+)\\'$",
+          "pattern": "^\\s*\\*\\) test .*uv_version.* = \\'(?P<version>[^\\']+)\\' ;;$",
           "count": 1
         }
       ],
@@ -142,7 +142,7 @@
       "hold": null,
       "group": null,
       "tag_prefix": "",
-      "validation": "Qualify current frozen/hash-lock installs and compiler behavior. Evidence-bound workflows retain uv 0.13.7, 0.13.8, or 0.13.9. Their invocation pins remain in the workflow sources.",
+      "validation": "Qualify current frozen/hash-lock installs and compiler behavior. Evidence-bound workflows retain uv 0.13.7, 0.13.8, 0.13.9, or 0.13.10. Their invocation pins remain in the workflow sources.",
       "package": {
         "ecosystem": "pip",
         "name": "uv"
