@@ -480,7 +480,7 @@ jobs:
           fetch-depth: 0 # Replay the reviewed bootstrap upgrade and reset sources.
           persist-credentials: false
 
-      - name: Acquire latest stable PowerShell
+      - name: Acquire reviewed PowerShell
         shell: pwsh
         run: |
           python .github/scripts/install_ci_powershell.py --destination "$env:RUNNER_TEMP/baseline-ci-pwsh" --github-env "$env:GITHUB_ENV"
@@ -573,7 +573,7 @@ jobs:
           fetch-depth: 0 # Replay the reviewed bootstrap upgrade and reset sources.
           persist-credentials: false
 
-      - name: Acquire latest stable PowerShell
+      - name: Acquire reviewed PowerShell
         shell: pwsh
         run: |
           python .github/scripts/install_ci_powershell.py --destination "$env:RUNNER_TEMP/baseline-ci-pwsh" --github-env "$env:GITHUB_ENV"

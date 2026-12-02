@@ -230,6 +230,24 @@
       }
     },
     {
+      "id": "ci-powershell",
+      "label": "PowerShell (CI validation runtime)",
+      "repo": "PowerShell/PowerShell",
+      "sources": [
+        {
+          "path": ".github/scripts/install_ci_powershell.py",
+          "symbol": "POWERSHELL_VERSION",
+          "key": null,
+          "field": "version"
+        }
+      ],
+      "owner": "Maintainer review",
+      "hold": null,
+      "group": null,
+      "tag_prefix": "v",
+      "validation": "Update the version and both reviewed archive SHA256 values together. Run the offline acquisition contracts and qualify the real archive through the Linux and Windows workflow entry points before adoption."
+    },
+    {
       "id": "pester",
       "label": "Pester",
       "repo": "pester/Pester",

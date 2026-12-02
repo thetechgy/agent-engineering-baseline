@@ -379,7 +379,7 @@ def inventory(root):
     mechanisms = {"dependabot_routine_ecosystems": sorted(re.findall(r"package-ecosystem:\s*([a-z-]+)", dependabot)),
                   "dependabot_python_security_updates": "Observed in PR #77; not proof of routine Python version-update configuration or current settings.",
                   "upstream_frozen_locks": "Evaluator and SkillSpector own remaining transitive packages; no individual transitive polling.",
-                  "hosted_tools": "Latest stable CI PowerShell acquisition and ambient hosted-runner tools are runtime/provider-owned; installed versions are not inferred here."}
+                  "hosted_tools": "The reviewed CI PowerShell pin is tracked above. Other ambient hosted-runner tools remain provider-owned; installed versions are not inferred here."}
     return definitions, sorted(rows, key=lambda r: r["id"]), mechanisms
 
 

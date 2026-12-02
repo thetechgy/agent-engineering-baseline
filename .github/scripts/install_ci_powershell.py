@@ -1,12 +1,10 @@
-"""Acquire the latest stable PowerShell for disposable GitHub-hosted CI jobs."""
+"""Acquire the reviewed PowerShell runtime for disposable GitHub-hosted CI jobs."""
 
 import argparse
 import hashlib
-import json
 import os
 from pathlib import Path
 import platform
-import re
 import shutil
 import stat
 import subprocess
@@ -16,8 +14,18 @@ from urllib.request import Request, urlopen
 import zipfile
 
 
-RELEASE_API = "https://api.github.com/repos/PowerShell/PowerShell/releases/latest"
 RELEASE_BASE = "https://github.com/PowerShell/PowerShell/releases/download/"
+POWERSHELL_VERSION = "7.7.0"
+REVIEWED_ARCHIVES = {
+    "Linux": (
+        "powershell-7.7.0-linux-x64.tar.gz",
+        "c89d9c682d2c403dfe726f3df948e359675235a5bd6fab535776de69729ca0cb",
+    ),
+    "Windows": (
+        "PowerShell-7.7.0-win-x64.zip",
+        "7c74e03b20a75b59715847439d046a6214b1863ee79b187872980f139bb4a05f",
+    ),
+}
 
 
 def download(url, destination):
@@ -29,43 +37,20 @@ def download(url, destination):
             shutil.copyfileobj(response, output)
 
 
-def select_assets(release, system):
-    tag = release.get("tag_name", "")
-    if (release.get("draft") is not False or release.get("prerelease") is not False
-            or re.fullmatch(r"v[1-9][0-9]*\.[0-9]+\.[0-9]+", tag) is None):
-        raise ValueError("Latest PowerShell release must be a published stable version")
-    version = tag[1:]
-    if system == "Windows":
-        archive = f"PowerShell-{version}-win-x64.zip"
-    elif system == "Linux":
-        archive = f"powershell-{version}-linux-x64.tar.gz"
-    else:
-        raise ValueError(f"Unsupported CI operating system: {system}")
-    urls = {}
-    for name in (archive, "hashes.sha256"):
-        matches = [asset for asset in release.get("assets", []) if asset.get("name") == name]
-        expected = f"{RELEASE_BASE}{tag}/{name}"
-        if len(matches) != 1 or matches[0].get("browser_download_url") != expected:
-            raise ValueError(f"Missing, duplicate, or unexpected release asset: {name}")
-        urls[name] = expected
-    return version, archive, urls
+def select_archive(system):
+    try:
+        name, digest = REVIEWED_ARCHIVES[system]
+    except KeyError as error:
+        raise ValueError(f"Unsupported CI operating system: {system}") from error
+    url = f"{RELEASE_BASE}v{POWERSHELL_VERSION}/{name}"
+    return POWERSHELL_VERSION, name, url, digest
 
 
-def verify_archive(archive, checksums):
-    matches = []
-    content = checksums.read_bytes()
-    # PowerShell releases include Windows-generated UTF-16 checksum files.
-    encoding = "utf-16" if content.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
-    for line in content.decode(encoding).splitlines():
-        match = re.fullmatch(r"([0-9a-fA-F]{64})[ \t]+\*?(\S+)", line)
-        if match and match[2] == archive.name:
-            matches.append(match[1].lower())
-    if len(matches) != 1:
-        raise ValueError("Expected exactly one SHA256 entry for the PowerShell archive")
+def verify_archive(archive, expected_digest):
     with archive.open("rb") as source:
         digest = hashlib.file_digest(source, "sha256").hexdigest()
-    if digest != matches[0]:
-        raise ValueError("PowerShell archive SHA256 mismatch")
+    if digest != expected_digest:
+        raise ValueError("PowerShell archive does not match its reviewed SHA256 digest")
 
 
 def extract_archive(archive, destination, system):
@@ -95,13 +80,10 @@ def install(destination, system):
         raise ValueError("PowerShell CI destination must not already exist")
     with tempfile.TemporaryDirectory(prefix="ci-powershell-", dir=destination.parent) as temporary:
         staging = Path(temporary)
-        metadata = staging / "release.json"
-        download(RELEASE_API, metadata)
-        version, name, urls = select_assets(json.loads(metadata.read_text(encoding="utf-8")), system)
-        archive, checksums = staging / name, staging / "hashes.sha256"
-        download(urls[name], archive)
-        download(urls["hashes.sha256"], checksums)
-        verify_archive(archive, checksums)
+        version, name, url, expected_digest = select_archive(system)
+        archive = staging / name
+        download(url, archive)
+        verify_archive(archive, expected_digest)
         extracted = staging / "runtime"
         extracted.mkdir()
         extract_archive(archive, extracted, system)
@@ -164,7 +146,7 @@ def main():
     with args.github_env.open("a", encoding="utf-8") as output:
         output.write(f"CI_PWSH={executable}\n")
     print(f"CI host: {platform.system()} {platform.release()} {platform.machine()}")
-    print(f"Verified latest stable PowerShell {version}: {executable}")
+    print(f"Verified reviewed PowerShell {version}: {executable}")
 
 
 if __name__ == "__main__":

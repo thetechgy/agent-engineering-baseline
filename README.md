@@ -698,12 +698,14 @@ On Windows, run the Pester and PSScriptAnalyzer suite in the latest stable Power
 
 For Bash fixtures alone on Ubuntu, run `./tests/bootstrap.sh`. CI uses
 `ubuntu-latest` for the full suite and `windows-latest` for Pester/analyzer and
-Windows installation checks. Each platform job acquires the latest published stable
-PowerShell, verifies its official release SHA256, and invokes its absolute path;
-previews, betas, and release candidates are excluded. The actual host and runtime
-versions appear in the job log. CI runs on PRs and pushes to `main`, without a
-separate schedule. Rolling hosted images provide compatibility evidence; they do
-not establish exact Windows 11 or Ubuntu 26.04 acceptance.
+Windows installation checks. Each platform job acquires the reviewed stable
+PowerShell version selected during the last update, verifies its archive against
+the independently tracked SHA256 for that platform, and invokes its absolute path.
+The daily freshness report flags newer stable releases for review; previews, betas,
+and release candidates are excluded. The actual host and runtime versions appear in
+the job log. CI runs on PRs and pushes to `main`, without a separate schedule.
+Rolling hosted images provide compatibility evidence; they do not establish exact
+Windows 11 or Ubuntu 26.04 acceptance.
 
 ### Evaluate authored skills
 

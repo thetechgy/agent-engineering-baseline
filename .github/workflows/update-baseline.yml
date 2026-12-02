@@ -198,7 +198,7 @@ jobs:
           fi
           git diff --cached --binary > "$RUNNER_TEMP/baseline.patch"
 
-      - name: Acquire latest stable PowerShell
+      - name: Acquire reviewed PowerShell
         if: steps.changes.outputs.changed == 'true'
         shell: bash
         run: python3 -B .github/scripts/install_ci_powershell.py --destination "$RUNNER_TEMP/baseline-ci-pwsh" --github-env "$GITHUB_ENV"
