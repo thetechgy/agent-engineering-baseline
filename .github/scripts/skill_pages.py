@@ -7,6 +7,7 @@ The write-token commit command uses only the standard library and sealed files.
 import argparse
 import base64
 import hashlib
+from html import escape
 import io
 import json
 import math
@@ -30,6 +31,12 @@ NAME = r'[a-z0-9][a-z0-9_-]{0,100}'
 SERIES = re.compile(r'(?P<skill>' + NAME + r')/(?P<policy>[0-9a-f]{16})/data\.js')
 PUBLIC = re.compile(r'inventory/inventory\.json|skills/' + NAME + r'/(?:static|behavioral/[A-Za-z0-9_.-]+)/public-report\.json')
 SLOT = re.compile(r'quality|standard--' + NAME + r'|oracle--' + NAME + r'|confirmation--' + NAME)
+DECISIONS_SOURCE = '.github/evals/public-report-decisions.json'
+DECISION_EVIDENCE = re.compile(
+    rf'https://github\.com/{re.escape(REPOSITORY)}/(?:actions/runs/[1-9][0-9]{{0,14}}|'
+    r'blob/[0-9a-f]{40}/docs/evaluations/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.md(?:#[a-z0-9-]+)?)'
+)
+MAIN_START = b'<main id="main" tabindex="-1">'
 
 
 class PublicationError(ValueError):
@@ -279,6 +286,40 @@ def bundle_claims(captured, slot, prov):
     return records
 
 
+def validate_decisions(decisions):
+    from skill_reports import public_strings
+
+    require(type(decisions) is list and 0 < len(decisions) <= 32, 'Invalid public decision population')
+    seen = set()
+    for row in decisions:
+        require(type(row) is dict and set(row) == {'case', 'decision', 'counts', 'model', 'cli', 'evidence_label', 'evidence_url'},
+                'Unexpected public decision fields')
+        require(all(type(value) is str and 0 < len(value) <= 320 and value == value.strip() and value.isprintable()
+                    for value in row.values()), 'Invalid public decision text')
+        require(re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', row['cli']), 'Invalid public decision CLI version')
+        require(DECISION_EVIDENCE.fullmatch(row['evidence_url']), 'Invalid public decision evidence URL')
+        require(row['case'] not in seen, 'Duplicate public decision case')
+        seen.add(row['case'])
+    public_strings(decisions)
+    return decisions
+
+
+def lead_with_decisions(rendered, decisions):
+    """Insert the Pages-only section without changing the shared renderer."""
+    before, marker, after = rendered.partition(MAIN_START)
+    require(marker and MAIN_START not in after, 'Missing or ambiguous public report opening')
+    cards = ['<section class="overview" aria-labelledby="decisions"><h2 id="decisions">Skill decisions</h2>'
+             '<div class="status-grid">']
+    for row in decisions:
+        cards.extend((
+            f'<div><h3>{escape(row["case"])}</h3><p><strong>{escape(row["decision"])}</strong></p>',
+            f'<p>{escape(row["counts"])}</p><p>{escape(row["model"])} · Codex CLI {escape(row["cli"])}</p>',
+            f'<p><a href="{escape(row["evidence_url"])}">{escape(row["evidence_label"])}</a></p></div>',
+        ))
+    cards.append('</div></section>')
+    return b''.join((before, marker, ''.join(cards).encode(), after))
+
+
 def load_state(site):
     files = tree(site)
     manifest = files.get('report/publication.json')
@@ -286,8 +327,18 @@ def load_state(site):
         require(not any(name.startswith('report/') for name in files), 'Unmanifested retained evidence')
         return {'schema_version': 1, 'current': None, 'slots': {}}
     value = parse(manifest)
-    require(set(value) == ({'schema_version', 'current', 'slots'} if value.get('schema_version') == 1 else {'schema_version', 'current', 'slots', 'history_digest'}) and type(value['schema_version']) is int and value['schema_version'] in (1, 2), 'Publication manifest version')
-    if value['schema_version'] == 2:
+    require(type(value) is dict and type(value.get('schema_version')) is int
+            and value['schema_version'] in (1, 2, 3), 'Publication manifest version')
+    version = value['schema_version']
+    fields = {'schema_version', 'current', 'slots'}
+    if version >= 2:
+        fields.add('history_digest')
+    if version == 3:
+        fields.add('decisions')
+    require(set(value) == fields, 'Unexpected publication manifest fields')
+    if version == 3:
+        validate_decisions(value['decisions'])
+    if version >= 2:
         import skill_history as history
         require(digest(files.get('report/history.json', b'')) == value['history_digest'], 'History digest mismatch')
         history.validate(parse(files['report/history.json']))
@@ -308,7 +359,7 @@ def load_state(site):
     require(digest(files.get('report/current/inventory/inventory.json', b'')) == current['digest'], 'Current inventory digest mismatch')
     analysis.capture_inputs([site / 'report/current'])
     allowed = {'report/publication.json', 'report/analysis.json', 'report/current/inventory/inventory.json'}
-    if value['schema_version'] == 2:
+    if version >= 2:
         allowed.add('report/history.json')
     allowed.update(f'report/bundles/{slot}/{member}' for slot, item in value['slots'].items() for member in item['members'])
     require(all(not name.startswith('report/') or name in allowed for name in files), 'Unmanifested publication member')
@@ -484,8 +535,12 @@ def build(site):
     context = {'current': {**state['current'], 'inventory_record_id': evidence.identity(evidence.parse_json((site / 'report/current/inventory/inventory.json').read_bytes()))}, 'slots': [{'slot': slot, **item} for slot, item in sorted(state['slots'].items())], 'history': rows}
     for value in (state, rows):
         evidence.reports.public_strings(value)
-    historical = history.validate(parse((site / 'report/history.json').read_bytes())) if state['schema_version'] == 2 else None
-    write(site, 'index.html', report.render_report(saved, captured, pages_context=context, historical=historical))
+    historical = history.validate(parse((site / 'report/history.json').read_bytes())) if state['schema_version'] >= 2 else None
+    rendered = report.render_report(saved, captured, pages_context=context, historical=historical)
+    if 'decisions' in state:
+        rendered = lead_with_decisions(rendered, state['decisions'])
+        require(len(rendered) <= report.HTML_LIMIT, 'HTML report size exceeded')
+    write(site, 'index.html', rendered)
     write(site, '.nojekyll', b'')
     for member in sorted({row['member'] for row in rows}):
         skill, policy, _ = member.split('/')
@@ -604,6 +659,9 @@ def prepare(workspace, retained, output, event_name, event, api=None):
     parent_sha = sha(git(retained, 'rev-parse', 'HEAD'))
     require(parent_sha == api.get('git/ref/heads/gh-pages')['object']['sha'], 'Retained branch moved before preparation')
     requested = request(event_name, event)
+    decision_source = evidence.historical_blob(workspace, f'{main_sha}:{DECISIONS_SOURCE}')
+    require(decision_source is not None, 'Public decisions missing from trusted main')
+    decisions = validate_decisions(parse(decision_source))
     output.mkdir()
     site = output / 'benchmarks'
     if (retained / 'benchmarks').exists():
@@ -615,7 +673,7 @@ def prepare(workspace, retained, output, event_name, event, api=None):
     import skill_history as history
     from datetime import datetime, timezone
     observed_at = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    historical = history.validate(parse((site / 'report/history.json').read_bytes())) if state['schema_version'] == 2 else history.empty(observed_at)
+    historical = history.validate(parse((site / 'report/history.json').read_bytes())) if state['schema_version'] >= 2 else history.empty(observed_at)
     if state['schema_version'] == 1:
         import skill_analysis as analysis
         for slot, item in state['slots'].items():
@@ -647,7 +705,7 @@ def prepare(workspace, retained, output, event_name, event, api=None):
     history.retain(historical, observed_at, baselines)
     history_raw = encoded(historical)
     write(site, 'report/history.json', history_raw)
-    state.update(schema_version=2, history_digest=digest(history_raw))
+    state.update(schema_version=3, history_digest=digest(history_raw), decisions=decisions)
     write(site, 'report/publication.json', encoded(state))
     rows = build(site)
     seal(output, parent_sha)

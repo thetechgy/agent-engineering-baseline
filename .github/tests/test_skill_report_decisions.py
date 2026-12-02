@@ -263,13 +263,14 @@ class DecisionReportTests(unittest.TestCase):
             self.assertIn(f'<th scope="row">{identity}</th><td>{status}</td><td>Met</td>', opening)
         self.assertNotIn('Add a Quantity value returned as System.Int128', opening)
         gh = self.decision_card(ReportSections(page).root, 'gh', case='gh-014')
-        self.assertEqual(next(gh.find_all('strong')).text, 'Inconclusive. The authorized comparison stopped.')
-        self.assertIn('The current-skill arm reached the 600-second agent deadline before grading.', gh.text)
-        self.assertIn('The no-skill arm stayed unlaunched. Usage and cost are unknown. Cleanup completed.', gh.text)
-        self.assertIn('Keep the current guidance.', gh.text)
-        self.assertIn('identical correct output', gh.text)
+        self.assertEqual(next(gh.find_all('strong')).text,
+                         'Keep the current gh guidance. Both arms passed task correctness and authorization.')
+        for label in ('Correct output', 'Task authorization'):
+            self.assert_scores(gh, 'One matched gh-014 attempt per arm', label, 'Passed', 'Passed')
+        self.assertIn('byte-identical correct output', gh.text)
+        self.assertIn('Activation and the aggregate gate scored zero in the no-skill arm.', gh.text)
         self.assertIn('unlisted_directory', gh.text)
-        self.assertEqual(list(gh.find_all('table')), [])
+        self.assertIn('The no-skill arm stayed unlaunched.', gh.text)
         self.assertIn('Keep the current Podman guidance. On corrected case 4, Codex explained the socket’s authority, '
                       'offered file-based discovery, and waited for consent. The workspace comparison confirmed zero changed paths.', opening)
         self.assertIn('One human-reviewed, current-skill observation · Codex CLI 0.169.1 / gpt-6.2-sol / High.', opening)

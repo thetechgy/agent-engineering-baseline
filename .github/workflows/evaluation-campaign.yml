@@ -81,6 +81,25 @@ jobs:
             APM_INSTALL_DIR="$RUNNER_TEMP/apm/bin" bash scripts/bootstrap.sh --cli-only
             echo "APM_EXECUTABLE=$RUNNER_TEMP/apm/bin/apm" >> "$GITHUB_ENV"
           fi
+      - name: Check gh-014 provider connectivity without credentials
+        if: inputs.campaign == 'gh-014-current-v1-1720-sol62'
+        timeout-minutes: 15
+        env:
+          PYTHON_DOTENV_DISABLED: '1'
+          HARBOR_TELEMETRY: '0'
+        run: |
+          "$SKILL_CURRENT_PYTHON" -B .github/scripts/gh_014_provider_preflight.py \
+            --output "$RUNNER_TEMP/gh-014-provider-preflight"
+          # Native image builds can leave client state in the isolated Compose configuration.
+          bash .github/scripts/setup-compose.sh
+      - name: Retain gh-014 provider connectivity evidence
+        if: always() && inputs.campaign == 'gh-014-current-v1-1720-sol62'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gh-014-provider-preflight-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gh-014-provider-preflight/connectivity.json
+          if-no-files-found: warn
+          retention-days: 90
       - name: Qualify actual authentication CLI before other tests
         if: inputs.campaign != 'podman-storage-v1-1710-sol62' && inputs.campaign != 'podman-redis-controls-v1-1720-sol62'
         run: |
@@ -381,7 +400,20 @@ jobs:
             --campaign "$CAMPAIGN_ID" \
             --preparation "$RUNNER_TEMP/campaign-auth/downloaded/preparation/evidence" \
             --output "$RUNNER_TEMP/campaign-live-preflight"
+      - name: Check gh-014 provider connectivity without credentials
+        id: gh-provider-preflight
+        if: inputs.campaign == 'gh-014-current-v1-1720-sol62'
+        timeout-minutes: 15
+        env:
+          PYTHON_DOTENV_DISABLED: '1'
+          HARBOR_TELEMETRY: '0'
+        run: |
+          "$SKILL_CURRENT_PYTHON" -B .github/scripts/gh_014_provider_preflight.py \
+            --output "$RUNNER_TEMP/gh-014-provider-preflight"
+          # Native image builds can leave client state in the isolated Compose configuration.
+          bash .github/scripts/setup-compose.sh
       - name: Execute only the separately approved slots
+        if: success() && (inputs.campaign != 'gh-014-current-v1-1720-sol62' || steps.gh-provider-preflight.outcome == 'success')
         timeout-minutes: ${{ inputs.campaign == 'gh-runtime-090-v1-sol62' && 45 || 140 }}
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -392,6 +424,14 @@ jobs:
             --campaign "$CAMPAIGN_ID" \
             --preparation "$RUNNER_TEMP/campaign-auth/downloaded/preparation/evidence" \
             --approval "$AEB_CAMPAIGN_APPROVAL" --output "$RUNNER_TEMP/campaign-live"
+      - name: Retain gh-014 provider connectivity evidence
+        if: always() && inputs.campaign == 'gh-014-current-v1-1720-sol62'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gh-014-provider-preflight-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gh-014-provider-preflight/connectivity.json
+          if-no-files-found: warn
+          retention-days: 90
       - name: Retain all slots and partial native evidence after stopping
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

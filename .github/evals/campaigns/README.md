@@ -66,11 +66,14 @@ allocation before the owner approves the matching `skill-benchmark` gate.
 
 The credential-free authentication job checks the first dispatch, the producer
 and the archive before the environment gate. The live job restages the
-authenticated archive and reproduces the report before the execution step
-receives the model key. When separate inspection is omitted, a producer or
-archive admission failure can first appear in the live dispatch's
-authentication job. Stop there. Any replacement allocation requires fresh
-owner approval.
+authenticated archive and reproduces the report. For gh-014 it then checks
+provider DNS and unauthenticated HTTPS in the agent container with the live
+egress policy, compares a blocked destination against the runner host, and
+requires cleanup before the execution step receives the model key. This check
+also runs during credential-free gh-014 preparation. When separate inspection
+is omitted, a producer or archive admission failure can first appear in the
+live dispatch's authentication job. Stop there. Any replacement allocation
+requires fresh owner approval.
 
 ### Land the result and record cost
 
