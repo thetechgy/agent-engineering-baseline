@@ -3,8 +3,8 @@
 set -euo pipefail
 umask 077
 
-compose_version=5.8.0
-compose_sha256=b8840f5008c447f41fce0a57ae3adeab42c89b1eb6e6012524bcabbfb4ffbaf6
+compose_version=5.8.1
+compose_sha256=cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359
 : "${RUNNER_TEMP:?}" "${GITHUB_WORKSPACE:?}"
 temporary=$(realpath -e -- "$RUNNER_TEMP")
 workspace=$(realpath -e -- "$GITHUB_WORKSPACE")
