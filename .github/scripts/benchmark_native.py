@@ -26,7 +26,9 @@ from skill_reports import (MODES, POLICY, RETAINED_GH_REVISION, benchmark_option
 ROOT = Path(__file__).resolve().parents[2]
 RETAINED_NATIVE_PRODUCER = "skillevaluator-1.0.1-benchmark-native-v2"
 PREVIOUS_NATIVE_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v1"
-NATIVE_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v2"
+CODEX_1720_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v2"
+NATIVE_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v3"
+PESTER_CAPTURE_PURPOSES = {CODEX_1720_PRODUCER: "benchmark-1720", NATIVE_PRODUCER: "benchmark-1730"}
 NATIVE_BUILD = ROOT / ".github/evals/native-build-1720-v1.json"
 PREVIOUS_SOURCE_DIGEST = "sha256:e302395bf4615c57bfeb936e6c097e6b2a22ec80b2179e3351e7b1d361231613"
 PREVIOUS_PATCH_DIGEST = "dc5674786ce86cfeca6ba90bcdeec6cd4f9e6b3fc7d60301b1bfb9a8a61f18d6"
@@ -42,12 +44,13 @@ NATIVE_OWNERS = {
         "patch_sha256": PREVIOUS_PATCH_DIGEST,
     },
 }
-NATIVE_PATCH_DIGEST = profiles.NATIVE_1720['patch_sha256']
-NATIVE_OWNERS[NATIVE_PRODUCER] = {
-    'backends': (profiles.NATIVE_1720,),
-    'source_tree_digest': profiles.NATIVE_1720['source_tree_digest'],
-    'patch_sha256': NATIVE_PATCH_DIGEST,
-}
+for producer, launcher in ((CODEX_1720_PRODUCER, profiles.NATIVE_1720),
+                           (NATIVE_PRODUCER, profiles.NATIVE_1730)):
+    NATIVE_OWNERS[producer] = {
+        'backends': (launcher,), 'source_tree_digest': launcher['source_tree_digest'],
+        'patch_sha256': launcher['patch_sha256'],
+    }
+NATIVE_PATCH_DIGEST = profiles.NATIVE_1730['patch_sha256']
 BACKENDS = {"podman": "aeb-benchmark-docker", "gh": "aeb-gh-fixture"}
 DIAGNOSTIC_BACKEND = BACKENDS["podman"]
 EXECUTION_BACKENDS = {**BACKENDS, pester.NAME: DIAGNOSTIC_BACKEND}
@@ -266,7 +269,7 @@ def validate_runtime():
 
 
 def dataset_profile(name):
-    return {"gh": GH_DATASET_PROFILE, pester.NAME: "pester-pilot-v4", "podman": "podman-authored"}[name]
+    return {"gh": GH_DATASET_PROFILE, pester.NAME: "pester-pilot-v5", "podman": "podman-authored"}[name]
 
 
 def dataset_sha256(skill):
@@ -646,10 +649,11 @@ def released_policy(name, *, owner=NATIVE_PRODUCER, gh_revision=None):
     profile = NATIVE_OWNERS[owner]["backends"][0]
     options = benchmark_options(name)
     if gh_revision is None:
-        gh_revision = gh.UPSTREAM if owner == NATIVE_PRODUCER else RETAINED_GH_REVISION
+        gh_revision = gh.UPSTREAM if owner in PESTER_CAPTURE_PURPOSES else RETAINED_GH_REVISION
     policy = benchmark_policy(name, gh_revision=gh_revision)
-    if owner == NATIVE_PRODUCER:
-        policy = {**policy, "codex": read_json(CODEX_PROFILE)["cli"]}
+    if owner in PESTER_CAPTURE_PURPOSES:
+        codex = CODEX_PROFILE if owner == NATIVE_PRODUCER else CODEX_PROFILE.with_name("codex-execution-1720.json")
+        policy = {**policy, "codex": read_json(codex)["cli"]}
         if name == "gh":
             require(gh_revision == gh.UPSTREAM, "Unreviewed upstream attribution for current release")
             policy["task_build"] = read_json(NATIVE_BUILD)["build"]

@@ -1,0 +1,11 @@
+{
+  "id": "codex-1730-observation-v1",
+  "adapter": "codex",
+  "frozen_profile": ".github/evals/codex-execution-1730.json",
+  "frozen_profile_sha256": "3aec83b9cf1854e7b115e6ce3d06b83a27d2b0f0d92978f42d2d95bfd269f4c8",
+  "capabilities": [
+    "non-forwarding-cli-probe",
+    "exact-authorized-live"
+  ],
+  "inference_enabled": false
+}

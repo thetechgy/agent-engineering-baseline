@@ -99,7 +99,7 @@ jobs:
         run: '"$SKILL_NATIVE_BENCHMARK_CANDIDATE_PYTHON" -B .github/scripts/qualify_benchmark_codex.py "$RUNNER_TEMP/benchmark-codex"'
       - name: Install pinned released native benchmark launcher
         timeout-minutes: 15
-        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-121
+        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-1730
       - name: Verify released Pester benchmark and its diagnostic handoff
         timeout-minutes: 28
         run: |
@@ -173,7 +173,7 @@ jobs:
           enable-cache: false
 
       - name: Install the pinned released benchmark runtime for regression checks
-        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-121
+        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-1730
 
       - name: Install the pinned private-review test environment
         run: bash .github/scripts/setup-static-evaluator.sh review-candidate
@@ -279,9 +279,9 @@ jobs:
           APM_EXECUTABLE="$RUNNER_TEMP/apm/bin/apm" PYTHONPATH=.github/scripts:.github/tests \
             "$SKILL_NEXT_PYTHON" -B -m unittest -v test_case_observation.CaseObservationTests.test_case9_staging_checks_declared_input_before_launch
 
-      - name: Qualify the Codex 0.172.0 observer CLI without inference
+      - name: Qualify the Codex 0.173.0 observer CLI without inference
         timeout-minutes: 8
-        run: '"$SKILL_NEXT_PYTHON" -B .github/scripts/qualify_codex_1710.py --runtime 1720 "$RUNNER_TEMP/codex-1720"'
+        run: '"$SKILL_NEXT_PYTHON" -B .github/scripts/qualify_codex_1710.py --runtime 1730 "$RUNNER_TEMP/codex-1730"'
 
       - name: Observe each active campaign and pilot model on the wire
         timeout-minutes: 10

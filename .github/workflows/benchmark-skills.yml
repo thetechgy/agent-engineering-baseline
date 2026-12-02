@@ -67,7 +67,7 @@ jobs:
       - name: Install pinned released benchmark runtime for regression checks
         if: github.ref != 'refs/heads/main'
         working-directory: trusted
-        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-121
+        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-1730
       - name: Install the pinned private-review test environment
         if: github.ref != 'refs/heads/main'
         working-directory: trusted
@@ -198,7 +198,7 @@ jobs:
 
       - name: Install the pinned released benchmark runtime
         timeout-minutes: 15
-        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-121
+        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-1730
 
       - name: Read canonical history after approval
         timeout-minutes: 1

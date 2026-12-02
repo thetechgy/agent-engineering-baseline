@@ -496,7 +496,7 @@ jobs:
           version: '0.13.10'
           enable-cache: false
       - name: Install the pinned released launcher owner
-        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-121
+        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-1730
       - name: Verify released execution evidence without inference
         env:
           GRADING_PATCH_CHILD: '1'

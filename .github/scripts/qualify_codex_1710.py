@@ -126,7 +126,7 @@ def run_exec(binary, root, runtime, output, scenario):
             require((workspace / 'edits.txt').read_text() == 'fixture edit\n', 'Native edit bytes differ')
             # Exercise the existing exec-JSON reader under its observation
             # grammar while preserving the actual released agent version.
-            identity = (runtime['id'] if runtime['cli'] == '0.172.0' else 'codex-1691-observation-v1')
+            identity = (runtime['id'] if runtime['cli'] in ('0.172.0', '0.173.0') else 'codex-1691-observation-v1')
             adapter = SimpleNamespace(profile=dict(runtime, id=identity),
                                       task=SimpleNamespace(diagnostic_observation=True),
                                       model_name=runtime['model'])
@@ -224,7 +224,7 @@ def working_directory(binary, root, runtime, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--runtime', choices=('1710', '1720'), default='1710')
+    parser.add_argument('--runtime', choices=('1710', '1720', '1730'), default='1710')
     args = parser.parse_args()
     no_credentials()
     output = args.output.resolve()

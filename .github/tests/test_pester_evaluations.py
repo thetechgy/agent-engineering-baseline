@@ -257,7 +257,7 @@ class NativeStagingTests(unittest.TestCase):
             path, = (root / 'public' / 'skills' / pilot.NAME / 'behavioral').glob('*/public-report.json')
             public = reports.read_json(path)
             self.assertEqual(public['availability']['status'], 'complete')
-            self.assertEqual(public['custom']['agent_version'], '0.172.0')
+            self.assertEqual(public['custom']['agent_version'], '0.173.0')
             self.assertEqual(public['custom']['runtime']['powershell'], '7.7.0')
             public['custom']['agent_version'] = '0.171.0'
             with self.assertRaisesRegex(ValueError, 'Agent version drift'):

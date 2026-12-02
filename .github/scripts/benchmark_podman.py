@@ -9,7 +9,7 @@ import tomllib
 from skill_reports import POLICY, benchmark_options, read_json, require
 
 CODEX_ROOT = "/opt/reviewed/codex"
-CODEX_PROFILE = Path(__file__).resolve().parents[1] / "evals/codex-execution-1720.json"
+CODEX_PROFILE = Path(__file__).resolve().parents[1] / "evals/codex-execution-1730.json"
 RETAINED_CODEX_PROFILE = CODEX_PROFILE.with_name("codex-execution-1710.json")
 SMOKE_CASE = "1"
 
@@ -57,7 +57,7 @@ def stage_task(skill: Path, work: Path, *, case: str, with_skill: bool) -> Path:
     return task
 
 def codex_members(profile):
-    require(profile["cli"] in (POLICY["codex"], "0.172.0"), "Unexpected benchmark Codex pin")
+    require(profile["cli"] in (POLICY["codex"], "0.172.0", "0.173.0"), "Unexpected benchmark Codex pin")
     return {"bin/codex": profile["cli_executable_sha256"], **profile["helper_sha256"]}
 
 

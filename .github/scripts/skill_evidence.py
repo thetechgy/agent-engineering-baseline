@@ -1471,7 +1471,7 @@ def validate_policy(value, *, custom_only=False, static=False):
             'Unsupported candidate producer identity')
     closed(value, ('id', 'published_id', 'provenance', 'patch_digest', 'fields', 'metric_set', 'judge', 'attempts') + (('producer_profile', 'scoring_policy') if candidate else ()))
     if candidate:
-        require(candidate is not profiles.NATIVE_1720 or custom_only, 'Scored launcher requires custom-only grading')
+        require(candidate not in (profiles.NATIVE_1720, profiles.NATIVE_1730) or custom_only, 'Scored launcher requires custom-only grading')
         require(value['judge']['enabled'] is False, 'Offline candidate judging must remain unavailable')
         require(value['producer_profile'] == candidate['id'] and value['scoring_policy'] == ('custom-overall-v1' if custom_only else candidate['scoring']), 'Unsupported candidate scoring profile')
         require(value['fields']['harbor'] == candidate['harbor'] and value['fields']['python'] == candidate['python'], 'Contradictory candidate policy')
@@ -1540,7 +1540,7 @@ def make_policy(fields=None, patch=None, metric_set=None, judge=None, attempts=N
     revision = value['fields']['evaluator_revision']
     diagnostic = native_diagnostic_profile(revision, patch, producer) if metric_set == 'custom-only' else None
     candidate = diagnostic or profiles.candidate_revision(revision, patch=patch)
-    if candidate is profiles.NATIVE_1720 and metric_set != 'custom-only':
+    if candidate in (profiles.NATIVE_1720, profiles.NATIVE_1730) and metric_set != 'custom-only':
         candidate = None  # The same build also owns the released standard benchmark.
     if published not in static_evaluator.STATIC_PRODUCERS and candidate:
         value.update(producer_profile=candidate['id'], scoring_policy='custom-overall-v1' if metric_set == 'custom-only' else candidate['scoring'])
@@ -2281,7 +2281,7 @@ def validate_runtime_versions(versions, *, historical_read=False):
             backend = installed_version('aeb-gh-fixture')
         except PackageNotFoundError:
             backend = None
-        candidate = next((entry for entry in (profiles.NATIVE_1720, profiles.CURRENT_RELEASE, profiles.RELEASE_BENCHMARK,
+        candidate = next((entry for entry in (profiles.NATIVE_1730, profiles.NATIVE_1720, profiles.CURRENT_RELEASE, profiles.RELEASE_BENCHMARK,
                                                profiles.RETAINED_RELEASE_BENCHMARK)
                           if entry['version'] == installed and entry['dependencies']['aeb-gh-fixture'] == backend), None)
         if candidate is None:
@@ -3705,6 +3705,7 @@ def source_successor_paths(workspace):
         NATIVE_1720_SOURCE_SUCCESSORS, PODMAN_COMPARISON_SOURCE_SUCCESSORS,
         *(f'.github/evals/source-v{version}.json' for version in range(53, current_source(workspace) + 1)),
     )
+PESTER_BENCHMARK_PROFILES = {'benchmark-1720': 'pester-pilot-v4', 'benchmark-1730': 'pester-pilot-v5'}
 CUSTOM_OUTCOMES = ('passed', 'failed', 'invalid', 'unsupported', 'timeout',
                    'infrastructure_error', 'interrupted', 'unknown')
 CUSTOM_MEASURED = ('passed', 'failed')
@@ -3939,6 +3940,10 @@ def custom_registry(workspace=ROOT):
             validate_custom_metrics(registry['metrics'])
             profiles.update(version['new_profiles'])
     registry['active_profiles']['gh'] = 'gh-deterministic-gate-v12'
+    if 'pester-pilot-v4' in profiles:
+        previous = profiles['pester-pilot-v4']
+        profiles['pester-pilot-v5'] = dict(previous, id='pester-pilot-v5',
+                                         runtime=dict(previous['runtime'], codex='0.173.0'))
     return registry
 
 
@@ -3971,7 +3976,7 @@ def validate_custom_purpose(value, workspace=ROOT):
                    else custom_registry(workspace)['profiles'].get(value, {}))
         require('campaign' in profile, 'Unknown campaign purpose')
     else:
-        enum(value, ('benchmark', 'benchmark-1720', 'oracle_qualification', 'cli_pilot', 'cli_pilot_control', 'cli_pilot_probe', 'cli_pilot_replay', 'skill_effectiveness', 'skill_effectiveness_probe', 'skill_effectiveness_control'))
+        enum(value, ('benchmark', *PESTER_BENCHMARK_PROFILES, 'oracle_qualification', 'cli_pilot', 'cli_pilot_control', 'cli_pilot_probe', 'cli_pilot_replay', 'skill_effectiveness', 'skill_effectiveness_probe', 'skill_effectiveness_control'))
 
 
 def oracle_purpose(value):
@@ -4008,8 +4013,8 @@ def custom_contract(name, workspace=ROOT, *, profile_id=None, purpose=None):
     if profile_id is None and name == 'powershell-pester-6':
         if purpose in ('benchmark', 'oracle_qualification'):
             profile_id = 'pester-pilot-v3-source-v51'
-        elif purpose == 'benchmark-1720':
-            profile_id = 'pester-pilot-v4'
+        elif purpose in PESTER_BENCHMARK_PROFILES:
+            profile_id = PESTER_BENCHMARK_PROFILES[purpose]
     if profile_id is None and name == 'gh' and purpose == 'oracle_qualification':
         profile_id = 'gh-native-oracle-v8'
     profile_id = registry['active_profiles'].get(name) if profile_id is None else profile_id
@@ -4045,7 +4050,7 @@ def custom_source_manifest(workspace, name, *, purpose=None, bound=False):
         directory_identities=directories, directory_states=states, file_states=members))}
         for p in sorted(files) if p.relative_to(root).parts[0] in ('evals', 'support')]
     helper = 'pester_evaluations.py' if name == 'powershell-pester-6' else 'gh_evaluations.py'
-    if purpose == 'benchmark-1720':
+    if purpose in PESTER_BENCHMARK_PROFILES:
         from benchmark_native import NATIVE_BUILD
         values.append({'member': 'producer/native-build-1720-v1.json', 'digest': digest_bytes(read_bytes(NATIVE_BUILD))})
         values = [{**row, 'digest': digest_bytes(pester_staging_bytes(
@@ -4119,7 +4124,7 @@ def custom_task_checksum(files):
 
 def pester_staging_bytes(path, purpose):
     raw = read_bytes(path)
-    if purpose == 'benchmark-1720' and path.name in ('grader.py', 'Runner.ps1', 'install-runtime.py', 'README.md'):
+    if purpose in PESTER_BENCHMARK_PROFILES and path.name in ('grader.py', 'Runner.ps1', 'install-runtime.py', 'README.md'):
         from benchmark_native import NATIVE_BUILD
         from pester_evaluations import current_runtime
 
@@ -4355,10 +4360,11 @@ def custom_capture(workspace, name, bundle, task_rows, *, purpose, attempts, age
     else:
         producer = profiles.by_version(version('skillevaluator'))
     if producer_versions is not None:
-        from benchmark_native import native_versions
+        from benchmark_native import PESTER_CAPTURE_PURPOSES, native_versions
 
-        require(name == 'powershell-pester-6' and purpose == 'benchmark-1720'
-                and producer_versions == native_versions(),
+        require(name == 'powershell-pester-6'
+                and purpose == PESTER_CAPTURE_PURPOSES.get(producer_versions.get('producer_profile'))
+                and producer_versions == native_versions(owner=producer_versions['producer_profile']),
                 'Invalid released diagnostic capture owner')
         producer = profiles.runtime(producer_versions, owning=True)
     require(version('skillevaluator') == producer['version'] and version('harbor') == producer['harbor']
@@ -4576,15 +4582,16 @@ def validate_custom_capture(capture, name, workspace, *, captured_state=None, re
     require(capture['authored_digest'] == profile['dataset_digest'] == custom_authored_digest(workspace, name, profile),
             'Authored dataset drift')
     producer = profiles.by_revision(capture['evaluator_revision'])
-    from benchmark_native import DIAGNOSTIC_BACKEND, LOOPBACK_VERIFIER, NATIVE_OWNERS, NATIVE_PRODUCER, native_versions
+    from benchmark_native import DIAGNOSTIC_BACKEND, LOOPBACK_VERIFIER, NATIVE_OWNERS, PESTER_CAPTURE_PURPOSES, native_versions
 
     recorded = capture.get('producer')
     recorded_owner = recorded.get('producer_profile') if type(recorded) is dict else None
-    require((capture['purpose'] == 'benchmark-1720') == (recorded_owner == NATIVE_PRODUCER),
-            'Released diagnostic capture purpose mismatch')
+    if capture['purpose'] in PESTER_BENCHMARK_PROFILES or recorded_owner in PESTER_CAPTURE_PURPOSES:
+        require(capture['purpose'] == PESTER_CAPTURE_PURPOSES.get(recorded_owner),
+                'Released diagnostic capture purpose mismatch')
     released_diagnostic = type(recorded_owner) is str and recorded_owner in NATIVE_OWNERS
     if released_diagnostic:
-        expected_purpose = 'benchmark-1720' if recorded_owner == NATIVE_PRODUCER else 'benchmark'
+        expected_purpose = PESTER_CAPTURE_PURPOSES.get(recorded_owner, 'benchmark')
         require(name == 'powershell-pester-6' and capture['purpose'] == expected_purpose
                 and capture['producer'] == native_versions(owner=recorded_owner) and capture['attempts'] == reports.MODES['confirmation'],
                 'Invalid released diagnostic capture')
@@ -4916,7 +4923,7 @@ def normalize_custom_behavioral(root, name, selected=None, workspace=ROOT, *, na
     original_rewards = {'with_skill': [], 'without_skill': []}
     computed_custom = {}
     purpose = capture['purpose']
-    if purpose in ('benchmark-1720', 'cli_pilot', 'cli_pilot_probe', 'skill_effectiveness', 'skill_effectiveness_probe'):
+    if purpose in (*PESTER_BENCHMARK_PROFILES, 'cli_pilot', 'cli_pilot_probe', 'skill_effectiveness', 'skill_effectiveness_probe'):
         expected_codex_version = profile['runtime'].get('codex')
     elif 'campaign' in profile and not oracle_purpose(purpose):
         expected_codex_version = profile['runtime']['cli']
@@ -5303,13 +5310,13 @@ def validate_custom_evidence(data, *, public=False, _observed_at=None):
             and custom['runtime'] == profile['runtime']
             and custom['assurance'] == CUSTOM_ASSURANCE, 'Unapproved custom definition or assurance')
     validate_custom_purpose(custom['purpose']); token(custom['agent'])
-    released_pester = custom['purpose'] == 'benchmark-1720'
-    require(released_pester == (profile['id'] == 'pester-pilot-v4'),
-            'Released diagnostic evidence profile mismatch')
-    if released_pester:
-        from benchmark_native import NATIVE_PRODUCER
+    released_profile = PESTER_BENCHMARK_PROFILES.get(custom['purpose'])
+    if released_profile is not None or profile['id'] in PESTER_BENCHMARK_PROFILES.values():
+        require(released_profile == profile['id'], 'Released diagnostic evidence profile mismatch')
+    if released_profile:
+        from benchmark_native import PESTER_CAPTURE_PURPOSES
 
-        require(data['policy'].get('producer_profile') == NATIVE_PRODUCER,
+        require(PESTER_CAPTURE_PURPOSES.get(data['policy'].get('producer_profile')) == custom['purpose'],
                 'Released diagnostic evidence producer mismatch')
         require(custom['agent_version'] in (None, profile['runtime']['codex']), 'Agent version drift')
     pilot_profile = 'campaign' not in profile and profile_family(profile) in ('pester-cli-pilot-v1', 'pester-cli-pilot-external-v2', 'pester-cli-pilot-external-v3', 'pester-cli-pilot-external-v4', 'pester-cli-pilot-retained-v2', 'pester-cli-pilot-retained-v3', 'pester-cli-pilot-retained-v4', 'pester-cli-pilot-retained-v5', 'pester-cli-pilot-retained-v6', 'pester-effectiveness-v1', 'pester-effectiveness-v2', 'pester-effectiveness-v3', 'pester-effectiveness-v4', 'pester-effectiveness-v5', 'pester-effectiveness-v6')
