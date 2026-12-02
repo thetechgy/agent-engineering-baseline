@@ -5,6 +5,8 @@ set -euo pipefail
 REPO_ROOT="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 readonly REPO_ROOT
 readonly SOURCE_BOOTSTRAP="$REPO_ROOT/scripts/bootstrap.sh"
+REVIEWED_PACKAGE_REF=$(tr -d '\r\n' < "$REPO_ROOT/.baseline-package-ref")
+readonly REVIEWED_PACKAGE_REF
 TEST_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/baseline-bootstrap-tests.XXXXXX")
 TEST_ROOT=$(CDPATH='' cd -- "$TEST_ROOT" && pwd -P)
 readonly TEST_ROOT
@@ -74,6 +76,7 @@ new_case() {
     # Match the synthetic archives, independently of the production release pin.
     printf '0.29.0\n' > "$CASE_REPO/.apm-version"
     cp "$REPO_ROOT/.apm-checksums" "$CASE_REPO/.apm-checksums"
+    cp "$REPO_ROOT/.baseline-package-ref" "$CASE_REPO/.baseline-package-ref"
     : > "$CALL_LOG"
     : > "$HASH_LOG"
 
@@ -258,6 +261,30 @@ rm "$CASE_REPO/.apm-checksums"
 run_case --dry-run
 record_result 'missing checksum file fails' failure
 
+new_case missing-package-ref
+rm "$CASE_REPO/.baseline-package-ref"
+run_case --dry-run
+record_result 'missing package reference fails' failure
+assert_true 'missing package reference is diagnosed' out_has '.baseline-package-ref is missing or linked'
+
+for corruption in mutable uppercase multiline; do
+    new_case "package-ref-$corruption"
+    case "$corruption" in
+        mutable) printf '%s\n' 'https://github.com/thetechgy/agent-engineering-baseline.git#main' > "$CASE_REPO/.baseline-package-ref" ;;
+        uppercase) printf '%s\n' 'https://github.com/thetechgy/agent-engineering-baseline.git#EB93382230D35E4E79B1C5A6D2AA6D5E438A3FD9' > "$CASE_REPO/.baseline-package-ref" ;;
+        multiline) printf '%s\n%s\n' "$REVIEWED_PACKAGE_REF" "$REVIEWED_PACKAGE_REF" > "$CASE_REPO/.baseline-package-ref" ;;
+    esac
+    run_case --dry-run
+    record_result "$corruption package reference metadata fails" failure
+done
+
+new_case linked-package-ref
+mv "$CASE_REPO/.baseline-package-ref" "$CASE_REPO/package-ref-target"
+ln -s package-ref-target "$CASE_REPO/.baseline-package-ref"
+run_case --dry-run
+record_result 'linked package reference metadata fails' failure
+assert_true 'linked package reference is diagnosed' out_has '.baseline-package-ref is missing or linked'
+
 for corruption in duplicate malformed extra missing; do
     new_case "checksums-$corruption"
     case "$corruption" in
@@ -335,7 +362,7 @@ make_fixture Linux x86_64
 run_case
 record_result 'global deployment succeeds' success
 assert_true 'global install pins targets, trusts launchers and MCP, and uses full URL ref' \
-    file_has "$CALL_LOG" "install --global --target codex,copilot --trust-bin --trust-transitive-mcp https://github.com/thetechgy/agent-engineering-baseline.git#main $CASE_REPO/packages/copilot-learn"
+    file_has "$CALL_LOG" "install --global --target codex,copilot --trust-bin --trust-transitive-mcp $REVIEWED_PACKAGE_REF $CASE_REPO/packages/copilot-learn"
 assert_true 'global deployment does not refresh dependencies' \
     test "$(grep -c ' update ' "$CALL_LOG" || true)" -eq 0
 assert_true 'global compilation is native' file_has "$CALL_LOG" 'compile --global'
@@ -349,7 +376,7 @@ make_fixture Linux x86_64
 run_case --repo
 record_result 'repository deployment succeeds' success
 assert_true 'repo install always passes targets and launcher/MCP trust' \
-    file_has "$CALL_LOG" 'install --target codex,copilot --trust-bin --trust-transitive-mcp https://github.com/thetechgy/agent-engineering-baseline.git#main'
+    file_has "$CALL_LOG" "install --target codex,copilot --trust-bin --trust-transitive-mcp $REVIEWED_PACKAGE_REF"
 assert_true 'repo deployment does not refresh dependencies' \
     test "$(grep -c ' update ' "$CALL_LOG" || true)" -eq 0
 assert_true 'repo compile always passes targets' file_has "$CALL_LOG" 'compile --target codex,copilot'

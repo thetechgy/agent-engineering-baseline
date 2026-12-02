@@ -13,10 +13,10 @@ readonly SCRIPT_DIR
 REPOSITORY_ROOT="$(CDPATH='' cd "$SCRIPT_DIR/.." && pwd -P)"
 readonly REPOSITORY_ROOT
 readonly PIN_FILE="$REPOSITORY_ROOT/.apm-version"
+readonly PACKAGE_REF_FILE="$REPOSITORY_ROOT/.baseline-package-ref"
 # Names this installer gives release generations: v<pin>-<UTC timestamp>-<pid>.
 readonly GENERATION_PATTERN='v[0-9]+\.[0-9]+\.[0-9]+(a[0-9]+|b[0-9]+|rc[0-9]+)?-[0-9]{8}T[0-9]{6}Z-[0-9]+'
 readonly CHECKSUMS_FILE="$REPOSITORY_ROOT/.apm-checksums"
-readonly DEFAULT_PACKAGE_REF='https://github.com/thetechgy/agent-engineering-baseline.git#main'
 
 MODE='global'
 DRY_RUN=false
@@ -31,6 +31,7 @@ LINK_PATH=''
 RELEASE_PATH=''
 PROMOTED_APM=''
 ORIGINAL_PATH=$PATH
+REVIEWED_PACKAGE_REF=''
 
 usage() {
     cat <<'USAGE'
@@ -88,6 +89,20 @@ read_pin() {
     printf '%s\n' "$pin" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(a[0-9]+|b[0-9]+|rc[0-9]+)?$' ||
         die ".apm-version must contain a full APM version, got: '$pin'"
     printf '%s\n' "$pin"
+}
+
+read_package_ref() {
+    if [ ! -f "$PACKAGE_REF_FILE" ] || [ -L "$PACKAGE_REF_FILE" ]; then
+        die ".baseline-package-ref is missing or linked: $PACKAGE_REF_FILE"
+    fi
+    local line_count package_ref
+    line_count=$(awk 'END { print NR }' "$PACKAGE_REF_FILE")
+    [ "$line_count" -eq 1 ] || die '.baseline-package-ref must contain exactly one line.'
+    package_ref=$(tr -d '\r\n' < "$PACKAGE_REF_FILE")
+    printf '%s\n' "$package_ref" |
+        grep -Eq '^https://github\.com/thetechgy/agent-engineering-baseline\.git#[0-9a-f]{40}$' ||
+        die '.baseline-package-ref must contain the canonical repository URL at one full lowercase commit SHA.'
+    printf '%s\n' "$package_ref"
 }
 
 validate_checksums() {
@@ -460,7 +475,7 @@ run_apm() {
 }
 
 deploy_baseline() {
-    local package_ref=${BASELINE_PACKAGE_REF:-$DEFAULT_PACKAGE_REF}
+    local package_ref=${BASELINE_PACKAGE_REF:-$REVIEWED_PACKAGE_REF}
     log 'syncing destination locks; dependency refreshes require an explicit native APM command (see README)'
     case "$MODE" in
         global)
@@ -501,9 +516,11 @@ main() {
 
     PIN=$(read_pin)
     validate_checksums
+    REVIEWED_PACKAGE_REF=$(read_package_ref)
+    readonly REVIEWED_PACKAGE_REF
     log "reviewed APM CLI version: v$PIN"
     if [ "$DRY_RUN" = true ]; then
-        log '[dry-run] local pin/checksum metadata is valid; no other action was taken.'
+        log '[dry-run] local pin/checksum/package-ref metadata is valid; no other action was taken.'
         return
     fi
 

@@ -99,11 +99,11 @@ cd /path/to/target-project
 /path/to/agent-engineering-baseline/scripts/bootstrap.sh --repo
 ```
 
-The wrapper uses the APM pins from its own checkout but installs
-`https://github.com/thetechgy/agent-engineering-baseline.git#main` by default. Set
-`BASELINE_PACKAGE_REF` to install a different reviewed baseline revision. Reinstalling unchanged `#main`
-keeps the destination's locked baseline commit; it does not adopt newer commits
-on that branch. See [deliberate updates](#install-and-update-deliberately).
+The wrapper uses the APM pins from its own checkout and installs the immutable
+root-package revision in [`.baseline-package-ref`](.baseline-package-ref) by
+default. Set `BASELINE_PACKAGE_REF` to install a different reviewed baseline
+revision. Reinstalling an unchanged reference keeps the destination's locked
+baseline commit. See [deliberate updates](#install-and-update-deliberately).
 
 Both bootstraps select the reviewed version in [`.apm-version`](.apm-version).
 For existing 0.37.0 destinations, rerun bootstrap at the same scope. Destinations
@@ -148,8 +148,8 @@ reports incompatible immutable requirements for the same skill path, select
 reviewed package versions that agree on the commit or use separate destinations.
 Keep the existing lock so unrelated package records are available on retry.
 
-**Adopt a specific reviewed baseline commit:** set the existing override, then run
-bootstrap for the intended scope. For example:
+**Adopt a specific reviewed baseline commit:** set the existing override to a
+full commit SHA, then run bootstrap for the intended scope. For example:
 
 ```sh
 export BASELINE_PACKAGE_REF='https://github.com/thetechgy/agent-engineering-baseline.git#<reviewed-commit>'
@@ -163,12 +163,22 @@ $env:BASELINE_PACKAGE_REF = 'https://github.com/thetechgy/agent-engineering-base
 
 Replace `<reviewed-commit>` with the reviewed commit SHA. **Reuse this override on
 every bootstrap invocation**, or persist it in your own shell configuration for
-future sessions. These assignments persist only in the current shell. Bootstrap
-otherwise selects `#main` and can change an existing SHA declaration back to that
-branch. Fetching newer wrapper code alone does not update an unchanged locked
-baseline. Changing the baseline ref adopts its instructions/local skills and any
-changed dependency declarations; unchanged transitive declarations retain their
-destination locks. It does not import the new baseline's source lockfile.
+future sessions. These assignments persist only in the current shell. Without an
+override, bootstrap selects the reviewed full-SHA reference in
+`.baseline-package-ref`; fetching newer wrapper code alone does not update an
+unchanged locked baseline. Changing the baseline ref adopts its instructions/local
+skills and any changed dependency declarations; unchanged transitive declarations
+retain their destination locks. It does not import the new baseline's source
+lockfile.
+
+`.baseline-package-ref` is the reviewed release pointer for the root package. A
+Git commit cannot contain its own hash, so package-input changes are reviewed and
+committed first; a later reviewed commit advances this file to that exact earlier
+commit. The pointer update must not also change the package inputs it approves.
+An explicit branch or tag override is an operator-chosen mutable resolution mode,
+not byte approval. `--trust-bin` permits APM to deploy executable assets selected
+by that graph; it does not independently verify an override's bytes. Prefer a full
+commit SHA.
 
 **Deliberately refresh a branch-based installation:** use the reviewed executable
 reported by bootstrap. A scoped refresh can advance a baseline selected by
@@ -281,7 +291,7 @@ that infrastructure works.
 | `APM_INSTALL_DIR` | CLI command directory; defaults to `~/.local/bin` on Ubuntu and `%LOCALAPPDATA%\Programs\apm\bin` on Windows. Windows uses its parent as the installation root. |
 | `APM_RELEASE_BASE_URL` | Authoritative HTTPS mirror on all platforms; `file://` mirrors work on Ubuntu only. Downloads use no credentials and never retry against the public source. |
 | `APM_NO_DIRECT_FALLBACK=1` | Requires a configured mirror. |
-| `BASELINE_PACKAGE_REF` | Overrides the installed baseline reference. |
+| `BASELINE_PACKAGE_REF` | Overrides the reviewed full-SHA root-package reference. Branch/tag overrides are mutable operator choices. |
 
 `--cli-only` or `-CliOnly` installs just the reviewed APM CLI. Preview (`--dry-run` or
 `-WhatIf`) checks local metadata without downloading, executing, or changing anything.
@@ -324,10 +334,11 @@ remote systems.
 
 **The repo and your installation have different update boundaries.**
 
-- **This repo:** [`apm.lock.yaml`](apm.lock.yaml) records the reviewed dependency
-  revisions, files, launchers, and hashes. Updates to `main` need a PR and review; they
-  don't auto-merge. Ignored Graph indexes and binaries still have lockfile and audit
-  checks.
+- **This repo:** [`.baseline-package-ref`](.baseline-package-ref) selects the
+  reviewed root-package commit. [`apm.lock.yaml`](apm.lock.yaml) records the
+  reviewed dependency revisions, files, launchers, and hashes. Updates to `main`
+  need a PR and review; they don't auto-merge. Ignored Graph indexes and binaries
+  still have lockfile and audit checks.
 - **Your installation:** its own manifest and lock govern the result. Ordinary
   bootstrap retains matching locks, including an unchanged baseline branch ref.
   In a fresh destination, a reviewed baseline commit selects the exact commits
@@ -381,8 +392,10 @@ ordinary reinstall and migration in both scopes.
 ### Verified tooling and reviewed refreshes
 
 The wrappers never rely on an existing `apm` from PATH. They use the release in
-[`.apm-version`](.apm-version) and six reviewed SHA-256 hashes in
-[`.apm-checksums`](.apm-checksums), covering three archives and their executables.
+[`.apm-version`](.apm-version), the root package selected by
+[`.baseline-package-ref`](.baseline-package-ref), and six reviewed SHA-256 hashes
+in [`.apm-checksums`](.apm-checksums), covering three archives and their
+executables.
 Downloads use no credentials. Bootstrap rejects unsafe or incomplete bundles, checks the
 executable and version, and runs it by absolute path. Matching hashes prove integrity
 against the reviewed values, **not** that the code is safe.

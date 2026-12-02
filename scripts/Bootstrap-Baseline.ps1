@@ -43,7 +43,7 @@ $ErrorActionPreference = 'Stop'
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 $pinFile = Join-Path $repositoryRoot '.apm-version'
 $checksumsFile = Join-Path $repositoryRoot '.apm-checksums'
-$defaultPackageRef = 'https://github.com/thetechgy/agent-engineering-baseline.git#main'
+$packageRefFile = Join-Path $repositoryRoot '.baseline-package-ref'
 $originalProcessPath = $env:PATH
 
 function Test-TruthyValue {
@@ -68,6 +68,19 @@ function Read-ReviewedConfig {
     if ($pinLines.Count -ne 1 -or
         $pinLines[0] -notmatch '^[0-9]+\.[0-9]+\.[0-9]+(a[0-9]+|b[0-9]+|rc[0-9]+)?$') {
         throw '.apm-version must contain exactly one full APM version.'
+    }
+
+    if (-not (Test-Path -LiteralPath $packageRefFile -PathType Leaf)) {
+        throw ".baseline-package-ref not found at $packageRefFile"
+    }
+    if ((Get-Item -LiteralPath $packageRefFile -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+        throw ".baseline-package-ref must not be a reparse point: $packageRefFile"
+    }
+    $packageRefLines = @([IO.File]::ReadAllLines($packageRefFile))
+    if ($packageRefLines.Count -ne 1 -or $packageRefLines[0] -cnotmatch (
+            '^https://github\.com/thetechgy/agent-engineering-baseline\.git#[0-9a-f]{40}$'
+        )) {
+        throw '.baseline-package-ref must contain the canonical repository URL at one full lowercase commit SHA.'
     }
 
     if (-not (Test-Path -LiteralPath $checksumsFile -PathType Leaf)) {
@@ -106,8 +119,9 @@ function Read-ReviewedConfig {
         }
     }
     [pscustomobject]@{
-        Pin     = $pinLines[0]
-        Digests = $digests
+        Pin        = $pinLines[0]
+        Digests    = $digests
+        PackageRef = $packageRefLines[0]
     }
 }
 
@@ -690,7 +704,7 @@ $metadata = Read-ReviewedConfig
 Write-Information -MessageData "Reviewed APM CLI version: v$($metadata.Pin)" -InformationAction Continue
 if ($WhatIfPreference) {
     Write-Information -MessageData (
-        '[WhatIf] Local pin/checksum metadata is valid; no other action was taken.'
+        '[WhatIf] Local pin/checksum/package-ref metadata is valid; no other action was taken.'
     ) -InformationAction Continue
     return
 }
@@ -714,7 +728,7 @@ try {
     if (-not $CliOnly) {
         Write-Information -MessageData 'Syncing destination locks; dependency refreshes require an explicit native APM command (see README).' -InformationAction Continue
         $packageRef = if ($env:BASELINE_PACKAGE_REF) { $env:BASELINE_PACKAGE_REF }
-        else { $defaultPackageRef }
+        else { $metadata.PackageRef }
         if ($Scope -eq 'Global') {
             $packages = @($packageRef)
             if ($packageRef -cmatch '^https://github\.com/thetechgy/agent-engineering-baseline\.git#(.+)$') {
