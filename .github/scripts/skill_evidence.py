@@ -4074,6 +4074,15 @@ def custom_source_manifest(workspace, name, *, purpose=None, bound=False):
     from evaluation_identity import EFFECTIVENESS_PURPOSES, legacy_inputs
     if purpose in EFFECTIVENESS_PURPOSES and not bound:
         return legacy_inputs(workspace, values)
+    if purpose in ('cli_pilot', 'cli_pilot_control', 'cli_pilot_probe', 'cli_pilot_replay'):
+        from evaluation_archive import archive_index, configured
+
+        if configured(workspace):
+            pinned = archive_index(workspace)['source_inputs']
+            members = ('pilot/.github/scripts/codex_pilot_contract.py',
+                       'pilot/.github/scripts/codex_pilot_runtime.py')
+            return [dict(row, digest=pinned[row['member']])
+                    if row['member'] in members and row['member'] in pinned else row for row in values]
     return values
 
 

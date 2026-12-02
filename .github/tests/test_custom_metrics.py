@@ -68,12 +68,12 @@ def synthetic_native(root, *, complete=False, prepared=None, revision=None):
         import benchmark_native
 
         bundle = prepared / 'bundle' / NAME
-        purpose = 'benchmark-1720'
         environment = benchmark_native.DIAGNOSTIC_BACKEND
         versions = benchmark_native.native_versions()
-        runtime = {'codex': '0.172.0', 'powershell': '7.7.0'}
         agent = {'import_path': benchmark_native.CODEX_AGENT}
         launch_profile = reports.read_json(benchmark_native.CODEX_PROFILE)
+        purpose = benchmark_native.PESTER_CAPTURE_PURPOSES[versions['producer_profile']]
+        runtime = {'codex': launch_profile['cli'], 'powershell': '7.7.0'}
     task_rows = []
     with patch.dict('os.environ', {'SKILLEVALUATOR_OUTPUT_PROVENANCE_KEY_FILE': str(root / 'key')}):
         for present in (True, False):
