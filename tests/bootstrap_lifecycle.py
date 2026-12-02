@@ -270,6 +270,9 @@ class Scenario:
         files = [self.metadata / "apm.yml", self.metadata / "apm.lock.yaml"]
         files += [p for p in (self.deploy / ".agents").rglob("*") if p.is_file()]
         files += self.config_paths() + self.instruction_paths()
+        generated = self.deploy / ".copilot/AGENTS.md"
+        if self.global_scope and generated.is_file():
+            files.append(generated)
         return {str(p): digest(p) for p in files}
 
     def config_paths(self):
@@ -279,7 +282,7 @@ class Scenario:
     def instruction_paths(self):
         # These are APM outputs. Local Copilot CLI 1.0.103 discovery selected
         # the modular user instruction; it did not select the user AGENTS.md.
-        names = ([".codex/AGENTS.md", ".copilot/AGENTS.md",
+        names = ([".codex/AGENTS.md",
                   ".copilot/instructions/personal.instructions.md"] if self.global_scope else
                  ["AGENTS.md", ".github/instructions/personal.instructions.md"])
         return [self.deploy / name for name in names]
@@ -291,6 +294,12 @@ class Scenario:
                   f"{path.relative_to(self.deploy)} delivers the selected shared instruction")
             check("REPOSITORY_ONLY_REVIEW" not in text,
                   f"{path.relative_to(self.deploy)} excludes repository-only review guidance")
+        # APM can retain this generated file after migration and omit it on a
+        # fresh install. Copilot discovers the modular user instruction above.
+        generated = self.deploy / ".copilot/AGENTS.md"
+        if self.global_scope and generated.is_file():
+            check("REPOSITORY_ONLY_REVIEW" not in generated.read_text(encoding="utf-8"),
+                  ".copilot/AGENTS.md excludes repository-only review guidance")
 
     def functionality(self, marker):
         codex, copilot = self.config_paths()
