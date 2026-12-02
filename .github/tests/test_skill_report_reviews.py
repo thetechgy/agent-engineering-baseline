@@ -86,7 +86,7 @@ record = json.load(sys.stdin)
 evidence.validate_public(record)
 assert record['availability']['status'] == 'incomplete'
 """
-        for profile in (snapshot.V121_V2_PROFILE, snapshot.ACTIVE_PROFILE):
+        for profile in (snapshot.V121_V2_PROFILE, snapshot.V121_V3_PROFILE, snapshot.ACTIVE_PROFILE):
             with self.subTest(profile=profile):
                 scripts = snapshot.unpack(self.root / profile, profile)
                 command = [attachments.validator_python(profile), '-I', '-B', '-c', child, str(scripts)]
@@ -123,6 +123,7 @@ assert record['availability']['status'] == 'incomplete'
                                 (snapshot.V5_PROFILE, 'V5_OVERLAY'),
                                 (snapshot.V121_PROFILE, 'V121_OVERLAY'),
                                 (snapshot.V121_V2_PROFILE, 'V121_V2_OVERLAY'),
+                                (snapshot.V121_V3_PROFILE, 'V121_V3_OVERLAY'),
                                 (snapshot.ACTIVE_PROFILE, 'ACTIVE_OVERLAY')):
             with self.subTest(profile=profile):
                 changed = self.root / 'changed.zip'
@@ -142,6 +143,7 @@ assert record['availability']['status'] == 'incomplete'
         cases = (('current-v5', False, ACTIVE_PROFILE), ('gh-89f46f0', False, ACTIVE_PROFILE),
                  (None, True, ACTIVE_PROFILE), ('current-v5', False, snapshot.V121_PROFILE),
                  (None, True, snapshot.V121_V2_PROFILE),
+                 ('current-v5', False, snapshot.V121_V3_PROFILE),
                  ('current-v5', False, snapshot.V5_PROFILE),
                  ('current-v5', False, PROFILE), ('current-v5', False, V2_PROFILE),
                  ('current-v5', False, V3_PROFILE), ('current-v5', False, V4_PROFILE),

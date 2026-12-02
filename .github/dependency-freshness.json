@@ -352,13 +352,13 @@
           "field": "version"
         },
         {
-          "path": ".github/requirements/review-121-v2.txt",
+          "path": ".github/requirements/review-121-v4.txt",
           "pattern": "^openai==(?P<version>[0-9.]+) --hash=sha256:[0-9a-f]{64}$",
           "count": 1
         }
       ],
       "owner": "Maintainer review",
-      "hold": "The current private review overlay pins OpenAI 3.60.0 with its required HTTPX2 stack and injects the SDK-supported explicit HTTPX client. Historical validators keep their original environment.",
+      "hold": "The current private review overlay pins OpenAI 3.62.2 with its required HTTPX2 stack and injects the SDK-supported explicit HTTPX client. Historical validators keep their original environment.",
       "group": "review-runtime compatibility group",
       "tag_prefix": "v",
       "validation": "Qualify the review lock overlay, current API/schema and redaction contracts, exact historical validators through their retained runtime, and a new reviewed attachment profile. Evaluator/Harbor/Codex upgrades are separate qualifications.",
@@ -379,7 +379,7 @@
           "field": "version"
         },
         {
-          "path": ".github/requirements/review-121-v2.txt",
+          "path": ".github/requirements/review-121-v4.txt",
           "pattern": "^pydantic==(?P<version>[0-9.]+) --hash=sha256:[0-9a-f]{64}$",
           "count": 1
         }
