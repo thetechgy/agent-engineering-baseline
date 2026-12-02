@@ -173,6 +173,8 @@ class FreshnessTests(unittest.TestCase):
         self.assertFalse([r for r in rows if r["errors"]])
         self.assertEqual(mechanisms["dependabot_routine_ecosystems"], ["github-actions", "pip"])
         self.assertIn("not proof", mechanisms["dependabot_python_security_updates"])
+        self.assertEqual(self.find({"dependencies": rows}, "ci-powershell")["pin"]["version"], "7.7.0")
+        self.assertIn("reviewed CI PowerShell pin", mechanisms["hosted_tools"])
         self.assertEqual(self.find({"dependencies": rows}, "harbor")["pin"]["version"], "0.25.0")
         self.assertEqual(self.find({"dependencies": rows}, "codex")["pin"]["version"], "0.172.0")
         for id in ("harbor", "openai", "pydantic"):

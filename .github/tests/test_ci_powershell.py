@@ -3,9 +3,9 @@
 import hashlib
 import importlib.util
 import io
-import json
 from pathlib import Path
 import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -21,99 +21,94 @@ runtime = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runtime)
 
 
-def release(system="Linux", version="7.6.6"):
-    name = (f"PowerShell-{version}-win-x64.zip" if system == "Windows"
-            else f"powershell-{version}-linux-x64.tar.gz")
-    return {"tag_name": f"v{version}", "draft": False, "prerelease": False,
-            "assets": [{"name": asset, "browser_download_url": f"{runtime.RELEASE_BASE}v{version}/{asset}"}
-                       for asset in (name, "hashes.sha256")]}
-
-
 class CIPowerShellTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
 
-    def test_selects_only_exact_official_assets_for_both_hosts(self):
-        for system in ("Linux", "Windows"):
-            version, name, urls = runtime.select_assets(release(system), system)
-            self.assertEqual(version, "7.6.6")
-            self.assertEqual(set(urls), {name, "hashes.sha256"})
-
-    def test_rejects_prerelease_draft_and_malformed_metadata(self):
-        for change in ({"prerelease": True}, {"draft": True}, {"tag_name": "v7.7.0-preview.1"},
-                       {"tag_name": "v7.7.0-rc.1"}, {"tag_name": "v7.7.0-beta.1"},
-                       {"tag_name": "v7.6.6\nCI_PWSH=other"}, {"prerelease": None}):
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                runtime.select_assets({**release(), **change}, "Linux")
-
-    def test_rejects_missing_duplicate_or_relocated_assets(self):
-        for mode in ("missing", "duplicate", "relocated"):
-            data = release()
-            if mode == "missing":
-                data["assets"].pop()
-            elif mode == "duplicate":
-                data["assets"].append(data["assets"][0])
-            else:
-                data["assets"][0]["browser_download_url"] = "https://example.invalid/runtime"
-            with self.subTest(mode=mode), self.assertRaises(ValueError):
-                runtime.select_assets(data, "Linux")
+    def test_selects_only_exact_reviewed_archive_for_both_hosts(self):
+        expected = {
+            "Linux": (
+                "powershell-7.7.0-linux-x64.tar.gz",
+                "c89d9c682d2c403dfe726f3df948e359675235a5bd6fab535776de69729ca0cb",
+            ),
+            "Windows": (
+                "PowerShell-7.7.0-win-x64.zip",
+                "7c74e03b20a75b59715847439d046a6214b1863ee79b187872980f139bb4a05f",
+            ),
+        }
+        for system, (name, digest) in expected.items():
+            version, actual_name, url, actual_digest = runtime.select_archive(system)
+            self.assertEqual(version, "7.7.0")
+            self.assertEqual(actual_name, name)
+            self.assertEqual(url, f"{runtime.RELEASE_BASE}v7.7.0/{name}")
+            self.assertEqual(actual_digest, digest)
+        with self.assertRaisesRegex(ValueError, "Unsupported CI operating system"):
+            runtime.select_archive("macOS")
 
     def test_installs_and_executes_verified_linux_fixture_without_ambient_pwsh(self):
         executable, version = self.install_fixture()
-        self.assertEqual(version, "7.6.6")
+        self.assertEqual(version, "7.7.0")
         self.assertEqual(executable, self.root / "installed/pwsh")
         self.assertEqual(subprocess.check_output([str(executable)], text=True).strip(), version)
 
-    def install_fixture(self, *, reported="7.6.6", checksum="valid"):
-        data = release()
+    def install_fixture(self, *, reported="7.7.0"):
         archive = self.root / "fixture.tar.gz"
         content = f"#!/bin/sh\nprintf '%s\\n' '{reported}'\n".encode()
         with tarfile.open(archive, "w:gz") as bundle:
             member = tarfile.TarInfo("pwsh")
             member.size = len(content)
             bundle.addfile(member, io.BytesIO(content))
-        name = data["assets"][0]["name"]
+        name = "powershell-7.7.0-linux-x64.tar.gz"
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-        sums = f"{digest}  {name}\n"
-        if checksum == "wrong":
-            sums = f"{'0' * 64}  {name}\n"
-        elif checksum == "duplicate":
-            sums *= 2
-        elif checksum == "missing":
-            sums = ""
+        url = f"https://example.invalid/{name}"
 
-        def download(url, destination):
-            if url == runtime.RELEASE_API:
-                destination.write_text(json.dumps(data))
-            elif url.endswith("/hashes.sha256"):
-                destination.write_text(sums)
-            else:
-                destination.write_bytes(archive.read_bytes())
+        def download(requested, destination):
+            self.assertEqual(requested, url)
+            destination.write_bytes(archive.read_bytes())
 
-        with patch.object(runtime, "download", side_effect=download), \
+        with patch.object(runtime, "select_archive", return_value=("7.7.0", name, url, digest)), \
+                patch.object(runtime, "download", side_effect=download), \
                 patch.object(runtime.platform, "machine", return_value="x86_64"):
             return runtime.install(self.root / "installed", "Linux")
 
-    def test_bad_hash_metadata_never_extracts_or_executes_runtime(self):
-        for mode in ("wrong", "duplicate", "missing"):
-            with self.subTest(mode=mode), patch.object(runtime, "extract_archive") as extract, \
-                    patch.object(runtime.subprocess, "run") as run, self.assertRaises(ValueError):
-                self.install_fixture(checksum=mode)
-            extract.assert_not_called()
-            run.assert_not_called()
-            self.assertFalse((self.root / "installed").exists())
+    def test_archive_digest_mismatch_never_extracts_executes_or_publishes(self):
+        archive = self.root / "fixture.tar.gz"
+        archive.write_bytes(b"changed release archive")
+        destination = self.root / "installed"
+        github_env = self.root / "github.env"
+        github_env.write_text("EXISTING=value\n")
+        url = "https://example.invalid/powershell-7.7.0-linux-x64.tar.gz"
 
-    def test_accepts_official_utf16_and_utf8_bom_checksum_files(self):
+        def download(requested, target):
+            self.assertEqual(requested, url)
+            target.write_bytes(archive.read_bytes())
+
+        arguments = ["install_ci_powershell.py", "--destination", str(destination),
+                     "--github-env", str(github_env)]
+        with patch.object(runtime, "select_archive", return_value=(
+                "7.7.0", archive.name, url, "0" * 64)), \
+                patch.object(runtime, "download", side_effect=download), \
+                patch.object(runtime.platform, "system", return_value="Linux"), \
+                patch.object(runtime.platform, "machine", return_value="x86_64"), \
+                patch.object(runtime, "extract_archive") as extract, \
+                patch.object(runtime.subprocess, "run") as run, \
+                patch.object(sys, "argv", arguments), \
+                self.assertRaisesRegex(ValueError, "reviewed SHA256"):
+            runtime.main()
+        extract.assert_not_called()
+        run.assert_not_called()
+        self.assertFalse(destination.exists())
+        self.assertEqual(github_env.read_text(), "EXISTING=value\n")
+
+    def test_verify_archive_accepts_only_the_reviewed_digest(self):
         archive = self.root / "runtime.zip"
         archive.write_bytes(b"verified archive fixture")
-        sums = self.root / "hashes.sha256"
-        digest = hashlib.sha256(archive.read_bytes()).hexdigest().upper()
-        for encoding in ("utf-16", "utf-8-sig"):
-            with self.subTest(encoding=encoding):
-                sums.write_text(f"{digest}  {archive.name}\n", encoding=encoding)
-                runtime.verify_archive(archive, sums)
+        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        runtime.verify_archive(archive, digest)
+        with self.assertRaisesRegex(ValueError, "reviewed SHA256"):
+            runtime.verify_archive(archive, "0" * 64)
 
     def test_runtime_version_mismatch_leaves_no_installed_runtime(self):
         with self.assertRaisesRegex(ValueError, "version does not match"):
@@ -319,7 +314,7 @@ class FrozenRuntimeOwnership(unittest.TestCase):
         import yaml
         workflow = yaml.safe_load((ROOT / '.github/workflows/update-baseline.yml').read_text())
         steps = workflow['jobs']['generate']['steps']
-        acquire = next(step for step in steps if step['name'] == 'Acquire latest stable PowerShell')
+        acquire = next(step for step in steps if step['name'] == 'Acquire reviewed PowerShell')
         self.assertIn('install_ci_powershell.py', acquire['run'])
         self.assertIn('--github-env "$GITHUB_ENV"', acquire['run'])
         self.assertNotIn('--runtime frozen-pester', acquire['run'])
@@ -333,8 +328,8 @@ class FrozenRuntimeOwnership(unittest.TestCase):
     def test_only_frozen_grader_step_selects_pinned_runtime(self):
         import yaml
         steps=yaml.safe_load((ROOT/'.github/workflows/validate.yml').read_text())['jobs']['linux']['steps']
-        latest=next(s for s in steps if s.get('name')=='Acquire latest stable PowerShell')
-        self.assertNotIn('--runtime frozen-pester',latest['run'])
+        reviewed=next(s for s in steps if s.get('name')=='Acquire reviewed PowerShell')
+        self.assertNotIn('--runtime frozen-pester',reviewed['run'])
         pinned=next(s for s in steps if s.get('name')=='Acquire declared frozen-grader runtime')
         self.assertIn('--runtime frozen-pester',pinned['run'])
         self.assertIn('python3 -B ',pinned['run'])
