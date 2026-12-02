@@ -82,14 +82,20 @@ import sys
 sys.path.insert(0, sys.argv[1])
 import skill_evidence as evidence
 
+import static_evaluator as static
+
 record = json.load(sys.stdin)
+runtime = static.current_scanner_runtime(evidence.SCANNER_RUNTIME_STATIC_CANDIDATE)
+assert runtime['versions']['skillspector'] == sys.argv[2]
+record['scanner_runtime'] = runtime
 evidence.validate_public(record)
 assert record['availability']['status'] == 'incomplete'
 """
         for profile in (snapshot.V121_V2_PROFILE, snapshot.V121_V3_PROFILE, snapshot.ACTIVE_PROFILE):
             with self.subTest(profile=profile):
                 scripts = snapshot.unpack(self.root / profile, profile)
-                command = [attachments.validator_python(profile), '-I', '-B', '-c', child, str(scripts)]
+                version = '2.13.8' if profile == snapshot.ACTIVE_PROFILE else '2.13.7'
+                command = [attachments.validator_python(profile), '-I', '-B', '-c', child, str(scripts), version]
                 result = subprocess.run(command, input=evidence.encoded(record), capture_output=True, timeout=60)
                 self.assertEqual(result.returncode, 0, result.stderr.decode())
 
@@ -196,7 +202,7 @@ target = Path(sys.argv[3])
                 self.assertEqual(emitted['implementation_digest'], release_review['provenance']['implementation_digest'])
                 self.assertEqual(release_review['provenance']['versions']['skillevaluator'],
                                  '1.2.1' if profile in (snapshot.V121_PROFILE, snapshot.V121_V2_PROFILE,
-                                                        ACTIVE_PROFILE) else '1.0.1')
+                                                        snapshot.V121_V3_PROFILE, ACTIVE_PROFILE) else '1.0.1')
                 self.assertEqual(subprocess.run([*command, 'validate', *args, '--review', str(save)],
                     env=env, capture_output=True, timeout=45).returncode, 0)
                 if key == 'current-v5' and profile == ACTIVE_PROFILE:
