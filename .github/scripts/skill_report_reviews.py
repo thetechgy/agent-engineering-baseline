@@ -336,9 +336,8 @@ def run_validator(request, modules, capture, roots, registry, profile, assets=No
                 evidence.write_outputs({}, temporary / '.github' / 'evals', input_paths=roots,
                                        input_guards=guards, rendered={'custom-metrics.json': registry, **(assets or {})})
         try:
-            runtime = 'active' if profile in (snapshot.V121_V3_PROFILE, snapshot.ACTIVE_PROFILE) else profile
-            pins = private_review_runtime.validator_pins(
-                'active' if profile == snapshot.ACTIVE_PROFILE else profile)
+            runtime = 'active' if profile == snapshot.ACTIVE_PROFILE else profile
+            pins = private_review_runtime.validator_pins(runtime)
             response = subprocess.run([validator_python(profile), '-I', '-B', '-c', RUNNER, str(scripts),
                                        evidence.encoded(pins).decode(), original, str(Path(__file__).resolve().parent),
                                        runtime],
