@@ -3940,10 +3940,6 @@ def custom_registry(workspace=ROOT):
             validate_custom_metrics(registry['metrics'])
             profiles.update(version['new_profiles'])
     registry['active_profiles']['gh'] = 'gh-deterministic-gate-v12'
-    if 'pester-pilot-v4' in profiles:
-        previous = profiles['pester-pilot-v4']
-        profiles['pester-pilot-v5'] = dict(previous, id='pester-pilot-v5',
-                                         runtime=dict(previous['runtime'], codex='0.173.0'))
     return registry
 
 
@@ -4024,8 +4020,14 @@ def custom_contract(name, workspace=ROOT, *, profile_id=None, purpose=None):
     else:
         if profile_id not in registry['profiles']:
             registry = custom_registry(workspace)
-        require(profile_id in registry['profiles'], 'Unknown custom metric namespace or profile')
-        registered, metrics = registry['profiles'][profile_id], registry['metrics']
+        if profile_id == PESTER_BENCHMARK_PROFILES['benchmark-1730']:
+            previous = registry['profiles'].get(PESTER_BENCHMARK_PROFILES['benchmark-1720'])
+            require(previous is not None and profile_id not in registry['profiles'], 'Invalid Pester benchmark successor')
+            registered = dict(previous, id=profile_id, runtime=dict(previous['runtime'], codex='0.173.0'))
+        else:
+            require(profile_id in registry['profiles'], 'Unknown custom metric namespace or profile')
+            registered = registry['profiles'][profile_id]
+        metrics = registry['metrics']
         definition = registered
     require(registered['id'] == profile_id and registered['skill_id'] == name, 'Custom profile owner mismatch')
     ids = sorted({key for case in registered['cases'].values() for key in case['metrics']})
