@@ -97,8 +97,11 @@ def prepare_bootstrap(root, member, checksums, repository=REPOSITORY):
     check(digest(archive) == checksums[archive_name], "wrapper fixture archive matches reviewed hash")
     source = root / "source"
     (source / "scripts").mkdir(parents=True)
-    for name in (".apm-version", ".apm-checksums", "scripts/bootstrap.sh", "scripts/Bootstrap-Baseline.ps1"):
-        shutil.copy2(repository / name, source / name)
+    for name in (".apm-version", ".apm-checksums", ".baseline-package-ref",
+                 "scripts/bootstrap.sh", "scripts/Bootstrap-Baseline.ps1"):
+        candidate = repository / name
+        if candidate.is_file():
+            shutil.copy2(candidate, source / name)
     companion = repository / "packages/copilot-learn"
     if companion.is_dir():
         shutil.copytree(companion, source / "packages/copilot-learn")
@@ -199,10 +202,13 @@ class Scenario:
     def native(self, *args, success=True):
         return self.run([self.apm, *args, *self.scope], success=success)
 
-    def install(self, ref, update=False, timeout=120, *, success=True):
+    def install(self, ref=None, update=False, timeout=120, *, success=True):
         if self.bootstrap and not update:
             source, archive = self.bootstrap
-            self.env["BASELINE_PACKAGE_REF"] = ref
+            if ref is None:
+                self.env.pop("BASELINE_PACKAGE_REF", None)
+            else:
+                self.env["BASELINE_PACKAGE_REF"] = ref
             self.env["APM_INSTALL_DIR"] = str(self.root / "cli/bin")
             if os.name == "nt":
                 self.env["APM_RELEASE_BASE_URL"] = "https://mirror.example.invalid/apm"
@@ -236,6 +242,8 @@ class Scenario:
                                  "--global" if self.global_scope else "--repo"],
                                 success=success, timeout=timeout)
         else:
+            if ref is None:
+                raise AssertionError("A default package reference requires a production bootstrap fixture")
             self.native("install", *(["--update"] if update else []), "--target", "codex,copilot",
                         "--trust-bin", "--trust-transitive-mcp", ref)
             self.native("compile", *([] if self.global_scope else ["--target", "codex,copilot"]))
@@ -677,6 +685,32 @@ def reviewed_imports(root, apm, bootstrap):
                     check(bool(output.strip()), f"{scope}: actual reviewed msgraph offline launcher succeeds")
 
 
+def default_package_pin(root, apm, bootstrap):
+    """Prove a fresh production wrapper selects its reviewed root after main moves."""
+    scenario = Scenario(root, apm, False, bootstrap)
+    baseline = scenario.repos["baseline"]
+    package(baseline, "baseline", includes=[".apm/skills/baseline/"])
+    approved = scenario.commit("baseline", "approved-root")
+    moved = scenario.commit("baseline", "moved-main")
+    check(approved != moved, "default package fixture main moved after root approval")
+
+    canonical = "https://github.com/thetechgy/agent-engineering-baseline.git"
+    write(bootstrap[0] / ".baseline-package-ref", f"{canonical}#{approved}\n")
+    slot = int(scenario.env["GIT_CONFIG_COUNT"])
+    scenario.env[f"GIT_CONFIG_KEY_{slot}"] = f"url.{baseline.as_uri()}.insteadOf"
+    scenario.env[f"GIT_CONFIG_VALUE_{slot}"] = canonical
+    scenario.env["GIT_CONFIG_COUNT"] = str(slot + 1)
+
+    scenario.install(timeout=600)
+    rows = locked_dependencies(scenario.metadata / "apm.lock.yaml")
+    commits = {commit for commit, _ in rows.values()}
+    deployed = scenario.deploy / ".agents/skills/baseline/SKILL.md"
+    check(approved in commits and moved not in commits,
+          "production wrapper default selects the reviewed root commit after main moves")
+    check("# approved-root" in deployed.read_text(encoding="utf-8"),
+          "production wrapper default deploys bytes from the reviewed root commit")
+
+
 def published_scope(root, apm, bootstrap, user):
     scenario = Scenario(root, apm, user, bootstrap)
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPOSITORY, text=True).strip()
@@ -874,6 +908,7 @@ def main():
         for name, qualification, arguments in (
             ("reviewed imports", reviewed_imports, (root / "imports", apm, bootstrap)),
             ("instruction regeneration", instruction_regeneration, (root / "instructions", apm)),
+            ("default package pin", default_package_pin, (root / "default-package", apm, bootstrap)),
         ):
             try:
                 qualification(*arguments)

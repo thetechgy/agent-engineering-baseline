@@ -19,6 +19,9 @@ BeforeAll {
     $script:RepositoryRoot = Split-Path -Parent $PSScriptRoot
     $script:BootstrapSource = Join-Path $script:RepositoryRoot 'scripts/Bootstrap-Baseline.ps1'
     $script:IsWindowsPlatform = $env:OS -ceq 'Windows_NT'
+    $script:ReviewedPackageRef = [IO.File]::ReadAllText(
+        (Join-Path $script:RepositoryRoot '.baseline-package-ref')
+    ).Trim()
 
     $script:OriginalCopyItem = Get-Command Copy-Item -CommandType Cmdlet
     $script:OriginalMoveItem = Get-Command Move-Item -CommandType Cmdlet
@@ -47,11 +50,17 @@ BeforeAll {
             [IO.File]::ReadAllLines((Join-Path $script:RepositoryRoot '.apm-checksums')),
             [Text.Encoding]::ASCII
         )
+        [IO.File]::WriteAllLines(
+            (Join-Path $root '.baseline-package-ref'),
+            [IO.File]::ReadAllLines((Join-Path $script:RepositoryRoot '.baseline-package-ref')),
+            [Text.Encoding]::ASCII
+        )
         [pscustomobject]@{
-            Root      = $root
-            Script    = Join-Path $scripts 'Bootstrap-Baseline.ps1'
-            Checksums = Join-Path $root '.apm-checksums'
-            PinFile   = Join-Path $root '.apm-version'
+            Root       = $root
+            Script     = Join-Path $scripts 'Bootstrap-Baseline.ps1'
+            Checksums  = Join-Path $root '.apm-checksums'
+            PackageRef = Join-Path $root '.baseline-package-ref'
+            PinFile    = Join-Path $root '.apm-version'
         }
     }
 
@@ -257,7 +266,12 @@ Describe 'Bash fixture independence from the repository release pin' -Skip:$scri
         # inside the Bash suite itself.
         $pin = '9.99.0rc1'
         $root = Join-Path $TestDrive 'bash-outer-pin'
-        foreach ($relativePath in @('scripts/bootstrap.sh', 'tests/bootstrap.sh', '.apm-checksums')) {
+        foreach ($relativePath in @(
+                'scripts/bootstrap.sh',
+                'tests/bootstrap.sh',
+                '.apm-checksums',
+                '.baseline-package-ref'
+            )) {
             $destination = Join-Path $root $relativePath
             New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
             Copy-Item -LiteralPath (Join-Path $script:RepositoryRoot $relativePath) -Destination $destination
@@ -282,7 +296,7 @@ Describe 'Bootstrap-Baseline local metadata and preview' {
 
         $output = & $repository.Script -WhatIf 6>&1
 
-        "$output" | Should-MatchString 'Local pin/checksum metadata is valid'
+        "$output" | Should-MatchString 'Local pin/checksum/package-ref metadata is valid'
         Should-NotInvoke Invoke-WebRequest -Scope It
         $temporaryAfter = @(Get-ChildItem -LiteralPath ([IO.Path]::GetTempPath()) -Filter 'apm-bootstrap-*')
         $temporaryAfter.Count | Should-Be $temporaryBefore.Count
@@ -324,6 +338,36 @@ Describe 'Bootstrap-Baseline local metadata and preview' {
         $repository = New-TestRepository
         [IO.File]::AppendAllText($repository.Checksums, ('0' * 64) + '  unexpected' + [Environment]::NewLine)
         { & $repository.Script -WhatIf } | Should-Throw -ExceptionMessage '*exactly six*'
+    }
+
+    It 'rejects missing mutable uppercase and multiline package references' {
+        $repository = New-TestRepository
+        [IO.File]::Delete($repository.PackageRef)
+        { & $repository.Script -WhatIf } | Should-Throw -ExceptionMessage '*.baseline-package-ref*'
+
+        foreach ($value in @(
+                'https://github.com/thetechgy/agent-engineering-baseline.git#main',
+                'https://github.com/thetechgy/agent-engineering-baseline.git#EB93382230D35E4E79B1C5A6D2AA6D5E438A3FD9',
+                "https://github.com/thetechgy/agent-engineering-baseline.git#$(('a' * 40))$([Environment]::NewLine)https://github.com/thetechgy/agent-engineering-baseline.git#$(('b' * 40))"
+            )) {
+            $repository = New-TestRepository
+            [IO.File]::WriteAllText($repository.PackageRef, $value + [Environment]::NewLine)
+            { & $repository.Script -WhatIf } | Should-Throw -ExceptionMessage '*.baseline-package-ref*'
+        }
+    }
+
+    It 'rejects a package reference metadata reparse point' {
+        $repository = New-TestRepository
+        $OriginalGetItem = Get-Command Get-Item -CommandType Cmdlet
+        Mock Get-Item {
+            if ($LiteralPath -ceq $repository.PackageRef) {
+                return [pscustomobject]@{ Attributes = [IO.FileAttributes]::ReparsePoint }
+            }
+            & $OriginalGetItem @PesterBoundParameters
+        }
+
+        { & $repository.Script -WhatIf } |
+            Should-Throw -ExceptionMessage '*.baseline-package-ref must not be a reparse point*'
     }
 }
 
@@ -484,7 +528,7 @@ Describe 'Bootstrap-Baseline verified Windows fixtures' -Skip:(-not $script:IsWi
         $pinned = ' VERSION=0\.29\.0$'
         $calls[0] | Should-MatchString (
             ' install' + $globalOption + ' --target codex,copilot --trust-bin --trust-transitive-mcp ' +
-            'https://github.com/thetechgy/agent-engineering-baseline\.git#main' +
+            [regex]::Escape($script:ReviewedPackageRef) +
             $(if ($GlobalScope) { ' ' + [regex]::Escape((Join-Path $script:TestRepository.Root 'packages/copilot-learn')) }) + $pinned
         )
         ($calls -join "`n") | Should-NotMatchString ' update '
