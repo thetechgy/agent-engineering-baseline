@@ -12,9 +12,18 @@ CODEX_ROOT = "/opt/reviewed/codex"
 CODEX_PROFILE = Path(__file__).resolve().parents[1] / "evals/codex-execution-1730.json"
 RETAINED_CODEX_PROFILE = CODEX_PROFILE.with_name("codex-execution-1710.json")
 SMOKE_CASE = "1"
+DIRECT_EVIDENCE_INSTRUCTIONS = (
+    "\n## Benchmark execution evidence\n\n"
+    "Run each host or repository inspection as its own direct `exec_command` tool call "
+    "with explicit arguments. Inspect only paths relevant to and authorized by the task. "
+    "Issue separate tool calls for separate checks, without launching them from a Python "
+    "script or grouping them inside a shell wrapper. This guidance applies to inspections "
+    "performed during the benchmark. Write the requested deliverables as usual.\n"
+)
 
 
-def stage_tasks(skill: Path, work: Path, *, cases: tuple[str, ...], with_skill: bool) -> tuple[Path, ...]:
+def stage_tasks(skill: Path, work: Path, *, cases: tuple[str, ...], with_skill: bool,
+                direct_evidence: bool = False) -> tuple[Path, ...]:
     from skillevaluator.tier3.harbor.adapter import generate_harbor_tasks
 
     options = benchmark_options("podman")
@@ -32,12 +41,12 @@ def stage_tasks(skill: Path, work: Path, *, cases: tuple[str, ...], with_skill: 
     for case in cases:
         selected = by_case[case]
         task = selected.rename(staged / selected.name)
-        configure_agent(task, case=case, with_skill=with_skill)
+        configure_agent(task, case=case, with_skill=with_skill, direct_evidence=direct_evidence)
         tasks.append(task)
     return tuple(tasks)
 
 
-def configure_agent(task: Path, *, case: str, with_skill: bool):
+def configure_agent(task: Path, *, case: str, with_skill: bool, direct_evidence: bool = False):
     descriptor = task / "task.toml"
     source = descriptor.read_text()
     config = tomllib.loads(source)
@@ -45,6 +54,13 @@ def configure_agent(task: Path, *, case: str, with_skill: bool):
             "Staged Podman task does not match the requested arm")
     require(config["environment"]["network_mode"] == "public" and "user" not in config["agent"]
             and source.count("[agent]") == 1, "Unexpected released Podman task descriptor")
+    if direct_evidence:
+        instruction = task / "instruction.md"
+        require(instruction.is_file() and not instruction.is_symlink(), "Unsafe Podman benchmark instruction")
+        existing = instruction.read_bytes()
+        guidance = DIRECT_EVIDENCE_INSTRUCTIONS.encode("utf-8")
+        require(existing.endswith(b"\n") and guidance not in existing, "Unexpected Podman benchmark instruction")
+        instruction.write_bytes(existing + guidance)
     descriptor.write_text(source.replace("[agent]", '[agent]\nuser = "agent"'))
     with (task / "environment/Dockerfile").open("a") as build:
         build.write("\nRUN useradd --create-home --uid 1000 agent "
