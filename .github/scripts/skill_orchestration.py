@@ -54,7 +54,8 @@ CANDIDATE_RUNTIME_FILES = (
 )
 RETAINED_NATIVE_BENCHMARK_POLICY = '.github/evals/benchmark-native-101-v1.json'
 PREVIOUS_NATIVE_BENCHMARK_POLICY = '.github/evals/benchmark-native-121-v1.json'
-NATIVE_BENCHMARK_POLICY = '.github/evals/benchmark-native-121-v2.json'
+CODEX_1720_BENCHMARK_POLICY = '.github/evals/benchmark-native-121-v2.json'
+NATIVE_BENCHMARK_POLICY = '.github/evals/benchmark-native-121-v3.json'
 RETAINED_NATIVE_RUNTIME_FILES = (
     RETAINED_NATIVE_BENCHMARK_POLICY,
     '.github/workflows/benchmark-skills.yml',
@@ -89,8 +90,8 @@ PREVIOUS_NATIVE_RUNTIME_FILES = (
     *(member.replace('v1.0.1-benchmark-', 'v1.2.1-benchmark-') for member in RETAINED_NATIVE_RUNTIME_FILES
       if member not in (RETAINED_NATIVE_BENCHMARK_POLICY, '.github/evals/evaluator-1.0.1-benchmark-candidate-v3.json')),
 )
-NATIVE_RUNTIME_FILES = (
-    NATIVE_BENCHMARK_POLICY,
+CODEX_1720_RUNTIME_FILES = (
+    CODEX_1720_BENCHMARK_POLICY,
     '.github/evals/codex-execution-1720.json',
     '.github/evals/native-build-1720-v1.json',
     '.github/evals/evaluator-1.2.1-benchmark-launcher-1720-v1.json',
@@ -106,6 +107,15 @@ SUITE_FILES = {'podman': ('.apm/skills/podman/',),
                                       '.github/evals/powershell-pester-6/support/',
                                       '.github/scripts/pester_evaluations.py',
                                       '.github/evals/active-grading.json', '.github/scripts/skill_evidence.py')}
+NATIVE_RUNTIME_FILES = (
+    NATIVE_BENCHMARK_POLICY,
+    '.github/evals/codex-execution-1730.json',
+    '.github/evals/evaluator-1.2.1-benchmark-launcher-1730-v1.json',
+    '.github/patches/skillevaluator-v1.2.1-benchmark-request-1730.patch',
+    '.github/evals/native-build-1720-v1.json',
+    '.github/scripts/pester_evaluations.py',
+    *PREVIOUS_NATIVE_RUNTIME_FILES[1:],
+)
 TITLE = re.compile(r'Benchmark (podman|gh|powershell-pester-6) \((standard|confirmation)\)(?: \[([0-9a-f]{64})\])?')
 require = reports.require
 
@@ -203,7 +213,7 @@ def benchmark_runtime_inputs(files):
     # A historical reference is recomputed against its own Git tree. A new
     # production namespace must bind every released runtime input before it can
     # share any qualification, reference, or dispatch intent.
-    prefixes = next((members for members in (NATIVE_RUNTIME_FILES, PREVIOUS_NATIVE_RUNTIME_FILES, RETAINED_NATIVE_RUNTIME_FILES)
+    prefixes = next((members for members in (NATIVE_RUNTIME_FILES, CODEX_1720_RUNTIME_FILES, PREVIOUS_NATIVE_RUNTIME_FILES, RETAINED_NATIVE_RUNTIME_FILES)
                      if members[0] in files), RUNTIME_FILES)
     runtime = subset(files, prefixes)
     require(all(subset(runtime, (prefix,)) for prefix in prefixes), 'Missing runtime input')
@@ -296,7 +306,7 @@ def qualified(api, workspace, main, run, name, current, ledger):
     previous = snapshots(workspace, run['head_sha'])[1][name]
     require(previous['runtime'] == current['runtime'], 'Reference runtime requires qualification')
     files = manifest(workspace, run['head_sha'])
-    native_policy = next((member for member in (NATIVE_BENCHMARK_POLICY, PREVIOUS_NATIVE_BENCHMARK_POLICY, RETAINED_NATIVE_BENCHMARK_POLICY)
+    native_policy = next((member for member in (NATIVE_BENCHMARK_POLICY, CODEX_1720_BENCHMARK_POLICY, PREVIOUS_NATIVE_BENCHMARK_POLICY, RETAINED_NATIVE_BENCHMARK_POLICY)
                           if member in files), None)
     if native_policy:
         from benchmark_native import native_versions, score_series

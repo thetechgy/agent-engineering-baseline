@@ -1,0 +1,30 @@
+{
+  "id": "skillevaluator-1.2.1-benchmark-launcher-1730-v1",
+  "revision": "f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3",
+  "version": "1.2.1",
+  "python": "3.14.10",
+  "harbor": "0.25.0",
+  "scoring": "skill-evaluator-dimension-mean-v1",
+  "lock_sha256": "817d00c49588a09db6e47ce9295b1d5339642246dc529daa26c6ac949a21a942",
+  "patch_sha256": "2eff321ba169dd46a23d105e62099eafebcb5df00d82f95624f27e7e2e9e3056",
+  "source_tree_digest": "sha256:572e58b8ccd91b4696c4744f156c0593571197cc211bdc007a91defd996c935a",
+  "backend_wheel_sha256": "54f1195d296b7668eb1b591f3d462d3ec659a04dd15d49b266e42c470e9a4e1c",
+  "backend_source_digest": "sha256:69a618bc820ff45c2eefc82c44f0448c59916ebd58e14d6f5cfb78e7b498bc87",
+  "dependencies": {
+    "skillevaluator": "1.2.1",
+    "harbor": "0.25.0",
+    "openai": "2.44.0",
+    "anthropic": "0.116.0",
+    "pydantic": "2.13.4",
+    "pydantic-core": "2.46.4",
+    "litellm": "1.110.2",
+    "typing-inspection": "0.4.2",
+    "mcp": "1.30.0",
+    "certifi": "2026.10.23",
+    "aeb-gh-fixture": "1.6.0"
+  },
+  "codex_tool_surface": {
+    "mode": "direct",
+    "catalog_sha256": "fd533349d25b61d61028a80f4a8c2c5388895490d7116bc39e2e407b6c972095"
+  }
+}

@@ -16,7 +16,7 @@ def registry_path(identity):
     # Historical dispatch receipts bind every byte of the scored registry.
     if identity == 'case-observation':
         return ROOT / '.github/evals/campaigns/observation-selections.json'
-    if identity in ('case-observation-1710', 'case-observation-1720'):
+    if identity in ('case-observation-1710', 'case-observation-1720', 'case-observation-1730'):
         version = identity.rsplit('-', 1)[1]
         return ROOT / f'.github/evals/campaigns/observation-{version}-selections.json'
     for family in task_families(ROOT).values():
@@ -41,7 +41,7 @@ def selection(identity):
 
 def selected_task(identity):
     from evaluation_tasks import load
-    identity = {"case-observation": "case-observation-1720",
+    identity = {"case-observation": "case-observation-1730",
                 "case-observation-1691": "case-observation"}.get(identity, identity)
     row = selection(identity)
     task = load(ROOT / row['definition'])

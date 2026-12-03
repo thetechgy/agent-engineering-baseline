@@ -153,13 +153,13 @@ class FreshnessTests(unittest.TestCase):
         root = Path(temporary.name)
         for name in (fresh.CONFIG, "apm.yml", "apm.lock.yaml", ".apm-version", ".github/dependabot.yml",
                      "scripts/Invoke-Validation.ps1", ".github/evals/evaluator-candidate.json", ".github/evals/evaluator-0.9.json", ".github/evals/codex-pilot-sol62.json", ".github/evals/codex-execution-090-sol62.json",
-                     ".github/evals/codex-execution-1710.json", ".github/evals/evaluator-1.2.1-benchmark-candidate-v1.json",
-                     ".github/evals/benchmark-native-121-v1.json",
+                     ".github/evals/codex-execution-1710.json", ".github/evals/evaluator-1.2.1-benchmark-launcher-1730-v1.json",
+                     ".github/evals/benchmark-native-121-v3.json",
                      ".github/evals/campaigns/case-observation-1710.json",
                      ".github/evals/campaigns/codex-1710-observation.json",
-                     ".github/evals/codex-execution-1720.json",
-                     ".github/evals/campaigns/case-observation-1720.json",
-                     ".github/evals/campaigns/codex-1720-observation.json"):
+                     ".github/evals/codex-execution-1730.json",
+                     ".github/evals/campaigns/case-observation-1730.json",
+                     ".github/evals/campaigns/codex-1730-observation.json"):
             target = root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
@@ -176,7 +176,7 @@ class FreshnessTests(unittest.TestCase):
         self.assertEqual(self.find({"dependencies": rows}, "ci-powershell")["pin"]["version"], "7.7.0")
         self.assertIn("reviewed CI PowerShell pin", mechanisms["hosted_tools"])
         self.assertEqual(self.find({"dependencies": rows}, "harbor")["pin"]["version"], "0.25.0")
-        self.assertEqual(self.find({"dependencies": rows}, "codex")["pin"]["version"], "0.172.0")
+        self.assertEqual(self.find({"dependencies": rows}, "codex")["pin"]["version"], "0.173.0")
         for id in ("harbor", "openai", "pydantic"):
             row = next(r for r in rows if r["id"] == id)
             self.assertEqual(row["policy"]["group"],
@@ -235,7 +235,7 @@ class FreshnessTests(unittest.TestCase):
         self.assertEqual(candidate['dependencies']['harbor'], '0.24.0')
         observation = json.loads(by_id['observation-environment']['pin']['value'])
         self.assertEqual((observation['cli'], observation['model'], observation['reasoning_effort']),
-                         ('0.172.0', 'gpt-6.2-sol', 'high'))
+                         ('0.173.0', 'gpt-6.2-sol', 'high'))
         scanner = json.loads(by_id['scanner-environment']['pin']['value'])
         self.assertEqual(scanner['openai'], '3.56.0')
         self.assertIn('not production adoption', by_id['candidate-environment']['label'])
@@ -252,7 +252,7 @@ class FreshnessTests(unittest.TestCase):
 
     def test_missing_production_environment_identity_preserves_partial_inventory(self):
         root = self.scratch()
-        (root / ".github/evals/evaluator-1.2.1-benchmark-candidate-v1.json").unlink()
+        (root / ".github/evals/evaluator-1.2.1-benchmark-launcher-1730-v1.json").unlink()
         _, rows, _ = fresh.inventory(root)
         by_id = {row['id']: row for row in rows}
         self.assertEqual(by_id['production-environment']['errors'], ['missing_source'])

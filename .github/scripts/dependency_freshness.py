@@ -311,7 +311,7 @@ def inventory(root):
     # are source identities, not a second release/advisory polling mechanism.
     for id, label, path, note in (
         ("production-environment", "Active released native benchmark environment",
-         ".github/evals/evaluator-1.2.1-benchmark-candidate-v1.json",
+         ".github/evals/evaluator-1.2.1-benchmark-launcher-1730-v1.json",
          "The combined request, staging and recovery patches also have reviewed digests. "
          "Private review and public data retain separate role owners."),
         ("candidate-environment", "Opt-in evaluator (not production adoption)",
@@ -332,7 +332,7 @@ def inventory(root):
          "This opt-in preparation is credential-free and independent of production benchmarks. "
          "No paid allocation is opened; standard model judging, Pester clarification and skill adoption remain deferred."),
         ("observation-environment", "Active single-case observation",
-         ".github/evals/codex-execution-1720.json",
+         ".github/evals/codex-execution-1730.json",
          "Current case-observation CLI, model and reasoning effort. "
          "Changing this profile requires a new identity and credential-free observer qualification."),
         ("pilot-environment", "Frozen CLI pilot and campaign selectors",
@@ -351,8 +351,8 @@ def inventory(root):
             source = read(root, path)
             sources = [{"path": path, "line": 1}]
             if id == "observation-environment":
-                definition = ".github/evals/campaigns/case-observation-1720.json"
-                selector = ".github/evals/campaigns/codex-1720-observation.json"
+                definition = ".github/evals/campaigns/case-observation-1730.json"
+                selector = ".github/evals/campaigns/codex-1730-observation.json"
                 require(json.loads(read(root, definition))["runtime_profile"] == selector, "observation_selector_changed")
                 binding = json.loads(read(root, selector))
                 require(binding["frozen_profile"] == path and binding["frozen_profile_sha256"] ==

@@ -75,7 +75,7 @@ class CaseObservation(Task):
         from codex_pilot_descriptors import retain_descriptors
         import evaluation_codex as codex
         from gh_evaluations import APT_SOURCES
-        from evaluation_runtime import CODEX_OBSERVATION_1720_PROFILE
+        from evaluation_runtime import CODEX_OBSERVATION_1720_PROFILE, CODEX_OBSERVATION_1730_PROFILE
         from harbor.models.task.task import Task as NativeTask
         from skillevaluator.tier3.harbor.adapter import (
             _entry_file_refs, _resolve_entry_file_ref, generate_harbor_tasks, private_evaluator_skill_snapshot,
@@ -86,7 +86,7 @@ class CaseObservation(Task):
         core.require(self.source == ROOT / ".apm/skills" / skill and not (self.source / "evals/harbor").exists(),
                      "Native overlay requires its registered task environment")
         build = reports.GH_TASK_BUILD
-        if runtime["id"] == CODEX_OBSERVATION_1720_PROFILE:
+        if runtime["id"] in (CODEX_OBSERVATION_1720_PROFILE, CODEX_OBSERVATION_1730_PROFILE):
             from benchmark_native import NATIVE_BUILD
 
             build = reports.read_json(NATIVE_BUILD)["build"]

@@ -1250,7 +1250,7 @@ class WorkflowTests(unittest.TestCase):
         setup = (REPO / ".github/scripts/setup-static-evaluator.sh").read_text()
         self.assertLess(setup.index("umask 077"), setup.index('mkdir -m 700 "$tools"'))
         self.assertIn('python_export=SKILL_NATIVE_BENCHMARK_PYTHON', setup)
-        verification = 'if kind == "native-benchmark-121":\n    native.validate_runtime()'
+        verification = 'if kind == "native-benchmark-1730":\n    native.validate_runtime()'
         self.assertLess(setup.index(verification), setup.index('>> "$GITHUB_ENV"', setup.index(verification)))
 
     def test_setup_provenance_records_the_pinned_benchmark_runtime(self):
@@ -1312,7 +1312,7 @@ class WorkflowTests(unittest.TestCase):
                              for step in jobs["evaluate"]["steps"]))
         compose_index = jobs["evaluate"]["steps"].index(compose)
         evaluator_index = next(index for index, step in enumerate(jobs["evaluate"]["steps"])
-                               if "setup-static-evaluator.sh native-benchmark-121" in step.get("run", ""))
+                               if "setup-static-evaluator.sh native-benchmark-1730" in step.get("run", ""))
         self.assertLess(compose_index, evaluator_index)
         verification = jobs["evaluate"]["steps"][compose_index + 1]
         self.assertEqual(verification["name"], "Verify pinned Docker Compose")
