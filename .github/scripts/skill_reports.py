@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 POLICY = {
     "evaluator_revision": "ac0a04905100acdafc6c95829311a9739c340ff6",
     "harbor": "0.13.2",
-    "docker_compose": "5.8.0",
+    "docker_compose": "5.8.1",
     "codex": "0.171.0",
     "python": "3.13",
     "model": "gpt-6.2-sol",
@@ -387,7 +387,7 @@ def operation_receipt(workspace, root, name, mode, outcome, destination):
 def validate_benchmark_versions(versions):
     require(versions["python"].startswith("3.13.") and versions["skillevaluator"] == "0.3.0"
             and versions["harbor"] == POLICY["harbor"]
-            and versions.get("docker_compose") == POLICY["docker_compose"],
+            and versions.get("docker_compose") in ("5.8.0", POLICY["docker_compose"]),
             "Installed evaluator/runtime version mismatch")
 
 

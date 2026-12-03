@@ -59,7 +59,7 @@ jobs:
       - name: Set up pinned uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with: &benchmark-uv
-          version: '0.13.10'
+          version: '0.13.12'
           enable-cache: false
       - name: Install pinned evaluator for public data
         working-directory: trusted
@@ -189,7 +189,7 @@ jobs:
 
       - name: Verify pinned Docker Compose
         timeout-minutes: 1
-        run: test "$(docker compose version --short)" = '5.8.0'
+        run: test "$(docker compose version --short)" = '5.8.1'
 
       - name: Set up pinned uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
