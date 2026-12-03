@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import private_review_runtime
 import skill_analysis as analysis
 import skill_evidence as evidence
 import skill_report as report
@@ -14,7 +15,8 @@ import skill_report_reviews as attachments
 from review_snapshots import parity_archive, restore_parity_case
 
 
-@unittest.skipUnless(importlib.metadata.version('skillevaluator') == '1.2.1', 'Use the private review candidate')
+@unittest.skipUnless(importlib.metadata.version('skillevaluator') == private_review_runtime.PINS['skillevaluator'],
+                     'Use the private review candidate')
 class HistoricalReviewReplayTests(unittest.TestCase):
     def setUp(self):
         self.archive = self.enterContext(parity_archive())

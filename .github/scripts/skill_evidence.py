@@ -1394,7 +1394,8 @@ def policy_fields(value):
 
 
 def native_diagnostic_profile(revision, patch, producer=None):
-    if revision not in (profiles.RELEASE_BENCHMARK['revision'], profiles.CURRENT_RELEASE['revision']):
+    if revision not in (profiles.RELEASE_BENCHMARK['revision'], profiles.CURRENT_RELEASE['revision'],
+                        profiles.NATIVE_140['revision']):
         return None
     from benchmark_native import native_owner, native_profile
 
@@ -1406,7 +1407,8 @@ def released_policy_identity(value, *, custom_only, static):
     """A production score series has a distinct identity from offline candidates."""
     fields = value['fields']
     revision = fields.get('evaluator_revision')
-    if revision not in (profiles.RELEASE_BENCHMARK['revision'], profiles.CURRENT_RELEASE['revision']):
+    if revision not in (profiles.RELEASE_BENCHMARK['revision'], profiles.CURRENT_RELEASE['revision'],
+                        profiles.NATIVE_140['revision']):
         return False
     from benchmark_native import BACKENDS, native_owner, released_policy
 
@@ -1471,7 +1473,7 @@ def validate_policy(value, *, custom_only=False, static=False):
             'Unsupported candidate producer identity')
     closed(value, ('id', 'published_id', 'provenance', 'patch_digest', 'fields', 'metric_set', 'judge', 'attempts') + (('producer_profile', 'scoring_policy') if candidate else ()))
     if candidate:
-        require(candidate not in (profiles.NATIVE_1720, profiles.NATIVE_1730) or custom_only, 'Scored launcher requires custom-only grading')
+        require(candidate not in (profiles.NATIVE_1720, profiles.NATIVE_1730, profiles.NATIVE_140) or custom_only, 'Scored launcher requires custom-only grading')
         require(value['judge']['enabled'] is False, 'Offline candidate judging must remain unavailable')
         require(value['producer_profile'] == candidate['id'] and value['scoring_policy'] == ('custom-overall-v1' if custom_only else candidate['scoring']), 'Unsupported candidate scoring profile')
         require(value['fields']['harbor'] == candidate['harbor'] and value['fields']['python'] == candidate['python'], 'Contradictory candidate policy')
@@ -1540,7 +1542,7 @@ def make_policy(fields=None, patch=None, metric_set=None, judge=None, attempts=N
     revision = value['fields']['evaluator_revision']
     diagnostic = native_diagnostic_profile(revision, patch, producer) if metric_set == 'custom-only' else None
     candidate = diagnostic or profiles.candidate_revision(revision, patch=patch)
-    if candidate in (profiles.NATIVE_1720, profiles.NATIVE_1730) and metric_set != 'custom-only':
+    if candidate in (profiles.NATIVE_1720, profiles.NATIVE_1730, profiles.NATIVE_140) and metric_set != 'custom-only':
         candidate = None  # The same build also owns the released standard benchmark.
     if published not in static_evaluator.STATIC_PRODUCERS and candidate:
         value.update(producer_profile=candidate['id'], scoring_policy='custom-overall-v1' if metric_set == 'custom-only' else candidate['scoring'])
@@ -2281,7 +2283,7 @@ def validate_runtime_versions(versions, *, historical_read=False):
             backend = installed_version('aeb-gh-fixture')
         except PackageNotFoundError:
             backend = None
-        candidate = next((entry for entry in (profiles.NATIVE_1730, profiles.NATIVE_1720, profiles.CURRENT_RELEASE, profiles.RELEASE_BENCHMARK,
+        candidate = next((entry for entry in (profiles.NATIVE_140, profiles.NATIVE_1730, profiles.NATIVE_1720, profiles.CURRENT_RELEASE, profiles.RELEASE_BENCHMARK,
                                                profiles.RETAINED_RELEASE_BENCHMARK)
                           if entry['version'] == installed and entry['dependencies']['aeb-gh-fixture'] == backend), None)
         if candidate is None:

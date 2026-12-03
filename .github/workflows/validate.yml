@@ -99,7 +99,7 @@ jobs:
         run: '"$SKILL_NATIVE_BENCHMARK_CANDIDATE_PYTHON" -B .github/scripts/qualify_benchmark_codex.py "$RUNNER_TEMP/benchmark-codex"'
       - name: Install pinned released native benchmark launcher
         timeout-minutes: 15
-        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-1730
+        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-140
       - name: Verify released Pester benchmark and its diagnostic handoff
         timeout-minutes: 28
         run: |
@@ -173,7 +173,7 @@ jobs:
           enable-cache: false
 
       - name: Install the pinned released benchmark runtime for regression checks
-        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-1730
+        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-140
 
       - name: Install the pinned private-review test environment
         run: bash .github/scripts/setup-static-evaluator.sh review-candidate
@@ -191,6 +191,8 @@ jobs:
         run: bash .github/scripts/setup-static-evaluator.sh review-retained-121
       - name: Install retained OpenAI 3.60.0 review validator
         run: bash .github/scripts/setup-static-evaluator.sh review-retained-121-sdk3
+      - name: Install retained SkillEvaluator 1.2.1 and OpenAI 3.62.2 review validator
+        run: bash .github/scripts/setup-static-evaluator.sh review-retained-121-sdk362
 
       - name: Install the pinned released owner for native gh contracts
         run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-candidate

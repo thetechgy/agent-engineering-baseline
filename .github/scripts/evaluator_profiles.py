@@ -17,7 +17,8 @@ RELEASE_BENCHMARK = json.loads((Path(__file__).resolve().parents[1] / 'evals/eva
 CURRENT_RELEASE = json.loads((Path(__file__).resolve().parents[1] / 'evals/evaluator-1.2.1-benchmark-candidate-v1.json').read_text())
 NATIVE_1720 = json.loads((Path(__file__).resolve().parents[1] / 'evals/evaluator-1.2.1-benchmark-launcher-1720-v1.json').read_text())
 NATIVE_1730 = json.loads((Path(__file__).resolve().parents[1] / 'evals/evaluator-1.2.1-benchmark-launcher-1730-v1.json').read_text())
-CANDIDATES = (CANDIDATE, NEXT, RETAINED_NEXT, ACCOUNTING, CURRENT_RELEASE, RELEASE_BENCHMARK, RETAINED_RELEASE_BENCHMARK, NATIVE_1720, NATIVE_1730)
+NATIVE_140 = json.loads((Path(__file__).resolve().parents[1] / 'evals/evaluator-1.4.0-benchmark-launcher-v1.json').read_text())
+CANDIDATES = (CANDIDATE, NEXT, RETAINED_NEXT, ACCOUNTING, CURRENT_RELEASE, RELEASE_BENCHMARK, RETAINED_RELEASE_BENCHMARK, NATIVE_1720, NATIVE_1730, NATIVE_140)
 BENCHMARK_ACCOUNTING = json.loads((Path(__file__).resolve().parents[1] / 'evals/benchmark-090-accounting-v1.json').read_text())
 
 
@@ -60,7 +61,7 @@ def by_revision(revision):
 
 
 def runtime(versions, *, owning=False):
-    if (versions.get('skillevaluator') in (CURRENT_RELEASE['version'], RELEASE_BENCHMARK['version'])
+    if (versions.get('skillevaluator') in (CURRENT_RELEASE['version'], RELEASE_BENCHMARK['version'], NATIVE_140['version'])
             and type(versions.get('producer_profile')) is str):
         from benchmark_native import NATIVE_OWNERS, native_profile, native_versions
 

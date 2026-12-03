@@ -3,7 +3,7 @@
 `skill_evidence.py` inventories sources, reads selected pinned SkillEvaluator
 reports, and builds a separately validated public projection. It never invokes
 evaluations, graders, scanners, artifact scripts, recovery, or network retrieval.
-Use the pinned SkillEvaluator 1.2.1 data host for the retained static and
+Use the pinned SkillEvaluator 1.4.0 data host for the retained static and
 default behavioral inputs below. The reader verifies the original snapshot
 format, producer, metric means and rounding. It preserves the recorded
 scores and references. For an exact rerun of the original scorer, use the
@@ -230,8 +230,9 @@ Run these examples from the checkout. Load `SKILL_QUALITY_PYTHON` from
 `setup-static-evaluator.sh quality-static` for native quality artifacts.
 Load `SKILL_DATA_PYTHON` from `setup-static-evaluator.sh data-host` for the
 retained Podman sample. Load `SKILL_NATIVE_BENCHMARK_PYTHON` from
-`setup-static-evaluator.sh native-benchmark-121` for a complete released
-benchmark and use its producing source revision.
+`setup-static-evaluator.sh native-benchmark-140` for a current released
+benchmark and use its producing source revision. Use the recorded runtime
+owner for a retained native bundle.
 
 ```bash
 export GITHUB_WORKSPACE="$(pwd)"
@@ -1528,7 +1529,7 @@ bash .github/scripts/setup-historical-gh-fixture.sh
 pwsh -NoLogo -NoProfile -File ./scripts/Invoke-Validation.ps1
 ```
 
-Use the scanner steps in Validate for the separate 1.2.1 scanner-contract
+Use the scanner steps in Validate for the separate 1.4.0 scanner-contract
 owner. That environment pins the caveat validation patch and the same external
 scanner executables. The published static suite uses the release owner.
 
@@ -1586,10 +1587,13 @@ not establish that it passed.
 
 Use the private-review interpreter before adding
 `--analyst-review /tmp/private-attachments/podman.json` to the report command.
-Repeat for another selected record. Use `"profile": "review-121-v3"` and
-`"tooling": null` for new reviews. The profile pins the 1.2.1 review producer
-and validator. For an attachment produced by `review-121-v2`, use that profile
-with the same SDK 3 environment. For a `review-121-v1` attachment, install
+Repeat for another selected record. Use `"profile": "review-140-v1"` and
+`"tooling": null` for new reviews. The profile pins the SkillEvaluator 1.4.0
+review producer and validator. For a `review-121-v4` attachment, install
+`setup-static-evaluator.sh review-retained-121-sdk362` and load
+`SKILL_REVIEW_RETAINED_121_SDK362_PYTHON`. For `review-121-v2` and
+`review-121-v3` attachments, install `setup-static-evaluator.sh review-retained-121-sdk3`
+and load `SKILL_REVIEW_RETAINED_121_SDK3_PYTHON`. For a `review-121-v1` attachment, install
 `setup-static-evaluator.sh review-retained-121` and load
 `SKILL_REVIEW_RETAINED_121_PYTHON`. For the earlier profiles, install
 `setup-static-evaluator.sh review-retained-101` and load
@@ -1825,11 +1829,11 @@ Issue #60 adds `.github/scripts/skill_review.py`. This is a Linux-first, private
 judgment tool over supplied evidence, with no retrieval, shell tools, grading,
 source edits, uploads, repository actions, or automatic publication. Existing
 public schema v1, analysis schema v1, measurements, scoring, workflows and APM
-artifacts are unchanged. To use the 1.2.1 review profile, run
+artifacts are unchanged. To use the 1.4.0 review profile, run
 `setup-static-evaluator.sh review-candidate` with the reviewed uv version
 and an external tool directory. The setup exports
 `SKILL_REVIEW_CANDIDATE_PYTHON` via `GITHUB_ENV`. It pins Python 3.13.18,
-OpenAI 3.60.0, Pydantic 2.14.4, and certifi 2026.10.23. The SDK receives
+OpenAI 3.62.2, Pydantic 2.14.4, and certifi 2026.10.23. The SDK receives
 its supported explicit HTTPX client with the pinned CA bundle and environment
 proxies and redirects disabled. The CLI verifies
 the installation and uses the same fixed source snapshot to prepare,

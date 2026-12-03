@@ -27,7 +27,11 @@ class StaticQualityRoutingTests(unittest.TestCase):
             self.assertEqual(runtime[key], evidence.digest_bytes(lock.read_bytes()))
         if ISOLATED_SCRIPTS:
             self.assertEqual(evidence.SCANNER_RUNTIME_STATIC_CANDIDATE, runtime)
-            self.assertIn(evidence.SCANNER_2136_STATIC, evidence.STATIC_SCANNER_RUNTIMES)
+            retained = dict(evidence.SCANNER_2136_STATIC,
+                            evaluator_revision=owner.RETAINED_121['evaluator_revision'],
+                            adapter_patch='sha256:' + owner.RETAINED_121_SCANNER_PATCH)
+            self.assertIn(retained, evidence.STATIC_SCANNER_RUNTIMES)
+            self.assertNotIn(evidence.SCANNER_2136_STATIC, evidence.STATIC_SCANNER_RUNTIMES)
 
     def test_static_consumer_and_retained_native_boundary_have_explicit_separate_owners(self):
         jobs = yaml.safe_load((ROOT / '.github/workflows/validate.yml').read_text())['jobs']

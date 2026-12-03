@@ -878,7 +878,7 @@ class WorkflowAndUsageTests(unittest.TestCase):
         self.assertEqual(benchmark['concurrency'], {'group': 'benchmark-skills', 'queue': 'max', 'cancel-in-progress': False})
         self.assertIn("needs.evaluate.outputs.execution_success == 'true'", benchmark['jobs']['publish-history']['if'])
         self.assertEqual(set(benchmark['jobs']), {'context', 'evaluate', 'publish-history'})
-        self.assertEqual(sum(step.get('run', '').endswith(' native-benchmark-1730') for step in steps), 1)
+        self.assertEqual(sum(step.get('run', '').endswith(' native-benchmark-140') for step in steps), 1)
         self.assertNotIn('OPENAI_API_KEY', steps[guard]['env'])
         self.assertIn('"$SKILL_NATIVE_BENCHMARK_PYTHON"', steps[guard + 1]['run'])
         publisher = yaml.safe_load((ROOT / '.github/workflows/publish-skill-report.yml').read_text())
@@ -896,7 +896,7 @@ class WorkflowAndUsageTests(unittest.TestCase):
         for name in ('cohorts', 'native-gh', 'report', 'startup', 'benchmark-121'):
             self.assertIn('!inputs.benchmark-121-launcher', jobs[name]['if'])
         steps = [step.get('run', '') for step in harness['steps']]
-        setup = steps.index('bash .github/scripts/setup-static-evaluator.sh native-benchmark-1730')
+        setup = steps.index('bash .github/scripts/setup-static-evaluator.sh native-benchmark-140')
         qualify = next(index for index, step in enumerate(steps) if 'qualify_native_benchmark.py' in step)
         self.assertLess(setup, qualify)
         self.assertIn('"$SKILL_NATIVE_BENCHMARK_PYTHON"', steps[qualify])
@@ -956,7 +956,7 @@ class WorkflowAndUsageTests(unittest.TestCase):
         self.assertEqual(scanner['env'], {'SKILL_EVALUATION_KIND': 'scanner-contracts',
                                           'SKILLEVALUATOR_REQUIRE_SEMGREP': '1'})
         self.assertNotIn('secrets.', json.dumps([scanner_setup, scanner]))
-        for command, setup_kind in ((expected[0], 'native-benchmark-1730'), (expected[2], 'native-benchmark-candidate')):
+        for command, setup_kind in ((expected[0], 'native-benchmark-140'), (expected[2], 'native-benchmark-candidate')):
             for steps in (context['steps'], validate_steps):
                 setup = next(step for step in steps if step.get('run', '').endswith(' ' + setup_kind))
                 test = next(step for step in steps if command in step.get('run', ''))

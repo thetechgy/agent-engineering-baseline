@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "runtime": {
+    "skillevaluator": "1.4.0",
+    "evaluator_revision": "38ff45ea3e78c87f7f55db996a69ad239ee9cc88",
+    "harbor": "0.27.0",
+    "python": "3.14.10",
+    "lock_sha256": "2afcae56e65519f900a8a3d4e9d4c04da176df3bfc9c3ba4073a580415f4322f",
+    "patch_sha256": "559e0a3a936139c2cc87d8abc1e34c94ac6a59bd6b9977b53e97c790af141fb2",
+    "backend_version": "1.7.0",
+    "backend_source_digest": "sha256:32f6e2cfa9ccf803e98863044a3ae3472b4d57880ed1c0c002121fde23650dfb",
+    "backend_wheel_sha256": "20418548ed46198adc6e094b0535ff754e2d7472ec8af54b907a06734576ecb2",
+    "codex_tool_surface": {
+      "mode": "direct",
+      "catalog_sha256": "fd533349d25b61d61028a80f4a8c2c5388895490d7116bc39e2e407b6c972095"
+    },
+    "source_tree_digest": "sha256:54885a8f53727c26e420283e79c472bac96e3952074999f66c2aee6574a7fa5f",
+    "producer_profile": "skillevaluator-1.4.0-benchmark-native-v1"
+  },
+  "backends": {
+    "podman": "aeb-benchmark-docker",
+    "gh": "aeb-gh-fixture",
+    "powershell-pester-6": "aeb-benchmark-docker"
+  },
+  "launch": {
+    "codex_profile": ".github/evals/codex-execution-1730.json",
+    "build_profile": ".github/evals/native-build-1720-v1.json"
+  },
+  "model": "gpt-6.2-sol",
+  "agent_reasoning_effort": "high",
+  "judge_reasoning_effort": null
+}

@@ -890,9 +890,9 @@ class UpstreamTests(unittest.TestCase):
     def test_pinned_evaluator_patch_only_pins_codex_for_docker_runs(self):
         from skillevaluator.tier3.harbor import runner
 
-        if importlib.metadata.version('skillevaluator') == '1.2.1':
-            import benchmark_native
+        import benchmark_native
 
+        if importlib.metadata.version('skillevaluator') == benchmark_native.native_versions()['skillevaluator']:
             benchmark_native.validate_runtime()
             build = runner.build_harbor_run_command
             launcher = 'aeb_gh_fixture.benchmark_codex:BenchmarkCodex'
@@ -1250,7 +1250,7 @@ class WorkflowTests(unittest.TestCase):
         setup = (REPO / ".github/scripts/setup-static-evaluator.sh").read_text()
         self.assertLess(setup.index("umask 077"), setup.index('mkdir -m 700 "$tools"'))
         self.assertIn('python_export=SKILL_NATIVE_BENCHMARK_PYTHON', setup)
-        verification = 'if kind == "native-benchmark-1730":\n    native.validate_runtime()'
+        verification = 'if kind == "native-benchmark-140":\n    native.validate_runtime()'
         self.assertLess(setup.index(verification), setup.index('>> "$GITHUB_ENV"', setup.index(verification)))
 
     def test_setup_provenance_records_the_pinned_benchmark_runtime(self):
@@ -1289,7 +1289,7 @@ class WorkflowTests(unittest.TestCase):
             (index, step) for index, step in enumerate(context_steps)
             if "test_evaluation_contracts.py private-review" in step.get("run", "")
         )
-        for owner in ("review-contracts", "review-retained-101", "review-retained-121", "review-retained-121-sdk3"):
+        for owner in ("review-contracts", "review-retained-101", "review-retained-121", "review-retained-121-sdk3", "review-retained-121-sdk362"):
             with self.subTest(owner=owner):
                 install = [
                     (index, step) for index, step in enumerate(context_steps)
@@ -1312,7 +1312,7 @@ class WorkflowTests(unittest.TestCase):
                              for step in jobs["evaluate"]["steps"]))
         compose_index = jobs["evaluate"]["steps"].index(compose)
         evaluator_index = next(index for index, step in enumerate(jobs["evaluate"]["steps"])
-                               if "setup-static-evaluator.sh native-benchmark-1730" in step.get("run", ""))
+                               if "setup-static-evaluator.sh native-benchmark-140" in step.get("run", ""))
         self.assertLess(compose_index, evaluator_index)
         verification = jobs["evaluate"]["steps"][compose_index + 1]
         self.assertEqual(verification["name"], "Verify pinned Docker Compose")

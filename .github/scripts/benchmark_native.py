@@ -27,8 +27,9 @@ ROOT = Path(__file__).resolve().parents[2]
 RETAINED_NATIVE_PRODUCER = "skillevaluator-1.0.1-benchmark-native-v2"
 PREVIOUS_NATIVE_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v1"
 CODEX_1720_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v2"
-NATIVE_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v3"
-PESTER_CAPTURE_PURPOSES = {CODEX_1720_PRODUCER: "benchmark-1720", NATIVE_PRODUCER: "benchmark-1730"}
+CODEX_1730_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v3"
+NATIVE_PRODUCER = "skillevaluator-1.4.0-benchmark-native-v1"
+PESTER_CAPTURE_PURPOSES = {CODEX_1720_PRODUCER: "benchmark-1720", CODEX_1730_PRODUCER: "benchmark-1730", NATIVE_PRODUCER: "benchmark-1730"}
 NATIVE_BUILD = ROOT / ".github/evals/native-build-1720-v1.json"
 PREVIOUS_SOURCE_DIGEST = "sha256:e302395bf4615c57bfeb936e6c097e6b2a22ec80b2179e3351e7b1d361231613"
 PREVIOUS_PATCH_DIGEST = "dc5674786ce86cfeca6ba90bcdeec6cd4f9e6b3fc7d60301b1bfb9a8a61f18d6"
@@ -45,12 +46,12 @@ NATIVE_OWNERS = {
     },
 }
 for producer, launcher in ((CODEX_1720_PRODUCER, profiles.NATIVE_1720),
-                           (NATIVE_PRODUCER, profiles.NATIVE_1730)):
+                           (CODEX_1730_PRODUCER, profiles.NATIVE_1730), (NATIVE_PRODUCER, profiles.NATIVE_140)):
     NATIVE_OWNERS[producer] = {
         'backends': (launcher,), 'source_tree_digest': launcher['source_tree_digest'],
         'patch_sha256': launcher['patch_sha256'],
     }
-NATIVE_PATCH_DIGEST = profiles.NATIVE_1730['patch_sha256']
+NATIVE_PATCH_DIGEST = profiles.NATIVE_140['patch_sha256']
 BACKENDS = {"podman": "aeb-benchmark-docker", "gh": "aeb-gh-fixture"}
 DIAGNOSTIC_BACKEND = BACKENDS["podman"]
 EXECUTION_BACKENDS = {**BACKENDS, pester.NAME: DIAGNOSTIC_BACKEND}
@@ -652,7 +653,7 @@ def released_policy(name, *, owner=NATIVE_PRODUCER, gh_revision=None):
         gh_revision = gh.UPSTREAM if owner in PESTER_CAPTURE_PURPOSES else RETAINED_GH_REVISION
     policy = benchmark_policy(name, gh_revision=gh_revision)
     if owner in PESTER_CAPTURE_PURPOSES:
-        codex = CODEX_PROFILE if owner == NATIVE_PRODUCER else CODEX_PROFILE.with_name("codex-execution-1720.json")
+        codex = CODEX_PROFILE.with_name("codex-execution-1720.json") if owner == CODEX_1720_PRODUCER else CODEX_PROFILE
         policy = {**policy, "codex": read_json(codex)["cli"]}
         if name == "gh":
             require(gh_revision == gh.UPSTREAM, "Unreviewed upstream attribution for current release")
