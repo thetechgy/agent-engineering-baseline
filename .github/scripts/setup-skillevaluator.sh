@@ -18,7 +18,7 @@ chmod 700 "$tool_root"
 uv_version="$(uv --version | awk '{print $2}')"
 case "$kind:$uv_version" in
   candidate-current:0.13.7|candidate-current:0.13.9|candidate-next:0.13.9|candidate-accounting:0.13.9) ;;
-  *) test "$uv_version" = '0.13.10' ;;
+  *) test "$uv_version" = '0.13.12' ;;
 esac
 export UV_CACHE_DIR="$tool_root/uv-cache"
 export UV_PYTHON_INSTALL_DIR="$tool_root/python"

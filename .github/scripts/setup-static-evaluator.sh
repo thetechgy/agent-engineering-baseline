@@ -23,7 +23,12 @@ case "$(realpath -m "$tools")/" in
   "$(realpath "$GITHUB_WORKSPACE")/"*|"$root/"*) echo 'Tools must be outside the checkout.' >&2; exit 1 ;;
 esac
 mkdir -m 700 "$tools"
-test "$(uv --version | awk '{print $2}')" = '0.13.10'
+uv_version="$(uv --version | awk '{print $2}')"
+case "$kind:$uv_version" in
+  # Frozen campaign authentication selects its original compiler.
+  native-benchmark-121:0.13.10) ;;
+  *) test "$uv_version" = '0.13.12' ;;
+esac
 export UV_CACHE_DIR="$tools/uv-cache"
 export UV_PYTHON_INSTALL_DIR="$tools/python"
 export XDG_CACHE_HOME="$tools/cache"

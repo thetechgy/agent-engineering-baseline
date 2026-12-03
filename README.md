@@ -528,7 +528,7 @@ HTTP response. Main producers and diagnostic reruns are retained; only initial
 validation runs for the same PR supersede one another.
 
 GitHub Actions are pinned to commit SHAs; Python dependencies use hashed or frozen
-locks. Both evaluation workflows install Compose 5.8.0 through the shared
+locks. Both evaluation workflows install Compose 5.8.1 through the shared
 [checksum-first helper](.github/scripts/setup-compose.sh), verifying reviewed
 release bytes before execution in an isolated temporary Docker CLI configuration.
 Its always-run cleanup removes only that installation. Historical evidence keeps
@@ -586,8 +586,8 @@ use reviewed hashed locks in [.github/requirements](.github/requirements). See t
 [follow-up qualification](.github/evals/FEASIBLE-REFRESH-95.md) and
 [scanner modernization evidence](.github/evals/SCANNER-MODERNIZATION-95.md) for adopted updates,
 holds and validation limits. CI rejects unverified Python
-installers and records tool versions and dependency inventories. The requirements locks use
-uv 0.13.10. Semgrep installation requires wheels; regenerate its lock for Python
+installers and records tool versions and dependency inventories. Use uv 0.13.12
+for requirements lock maintenance. Semgrep installation requires wheels; regenerate its lock for Python
 3.13 and the Linux x86_64 / glibc 2.34 wheel floor:
 
 ```bash
@@ -611,8 +611,8 @@ separate evidence; a PyPI patch can precede a public GitHub tag. See the
 [Semgrep 1.182.1 assessment](.github/evals/SEMGREP-1.182.1.md) for artifact
 verification, scanner comparisons, and residual MCP dependency risk.
 
-Maintained evaluation setup pins uv 0.13.10. Evidence-bound workflows retain
-uv 0.13.7, 0.13.8, or 0.13.9 and their reviewed interpreter download identities.
+Maintained evaluation setup pins uv 0.13.12. Evidence-bound workflows retain
+uv 0.13.7, 0.13.8, 0.13.9, or 0.13.10 and their reviewed interpreter download identities.
 Native benchmarks, private reviews and scanner environments use
 managed Python 3.13. Static quality and public data use Python 3.14.10. Native
 receipts record the resolved patch version for replay.
