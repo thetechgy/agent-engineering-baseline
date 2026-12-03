@@ -80,6 +80,10 @@ jobs:
         if: github.ref != 'refs/heads/main'
         working-directory: trusted
         run: bash .github/scripts/setup-static-evaluator.sh review-retained-121
+      - name: Install retained OpenAI 3.60.0 review validator
+        if: github.ref != 'refs/heads/main'
+        working-directory: trusted
+        run: bash .github/scripts/setup-static-evaluator.sh review-retained-121-sdk3
       - name: Validate reviewed feature revision without inference
         if: github.ref != 'refs/heads/main'
         timeout-minutes: 25

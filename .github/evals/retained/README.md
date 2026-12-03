@@ -80,3 +80,7 @@ and registries to the SDK 3 snapshot. It applies the released static-reporting
 patch so the same validator can read the upgraded scanner evidence.
 `private-review-121-v3.json` records the source revision, patch digest, and archive
 digest. The `review-121-v2` profile retains its original overlay and SDK 3 lock.
+
+The review-121-v4 overlay binds the OpenAI 3.62.2 review runtime to the
+active validator. Review-121-v2 and review-121-v3 use the separate
+OpenAI 3.60.0 environment and their original source archives.

@@ -1,0 +1,50 @@
+--- a/.github/scripts/skill_evidence.py
++++ b/.github/scripts/skill_evidence.py
+@@ -73,7 +73,15 @@
+     SCANNER_RUNTIME_2136_INITIAL)
+ SCANNER_2136_UNPATCHED, SCANNER_2136_NEXT = scanner_adapters(SCANNER_RUNTIME)
+ SCANNER_RUNTIME_2136 = SCANNER_RUNTIME
+-SCANNER_RUNTIME = static_evaluator.current_scanner_runtime(SCANNER_RUNTIME_2136)
++SCANNER_RUNTIME_2137 = {
++    **SCANNER_RUNTIME_2136,
++    'versions': {**SCANNER_RUNTIME_2136['versions'], 'semgrep': '1.187.0', 'skillspector': '2.13.7'},
++    'semgrep_lock': 'sha256:401d18c1cc679c04f48b85af731ba0f241f3a998f6bbec2b64214f5dec2d0cb2',
++    'skillspector_lock': 'sha256:dce3490ca4850bfc44169abd5a5b93d3ee0d62e3bc9b95eb7d8fab9da25f7f80',
++    'skillspector_revision': 'c323ad4c43e3c8f2de051572cc25b2711d11e648',
++}
++SCANNER_2137_UNPATCHED, SCANNER_2137_NEXT = scanner_adapters(SCANNER_RUNTIME_2137)
++SCANNER_RUNTIME = static_evaluator.current_scanner_runtime(SCANNER_RUNTIME_2137)
+ SCANNER_RUNTIME_CURRENT_UNPATCHED, SCANNER_RUNTIME_NEXT = scanner_adapters(SCANNER_RUNTIME)
+ SCANNER_RUNTIME_STATIC_CANDIDATE = {
+     **SCANNER_RUNTIME_CURRENT_UNPATCHED, 'evaluator_revision': static_evaluator.REVISION,
+@@ -91,16 +99,19 @@
+ SCANNER_2136_RETAINED_STATIC = {
+     **SCANNER_RUNTIME_RETAINED_STATIC, **SCANNER_2136_UNPATCHED,
+ }
++SCANNER_2137_STATIC = {**SCANNER_RUNTIME_STATIC_CANDIDATE, **SCANNER_2137_UNPATCHED}
++SCANNER_2137_RETAINED_STATIC = {**SCANNER_RUNTIME_RETAINED_STATIC, **SCANNER_2137_UNPATCHED}
+ STATIC_SCANNER_RUNTIMES = (SCANNER_2136_INITIAL_STATIC, SCANNER_2136_STATIC,
++                           SCANNER_2137_STATIC, SCANNER_2137_RETAINED_STATIC,
+                            SCANNER_2136_RETAINED_STATIC, SCANNER_RUNTIME_RETAINED_STATIC,
+                            SCANNER_RUNTIME_STATIC_CANDIDATE)
+-RELEASED_SCANNER_RUNTIMES = (SCANNER_2134_NEXT, SCANNER_2136_INITIAL_NEXT, SCANNER_2136_NEXT, SCANNER_RUNTIME_NEXT,
++RELEASED_SCANNER_RUNTIMES = (SCANNER_2134_NEXT, SCANNER_2136_INITIAL_NEXT, SCANNER_2136_NEXT, SCANNER_2137_NEXT, SCANNER_RUNTIME_NEXT,
+                              *STATIC_SCANNER_RUNTIMES)
+ CAVEAT_SCANNER_RUNTIMES = (SCANNER_RUNTIME_PREVIOUS, SCANNER_RUNTIME_2134,
+-                           SCANNER_RUNTIME_2136_INITIAL, SCANNER_RUNTIME_2136, SCANNER_RUNTIME,
++                           SCANNER_RUNTIME_2136_INITIAL, SCANNER_RUNTIME_2136, SCANNER_RUNTIME_2137, SCANNER_RUNTIME,
+                            *RELEASED_SCANNER_RUNTIMES)
+ SCANNER_RUNTIMES = (SCANNER_RUNTIME_UNPATCHED, SCANNER_2134_UNPATCHED,
+-                    SCANNER_2136_INITIAL_UNPATCHED, SCANNER_2136_UNPATCHED, SCANNER_RUNTIME_CURRENT_UNPATCHED,
++                    SCANNER_2136_INITIAL_UNPATCHED, SCANNER_2136_UNPATCHED, SCANNER_2137_UNPATCHED, SCANNER_RUNTIME_CURRENT_UNPATCHED,
+                     *CAVEAT_SCANNER_RUNTIMES)
+
+ ROOT = Path(__file__).resolve().parents[2]
+@@ -2269,6 +2280,7 @@
+                 'Unsupported or contradictory scanner provenance')
+     elif versions.get('skillspector_revision') in (SCANNER_RUNTIME_2134['skillspector_revision'],
+                                                  SCANNER_RUNTIME_2136['skillspector_revision'],
++                                                 SCANNER_RUNTIME_2137['skillspector_revision'],
+                                                  SCANNER_RUNTIME['skillspector_revision']):
+         require(False, 'Missing scanner runtime provenance')
+     if versions.get('producer_profile') in static_evaluator.STATIC_PRODUCERS:
