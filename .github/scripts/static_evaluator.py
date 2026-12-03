@@ -32,10 +32,10 @@ def current_scanner_runtime(previous):
     """Bind active scanner versions independently of the evaluator owner."""
     return {
         **previous,
-        'versions': {**previous['versions'], 'semgrep': '1.187.0', 'skillspector': '2.13.7'},
+        'versions': {**previous['versions'], 'semgrep': '1.187.0', 'skillspector': '2.13.8'},
         'semgrep_lock': 'sha256:401d18c1cc679c04f48b85af731ba0f241f3a998f6bbec2b64214f5dec2d0cb2',
-        'skillspector_lock': 'sha256:dce3490ca4850bfc44169abd5a5b93d3ee0d62e3bc9b95eb7d8fab9da25f7f80',
-        'skillspector_revision': 'c323ad4c43e3c8f2de051572cc25b2711d11e648',
+        'skillspector_lock': 'sha256:854a854a40fc8954c0d77b55b40eda3f10aed73144c2d0959671d8cae3f26d7e',
+        'skillspector_revision': 'd695bf06922eabf07ba2c4bc0c91d4af932c512a',
     }
 
 

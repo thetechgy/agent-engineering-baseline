@@ -307,10 +307,13 @@ def assessment(spec, parent, capture, report, review):
 
 
 def validator_python(profile):
-    if profile in (snapshot.V121_V2_PROFILE, snapshot.ACTIVE_PROFILE):
+    if profile == snapshot.ACTIVE_PROFILE:
         return sys.executable
-    key = ("SKILL_REVIEW_RETAINED_121_PYTHON" if profile == snapshot.V121_PROFILE
-           else "SKILL_REVIEW_RETAINED_PYTHON")
+    key = {
+        snapshot.V121_PROFILE: "SKILL_REVIEW_RETAINED_121_PYTHON",
+        snapshot.V121_V2_PROFILE: "SKILL_REVIEW_RETAINED_121_SDK3_PYTHON",
+        snapshot.V121_V3_PROFILE: "SKILL_REVIEW_RETAINED_121_SDK3_PYTHON",
+    }.get(profile, "SKILL_REVIEW_RETAINED_PYTHON")
     retained = os.environ.get(key)
     require(retained and Path(retained).is_absolute(), "Pinned retained private-review interpreter required")
     return retained

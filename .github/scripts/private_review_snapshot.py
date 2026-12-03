@@ -40,17 +40,21 @@ V121_MANIFEST = evidence.ROOT / ".github/evals/retained/private-review-121-v1.js
 V121_V2_PROFILE = "review-121-v2"
 V121_V2_OVERLAY = evidence.ROOT / ".github/evals/retained/private-review-121-v2-overlay.zip"
 V121_V2_MANIFEST = evidence.ROOT / ".github/evals/retained/private-review-121-v2.json"
-ACTIVE_PROFILE = "review-121-v3"
-ACTIVE_OVERLAY = evidence.ROOT / ".github/evals/retained/private-review-121-v3-overlay.zip"
-ACTIVE_MANIFEST = evidence.ROOT / ".github/evals/retained/private-review-121-v3.json"
+V121_V3_PROFILE = "review-121-v3"
+V121_V3_OVERLAY = evidence.ROOT / ".github/evals/retained/private-review-121-v3-overlay.zip"
+V121_V3_MANIFEST = evidence.ROOT / ".github/evals/retained/private-review-121-v3.json"
+ACTIVE_PROFILE = "review-121-v4"
+ACTIVE_OVERLAY = evidence.ROOT / ".github/evals/retained/private-review-121-v4-overlay.zip"
+ACTIVE_MANIFEST = evidence.ROOT / ".github/evals/retained/private-review-121-v4.json"
 RELEASE_PROFILES = (PROFILE, V2_PROFILE, V3_PROFILE, V4_PROFILE, V5_PROFILE,
-                    V121_PROFILE, V121_V2_PROFILE, ACTIVE_PROFILE)
+                    V121_PROFILE, V121_V2_PROFILE, V121_V3_PROFILE, ACTIVE_PROFILE)
 
 
 def release_overlays():
     return (
         (V121_PROFILE, V121_OVERLAY, V121_MANIFEST),
         (V121_V2_PROFILE, V121_V2_OVERLAY, V121_V2_MANIFEST),
+        (V121_V3_PROFILE, V121_V3_OVERLAY, V121_V3_MANIFEST),
         (ACTIVE_PROFILE, ACTIVE_OVERLAY, ACTIVE_MANIFEST),
     )
 
@@ -58,7 +62,7 @@ def release_overlays():
 def read_manifest(path):
     manifest = evidence.parse_json(evidence.read_bytes(path, limit=4096))
     fields = ("revision", "digest", "members")
-    has_reporting_patch = path in (V121_V2_MANIFEST, ACTIVE_MANIFEST)
+    has_reporting_patch = path in (V121_V2_MANIFEST, V121_V3_MANIFEST, ACTIVE_MANIFEST)
     if has_reporting_patch:
         fields += ("reporting_patch_sha256",)
     evidence.closed(manifest, fields)
@@ -111,7 +115,7 @@ def unpack(destination, profile=PROFILE):
                 (V4_OVERLAY, V4_DIGEST, 12), (V5_OVERLAY, V5_DIGEST, 8))
     for source, digest, count in overlays[:RELEASE_PROFILES.index(profile)]:
         contents.update(snapshot_members(source, digest, count))
-    if profile in (V121_PROFILE, V121_V2_PROFILE, ACTIVE_PROFILE):
+    if profile in (V121_PROFILE, V121_V2_PROFILE, V121_V3_PROFILE, ACTIVE_PROFILE):
         for version, archive, manifest_path in release_overlays():
             manifest = read_manifest(manifest_path)
             contents.update(snapshot_members(archive, manifest["digest"], manifest["members"]))
