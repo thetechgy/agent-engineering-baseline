@@ -729,9 +729,12 @@ def capture_benchmark_custom(workspace, root, name):
         return
     tasks = run / '_harbor-tasks/codex'
     if not tasks.exists(): return
-    from benchmark_native import PESTER_CAPTURE_PURPOSES
-    purpose = (PESTER_CAPTURE_PURPOSES.get(producer.get('producer_profile'), 'benchmark')
-               if name == 'powershell-pester-6' and producer is not None else 'benchmark')
+    from benchmark_native import pester_capture_purpose
+    purpose = 'benchmark'
+    if producer is not None:
+        prepared = read_json(root / 'native-preparation.json')
+        purpose = pester_capture_purpose(producer['producer_profile'], prepared['dataset_profile'])
+        require(purpose is not None, 'Unknown released Pester producer')
     rows = []
     for arm, directory in (('with_skill', 'with'), ('without_skill', 'without')):
         task_root = evidence.safe_path(tasks / directory, directory=True)

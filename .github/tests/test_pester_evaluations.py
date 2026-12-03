@@ -130,6 +130,48 @@ class SelectionTests(unittest.TestCase):
             self.assertIn('unsupported', next(destination.rglob('reward.json')).read_text())
 
 
+
+class BenchmarkAdmissionTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('pwsh'), 'Requires the PowerShell parser')
+    def test_successor_only_admits_bounded_forms(self):
+        from pester_benchmark_admission import runner_bytes
+
+        controls = (
+            ('002', "It '<Label>' -ForEach @(@{ Label = 1 }, @{ Label = 2 }) { 1 | Should-Be 1 }", 'admitted'),
+            ('002', "It '<Label>' -TestCases @(@{ Label = 1 }, @{ Other = 2 }) { 1 | Should-Be 1 }", 'unsupported'),
+            ('002', "It '<Label.Count>' -ForEach @(@{ Label = 1 }) { 1 | Should-Be 1 }", 'unsupported'),
+            ('002', "It '<Label>' -ForEach $rows { 1 | Should-Be 1 }", 'unsupported'),
+            ('002', "It '<ExecutionContext>' -ForEach @(@{ ExecutionContext = 1 }) { 1 | Should-Be 1 }", 'unsupported'),
+            ('004', "It '<Label>' -ForEach @(@{ Label = 1 }) { 1 | Should-Be 1 }", 'unsupported'),
+            ('002', "Should-Throw -ScriptBlock { throw 'test' }", 'admitted'),
+            ('002', "Should-Throw -ScriptBlock $block", 'unsupported'),
+            ('003', "Should-Throw -ScriptBlock { throw 'test' }", 'unsupported'),
+            ('001', "for ($i=0; $i -lt $items.Count; $i++) { $i | Should-Be 0 }", 'admitted'),
+            ('001', "for ($i=0; $i -lt $items.Count; $i++) { Write-Output $i }", 'unsupported'),
+            ('001', "for ($i=0; $i -gt $items.Count; $i++) { $i | Should-Be 0 }", 'unsupported'),
+            ('001', "$counter++", 'unsupported'),
+            ('001', "[long] 1 | Should-Be 1", 'admitted'),
+            ('001', "[long] $number | Should-Be 1", 'unsupported'),
+            ('001', "Should-ContainCollection -Actual @(1) -Expected @(1)", 'admitted'),
+            ('001', "Should-ContainCollection -Actual @(1) -Expected @(1) -IgnoreOrder", 'unsupported'),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runner = root / 'Runner.ps1'
+            runner.write_bytes(runner_bytes((SOURCE / 'Runner.ps1').read_bytes()))
+            candidate = root / 'Candidate.Tests.ps1'
+            for case, script, expected in controls:
+                with self.subTest(case=case, script=script):
+                    profile = SOURCE / 'cases' / ('pester-' + case) / 'profile.json'
+                    candidate.write_text(script)
+                    result = subprocess.check_output(
+                        ['pwsh', '-NoLogo', '-NoProfile', '-NonInteractive', '-File', str(runner),
+                         '-Candidate', str(candidate), '-Profile', str(profile), '-AdmissionOnly'],
+                        text=True, timeout=10,
+                    )
+                    self.assertEqual(json.loads(result)['status'], expected)
+
+
 @unittest.skipUnless(importlib.util.find_spec('skillevaluator'), 'Requires the pinned evaluator environment')
 class NativeStagingTests(unittest.TestCase):
     def test_qualification_fixtures_use_native_staging_without_identity_edits(self):
@@ -257,6 +299,7 @@ class NativeStagingTests(unittest.TestCase):
             path, = (root / 'public' / 'skills' / pilot.NAME / 'behavioral').glob('*/public-report.json')
             public = reports.read_json(path)
             self.assertEqual(public['availability']['status'], 'complete')
+            self.assertEqual(public['custom']['profile_id'], 'pester-pilot-v6')
             self.assertEqual(public['custom']['agent_version'], '0.173.0')
             self.assertEqual(public['custom']['runtime']['powershell'], '7.7.0')
             public['custom']['agent_version'] = '0.171.0'

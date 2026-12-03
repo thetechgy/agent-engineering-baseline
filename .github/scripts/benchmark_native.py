@@ -18,6 +18,7 @@ from benchmark_podman import CODEX_PROFILE, codex_members, configure_agent, conf
 import evaluator_profiles as profiles
 import gh_candidate
 import gh_evaluations as gh
+import pester_benchmark_admission as pester_admission
 import pester_evaluations as pester
 from skill_reports import (MODES, POLICY, RETAINED_GH_REVISION, benchmark_options, benchmark_policy, local_skill, read_json,
                            recover_benchmark, require, write_json)
@@ -29,7 +30,11 @@ PREVIOUS_NATIVE_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v1"
 CODEX_1720_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v2"
 CODEX_1730_PRODUCER = "skillevaluator-1.2.1-benchmark-native-v3"
 NATIVE_PRODUCER = "skillevaluator-1.4.0-benchmark-native-v1"
-PESTER_CAPTURE_PURPOSES = {CODEX_1720_PRODUCER: "benchmark-1720", CODEX_1730_PRODUCER: "benchmark-1730", NATIVE_PRODUCER: "benchmark-1730"}
+PESTER_CAPTURE_PURPOSES = {
+    CODEX_1720_PRODUCER: "benchmark-1720",
+    CODEX_1730_PRODUCER: "benchmark-1730",
+    NATIVE_PRODUCER: pester_admission.PURPOSE,
+}
 NATIVE_BUILD = ROOT / ".github/evals/native-build-1720-v1.json"
 PREVIOUS_SOURCE_DIGEST = "sha256:e302395bf4615c57bfeb936e6c097e6b2a22ec80b2179e3351e7b1d361231613"
 PREVIOUS_PATCH_DIGEST = "dc5674786ce86cfeca6ba90bcdeec6cd4f9e6b3fc7d60301b1bfb9a8a61f18d6"
@@ -269,8 +274,14 @@ def validate_runtime():
     return native_versions()
 
 
+def pester_capture_purpose(owner, profile_id=None):
+    if owner == NATIVE_PRODUCER and profile_id == "pester-pilot-v5":
+        return "benchmark-1730"
+    return PESTER_CAPTURE_PURPOSES.get(owner)
+
+
 def dataset_profile(name):
-    return {"gh": GH_DATASET_PROFILE, pester.NAME: "pester-pilot-v5", "podman": "podman-authored"}[name]
+    return {"gh": GH_DATASET_PROFILE, pester.NAME: pester_admission.PROFILE, "podman": "podman-authored"}[name]
 
 
 def dataset_sha256(skill):
@@ -307,6 +318,7 @@ def prepare(workspace, root, name, mode, revision, *, gh_cases=None):
         skill = stage_gh(workspace, root / "bundle/gh", gh_cases, current=True)
     elif name == pester.NAME:
         skill = pester.stage(workspace, root / "bundle" / name, launch=read_json(NATIVE_BUILD))
+        pester_admission.apply(skill, (entry["id"] for entry in pester.dataset(workspace)))
     else:
         skill = local_skill(workspace, name, dataset=True)
     validation = [sys.executable, "-B", "-c", "from skillevaluator.cli import cli; cli()",
