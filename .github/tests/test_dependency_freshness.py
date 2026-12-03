@@ -153,8 +153,8 @@ class FreshnessTests(unittest.TestCase):
         root = Path(temporary.name)
         for name in (fresh.CONFIG, "apm.yml", "apm.lock.yaml", ".apm-version", ".github/dependabot.yml",
                      "scripts/Invoke-Validation.ps1", ".github/evals/evaluator-candidate.json", ".github/evals/evaluator-0.9.json", ".github/evals/codex-pilot-sol62.json", ".github/evals/codex-execution-090-sol62.json",
-                     ".github/evals/codex-execution-1710.json", ".github/evals/evaluator-1.2.1-benchmark-launcher-1730-v1.json",
-                     ".github/evals/benchmark-native-121-v3.json",
+                     ".github/evals/codex-execution-1710.json", ".github/evals/evaluator-1.4.0-benchmark-launcher-v1.json",
+                     ".github/evals/benchmark-native-140-v1.json",
                      ".github/evals/campaigns/case-observation-1710.json",
                      ".github/evals/campaigns/codex-1710-observation.json",
                      ".github/evals/codex-execution-1730.json",
@@ -175,7 +175,7 @@ class FreshnessTests(unittest.TestCase):
         self.assertIn("not proof", mechanisms["dependabot_python_security_updates"])
         self.assertEqual(self.find({"dependencies": rows}, "ci-powershell")["pin"]["version"], "7.7.0")
         self.assertIn("reviewed CI PowerShell pin", mechanisms["hosted_tools"])
-        self.assertEqual(self.find({"dependencies": rows}, "harbor")["pin"]["version"], "0.25.0")
+        self.assertEqual(self.find({"dependencies": rows}, "harbor")["pin"]["version"], "0.27.0")
         self.assertEqual(self.find({"dependencies": rows}, "codex")["pin"]["version"], "0.173.0")
         for id in ("harbor", "openai", "pydantic"):
             row = next(r for r in rows if r["id"] == id)
@@ -226,10 +226,10 @@ class FreshnessTests(unittest.TestCase):
     def test_independent_active_and_retained_environments_are_visible(self):
         _, rows, _ = fresh.inventory(ROOT)
         by_id = {row['id']: row for row in rows}
-        self.assertEqual(by_id['skillevaluator']['pin']['version'], '1.2.1')
+        self.assertEqual(by_id['skillevaluator']['pin']['version'], '1.4.0')
         self.assertEqual(by_id['released-evaluator']['pin'], by_id['skillevaluator']['pin'])
         production = json.loads(by_id['production-environment']['pin']['value'])
-        self.assertEqual((production['dependencies']['openai'], production['dependencies']['pydantic']), ('2.44.0', '2.13.4'))
+        self.assertEqual((production['dependencies']['openai'], production['dependencies']['pydantic']), ('2.44.0', '2.14.4'))
         candidate = json.loads(by_id['candidate-environment']['pin']['value'])
         self.assertEqual(candidate['version'], '0.8.0')
         self.assertEqual(candidate['dependencies']['harbor'], '0.24.0')
@@ -252,7 +252,7 @@ class FreshnessTests(unittest.TestCase):
 
     def test_missing_production_environment_identity_preserves_partial_inventory(self):
         root = self.scratch()
-        (root / ".github/evals/evaluator-1.2.1-benchmark-launcher-1730-v1.json").unlink()
+        (root / ".github/evals/evaluator-1.4.0-benchmark-launcher-v1.json").unlink()
         _, rows, _ = fresh.inventory(root)
         by_id = {row['id']: row for row in rows}
         self.assertEqual(by_id['production-environment']['errors'], ['missing_source'])

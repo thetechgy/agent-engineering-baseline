@@ -5,24 +5,31 @@ import json
 from pathlib import Path
 import platform
 
-VERSION = '1.2.1'
-PRODUCER = 'skillevaluator-1.2.1-static-v1'
-REVISION = 'f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3'
-LOCK = '817d00c49588a09db6e47ce9295b1d5339642246dc529daa26c6ac949a21a942'
-SOURCE = '607c05702f5e08f2cc2954a03e003002e98a97c40fe06cdd63a80e6e03079da2'
-SCANNER_CONTRACT_SOURCE = 'debd689155e56cf3d4fc8c4a590c5643ef8395c53791aa020ee66923ff134806'
-SCANNER_PATCH = '6873c37c0ca482b2222e2774700b6982302e74fccfb805192bd54b0447e860a9'
+VERSION = '1.4.0'
+PRODUCER = 'skillevaluator-1.4.0-static-v1'
+REVISION = '38ff45ea3e78c87f7f55db996a69ad239ee9cc88'
+LOCK = '2afcae56e65519f900a8a3d4e9d4c04da176df3bfc9c3ba4073a580415f4322f'
+SOURCE = 'ddeac947129792e268d20ad0d1f33439c5d2a3917f13b21103dcb771c4ca620d'
+SCANNER_CONTRACT_SOURCE = 'bab067214c6e2558aad8bb8d9d6bbc5615366e3ebb603f34cd33a7ad61304cc3'
+SCANNER_PATCH = '417ce8bebda6dd5544f279cf27fe6421afeb66358533c135fb2e2f82fd81400e'
+RETAINED_121_SCANNER_PATCH = '6873c37c0ca482b2222e2774700b6982302e74fccfb805192bd54b0447e860a9'
 SEMGREP_LOCK = 'sha256:f34553471c8d6ad88e2139716a3e584de63b1dddecbe085c44a7a2a33db1199d'
 VERSIONS = {'skillevaluator': VERSION, 'evaluator_revision': REVISION, 'python': '3.14.10',
-            'harbor': '0.25.0', 'lock_sha256': LOCK, 'producer_profile': PRODUCER}
+            'harbor': '0.27.0', 'lock_sha256': LOCK, 'producer_profile': PRODUCER}
+RETAINED_121 = {'skillevaluator': '1.2.1', 'evaluator_revision': 'f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3',
+                'python': '3.14.10', 'harbor': '0.25.0',
+                'lock_sha256': '817d00c49588a09db6e47ce9295b1d5339642246dc529daa26c6ac949a21a942',
+                'producer_profile': 'skillevaluator-1.2.1-static-v1'}
 RETAINED = {'skillevaluator': '1.0.1', 'evaluator_revision': '914c15cb3f31562ccffdc9a7166002a87ed2ce1e',
             'python': '3.14.10', 'harbor': '0.25.0',
             'lock_sha256': 'c49a8340c7312a8396c34be64d0062e8a591f201202c890b7563265958e3f364',
             'producer_profile': 'skillevaluator-1.0.1-static-v1'}
-STATIC_OWNERS = {entry['evaluator_revision']: entry for entry in (VERSIONS, RETAINED)}
+STATIC_OWNERS = {entry['evaluator_revision']: entry for entry in (VERSIONS, RETAINED_121, RETAINED)}
 STATIC_PRODUCERS = tuple(entry['producer_profile'] for entry in STATIC_OWNERS.values())
 SOURCE_PINS = {
     VERSION: (SOURCE, SCANNER_CONTRACT_SOURCE),
+    '1.2.1': ('607c05702f5e08f2cc2954a03e003002e98a97c40fe06cdd63a80e6e03079da2',
+              'debd689155e56cf3d4fc8c4a590c5643ef8395c53791aa020ee66923ff134806'),
     '1.0.1': ('7dd63bd0286d9cad9921c1739de193fd55ad407f67d1b6a8476e2fd32544920b',
               'd2e0773029fb335a44db0775c839cb7b1f3cb924e177522cc79f07518615922a'),
 }
@@ -65,7 +72,7 @@ def validate_owner(versions):
     if (not owner or any(versions.get(key) != value for key, value in owner.items())
             or importlib.metadata.version('harbor') != owner['harbor']):
         raise ValueError('Static producer requires its pinned owning runtime')
-    validate_install(owner=owner, scanner_contracts=owner is VERSIONS)
+    validate_install(owner=owner, scanner_contracts=owner in (VERSIONS, RETAINED_121))
     return {**owner, 'version': owner['skillevaluator']}
 
 

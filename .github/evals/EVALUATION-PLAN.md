@@ -3134,11 +3134,12 @@ remain unverified.
 
 ### Native runtime refresh
 
-New released benchmark preparations use Codex 0.172.0, the reviewed Python
-3.12 slim-trixie image, and the signed Debian snapshot dated November 26.
-The Pester benchmark uses PowerShell 7.7.0 with Pester 6.2.0. Earlier
+Current released benchmark preparations use SkillEvaluator 1.4.0 with its
+pinned Harbor 0.27.0, Codex 0.173.0, the reviewed Python 3.12 slim-trixie
+image, and the signed Debian snapshot dated November 26. The Pester benchmark
+uses PowerShell 7.7.0 with Pester 6.2.0. Retained Codex 0.172.0 benchmarks and
 PowerShell 7.6.9 replay inputs keep their original versions and digests.
-The default observer uses the separately pinned Codex 0.172.0 profile.
+The default observer uses its pinned Codex 0.173.0 profile.
 
 The new native producer has its own policy and score series. Orchestration
 fingerprints the launch profile, so an older benchmark receipt cannot

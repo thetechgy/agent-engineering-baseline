@@ -1,0 +1,140 @@
+diff --git a/.github/scripts/skill_evidence.py b/.github/scripts/skill_evidence.py
+--- a/.github/scripts/skill_evidence.py
++++ b/.github/scripts/skill_evidence.py
+@@ -71,6 +71,17 @@
+ SCANNER_2134_UNPATCHED, SCANNER_2134_NEXT = scanner_adapters(SCANNER_RUNTIME_2134)
+ SCANNER_2136_INITIAL_UNPATCHED, SCANNER_2136_INITIAL_NEXT = scanner_adapters(
+     SCANNER_RUNTIME_2136_INITIAL)
++SCANNER_2136_UNPATCHED, SCANNER_2136_NEXT = scanner_adapters(SCANNER_RUNTIME)
++SCANNER_RUNTIME_2136 = SCANNER_RUNTIME
++SCANNER_RUNTIME_2137 = {
++    **SCANNER_RUNTIME_2136,
++    'versions': {**SCANNER_RUNTIME_2136['versions'], 'semgrep': '1.187.0', 'skillspector': '2.13.7'},
++    'semgrep_lock': 'sha256:401d18c1cc679c04f48b85af731ba0f241f3a998f6bbec2b64214f5dec2d0cb2',
++    'skillspector_lock': 'sha256:dce3490ca4850bfc44169abd5a5b93d3ee0d62e3bc9b95eb7d8fab9da25f7f80',
++    'skillspector_revision': 'c323ad4c43e3c8f2de051572cc25b2711d11e648',
++}
++SCANNER_2137_UNPATCHED, SCANNER_2137_NEXT = scanner_adapters(SCANNER_RUNTIME_2137)
++SCANNER_RUNTIME = static_evaluator.current_scanner_runtime(SCANNER_RUNTIME_2137)
+ SCANNER_RUNTIME_CURRENT_UNPATCHED, SCANNER_RUNTIME_NEXT = scanner_adapters(SCANNER_RUNTIME)
+ SCANNER_RUNTIME_STATIC_CANDIDATE = {
+     **SCANNER_RUNTIME_CURRENT_UNPATCHED, 'evaluator_revision': static_evaluator.REVISION,
+@@ -82,15 +93,32 @@
+ SCANNER_2136_INITIAL_STATIC = {
+     **SCANNER_2136_INITIAL_UNPATCHED, 'evaluator_revision': static_evaluator.RETAINED['evaluator_revision']
+ }
+-STATIC_SCANNER_RUNTIMES = (SCANNER_2136_INITIAL_STATIC, SCANNER_RUNTIME_RETAINED_STATIC,
++SCANNER_2136_STATIC = {
++    **SCANNER_RUNTIME_STATIC_CANDIDATE, **SCANNER_2136_UNPATCHED,
++}
++SCANNER_2136_RETAINED_STATIC = {
++    **SCANNER_RUNTIME_RETAINED_STATIC, **SCANNER_2136_UNPATCHED,
++}
++SCANNER_2137_STATIC = {**SCANNER_RUNTIME_STATIC_CANDIDATE, **SCANNER_2137_UNPATCHED}
++SCANNER_2137_RETAINED_STATIC = {**SCANNER_RUNTIME_RETAINED_STATIC, **SCANNER_2137_UNPATCHED}
++SCANNER_121_STATIC_RUNTIMES = tuple({
++    **runtime, 'evaluator_revision': static_evaluator.RETAINED_121['evaluator_revision'],
++    'adapter_patch': 'sha256:' + static_evaluator.RETAINED_121_SCANNER_PATCH,
++} for runtime in (SCANNER_2136_STATIC, SCANNER_2137_STATIC, SCANNER_RUNTIME_STATIC_CANDIDATE))
++STATIC_SCANNER_RUNTIMES = (SCANNER_2136_INITIAL_STATIC, SCANNER_2137_RETAINED_STATIC,
++                           SCANNER_2136_RETAINED_STATIC, SCANNER_RUNTIME_RETAINED_STATIC,
++                           *SCANNER_121_STATIC_RUNTIMES,
+                            SCANNER_RUNTIME_STATIC_CANDIDATE)
+-RELEASED_SCANNER_RUNTIMES = (SCANNER_2134_NEXT, SCANNER_2136_INITIAL_NEXT, SCANNER_RUNTIME_NEXT,
++RELEASED_SCANNER_RUNTIMES = (SCANNER_2134_NEXT, SCANNER_2136_INITIAL_NEXT, SCANNER_2136_NEXT,
++                             SCANNER_2137_NEXT, SCANNER_RUNTIME_NEXT,
+                              *STATIC_SCANNER_RUNTIMES)
+ CAVEAT_SCANNER_RUNTIMES = (SCANNER_RUNTIME_PREVIOUS, SCANNER_RUNTIME_2134,
+-                           SCANNER_RUNTIME_2136_INITIAL, SCANNER_RUNTIME,
++                           SCANNER_RUNTIME_2136_INITIAL, SCANNER_RUNTIME_2136, SCANNER_RUNTIME_2137,
++                           SCANNER_RUNTIME,
+                            *RELEASED_SCANNER_RUNTIMES)
+ SCANNER_RUNTIMES = (SCANNER_RUNTIME_UNPATCHED, SCANNER_2134_UNPATCHED,
+-                    SCANNER_2136_INITIAL_UNPATCHED, SCANNER_RUNTIME_CURRENT_UNPATCHED,
++                    SCANNER_2136_INITIAL_UNPATCHED, SCANNER_2136_UNPATCHED, SCANNER_2137_UNPATCHED,
++                    SCANNER_RUNTIME_CURRENT_UNPATCHED,
+                     *CAVEAT_SCANNER_RUNTIMES)
+
+ ROOT = Path(__file__).resolve().parents[2]
+@@ -2262,6 +2286,8 @@
+                 and versions.get('skillspector_revision') == versions['scanner_runtime']['skillspector_revision'],
+                 'Unsupported or contradictory scanner provenance')
+     elif versions.get('skillspector_revision') in (SCANNER_RUNTIME_2134['skillspector_revision'],
++                                                 SCANNER_RUNTIME_2136['skillspector_revision'],
++                                                 SCANNER_RUNTIME_2137['skillspector_revision'],
+                                                  SCANNER_RUNTIME['skillspector_revision']):
+         require(False, 'Missing scanner runtime provenance')
+     if versions.get('producer_profile') in static_evaluator.STATIC_PRODUCERS:
+@@ -3295,11 +3321,11 @@
+     require(type(native['incomplete_scans']) is list and len(native['incomplete_scans']) <= 100, 'Scanner limit')
+     for scanner in native['incomplete_scans']:
+         token(scanner)
+-    released = native.get('version') == '0.9.0'
++    released = native.get('version') in reports.RELEASED_STATIC_VERSIONS
+     if released:
+         require(root / 'versions.json' in scanned_entries, 'Missing static producer provenance')
+         producer = read_json_and_digest(root / 'versions.json', budget=budget, directory_identities=directory_identities, directory_states=directory_states, file_states=file_states)[0]
+-        require(validate_runtime_versions(producer) is profiles.NEXT, 'Static producer version mismatch')
++        require(validate_runtime_versions(producer).get('version') == native['version'], 'Static producer version mismatch')
+         from skillevaluator.reporting.base import passes_required_gate
+         released_gates = [passes_required_gate(result) for result in reports.released_static_results(native)]
+     else:
+@@ -3444,8 +3470,9 @@
+         if released:
+             data['policy'] = make_policy(
+                 {key: versions[key] for key in ('evaluator_revision', 'harbor', 'python')},
+-                patch='sha256:' + producer['patch_sha256'],
+-                judge={'model': None, 'provider': None, 'enabled': False}, provenance='runtime_recorded')
++                patch='sha256:' + producer['patch_sha256'] if 'patch_sha256' in producer else None,
++                judge={'model': None, 'provider': None, 'enabled': False}, provenance='runtime_recorded',
++                published=producer.get('producer_profile'))
+         else:
+             data['policy'] = make_policy({'evaluator_revision': versions.get('evaluator_revision')}, provenance='runtime_recorded')
+         data['references'].append(reference_from_digest(root, root / 'versions.json', 'skill-quality', versions_digest))
+diff --git a/.github/scripts/skill_report.py b/.github/scripts/skill_report.py
+index c840619..635f214 100644
+--- a/.github/scripts/skill_report.py
++++ b/.github/scripts/skill_report.py
+@@ -704,6 +704,10 @@ def static_result(run, records):
+     parts = [f'<article class="run" id="{anchor("record", rid)}"><h3>Static checks</h3><p>Evidence ' +
+         text(run['availability']['status']) + '. Static checks are not behavioral performance.</p>' + disclosure('Exact record identity', rid),
+         '<p>Limitations: ' + limitations(run['availability']) + '</p>']
++    policy = records[rid]['policy']
++    producer = policy.get('producer_profile') or policy.get('published_id')
++    if producer:
++        parts.append('<p>Producer: ' + code(producer) + '.</p>')
+     runtime = run.get('scanner_runtime')
+     if runtime:
+         parts.append('<p>Recorded scanner versions: ' + safe(', '.join(
+diff --git a/.github/scripts/skill_reports.py b/.github/scripts/skill_reports.py
+index b9843d5..7690fba 100644
+--- a/.github/scripts/skill_reports.py
++++ b/.github/scripts/skill_reports.py
+@@ -204,11 +204,14 @@
+
+
++RELEASED_STATIC_VERSIONS = ('0.9.0', '1.0.1', '1.2.1', '1.4.0')
++
++
+ def released_static_results(payload):
+-    """Validate the released 0.9 static contract in its exact owning runtime."""
++    """Validate a released static contract in its exact owning runtime."""
+     import importlib.metadata
+-    require(payload.get('version') == '0.9.0'
+-            and importlib.metadata.version('skillevaluator') == '0.9.0',
+-            'Static report requires its 0.9.0 owning runtime')
++    require(payload.get('version') in RELEASED_STATIC_VERSIONS
++            and importlib.metadata.version('skillevaluator') == payload['version'],
++            'Static report requires its owning runtime')
+     from skillevaluator.reporting.retained import retained_results
+     return retained_results(payload, allowed_tiers={1})
+
+@@ -250,7 +253,7 @@ def catalog_report(workspace, root):
+             require(isinstance(report["incomplete_scans"], list), "Missing evidence status")
+             require(all(isinstance(name, str) and name for name in report["incomplete_scans"]),
+                     "Invalid incomplete scanner names")
+-            if report.get("version") == "0.9.0":
++            if report.get("version") in RELEASED_STATIC_VERSIONS:
+                 released_static_results(report)
+             else:
+                 expected_status = "incomplete" if report["incomplete_scans"] else (

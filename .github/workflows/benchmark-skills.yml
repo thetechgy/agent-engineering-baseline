@@ -67,7 +67,7 @@ jobs:
       - name: Install pinned released benchmark runtime for regression checks
         if: github.ref != 'refs/heads/main'
         working-directory: trusted
-        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-1730
+        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-140
       - name: Install the pinned private-review test environment
         if: github.ref != 'refs/heads/main'
         working-directory: trusted
@@ -84,6 +84,10 @@ jobs:
         if: github.ref != 'refs/heads/main'
         working-directory: trusted
         run: bash .github/scripts/setup-static-evaluator.sh review-retained-121-sdk3
+      - name: Install retained SkillEvaluator 1.2.1 and OpenAI 3.62.2 review validator
+        if: github.ref != 'refs/heads/main'
+        working-directory: trusted
+        run: bash .github/scripts/setup-static-evaluator.sh review-retained-121-sdk362
       - name: Validate reviewed feature revision without inference
         if: github.ref != 'refs/heads/main'
         timeout-minutes: 25
@@ -202,7 +206,7 @@ jobs:
 
       - name: Install the pinned released benchmark runtime
         timeout-minutes: 15
-        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-1730
+        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-140
 
       - name: Read canonical history after approval
         timeout-minutes: 1

@@ -88,13 +88,17 @@ record = json.load(sys.stdin)
 runtime = static.current_scanner_runtime(evidence.SCANNER_RUNTIME_STATIC_CANDIDATE)
 assert runtime['versions']['skillspector'] == sys.argv[2]
 record['scanner_runtime'] = runtime
+record['policy'] = evidence.make_policy(
+    {key: static.VERSIONS[key] for key in ('evaluator_revision', 'harbor', 'python')},
+    judge={'model': None, 'provider': None, 'enabled': False},
+    provenance='runtime_recorded', published=static.VERSIONS['producer_profile'])
 evidence.validate_public(record)
 assert record['availability']['status'] == 'incomplete'
 """
-        for profile in (snapshot.V121_V2_PROFILE, snapshot.V121_V3_PROFILE, snapshot.ACTIVE_PROFILE):
+        for profile in (snapshot.V121_V2_PROFILE, snapshot.V121_V3_PROFILE, snapshot.V121_V4_PROFILE, snapshot.ACTIVE_PROFILE):
             with self.subTest(profile=profile):
                 scripts = snapshot.unpack(self.root / profile, profile)
-                version = '2.13.8' if profile == snapshot.ACTIVE_PROFILE else '2.13.7'
+                version = '2.13.8' if profile in (snapshot.V121_V4_PROFILE, snapshot.ACTIVE_PROFILE) else '2.13.7'
                 command = [attachments.validator_python(profile), '-I', '-B', '-c', child, str(scripts), version]
                 result = subprocess.run(command, input=evidence.encoded(record), capture_output=True, timeout=60)
                 self.assertEqual(result.returncode, 0, result.stderr.decode())
@@ -130,6 +134,7 @@ assert record['availability']['status'] == 'incomplete'
                                 (snapshot.V121_PROFILE, 'V121_OVERLAY'),
                                 (snapshot.V121_V2_PROFILE, 'V121_V2_OVERLAY'),
                                 (snapshot.V121_V3_PROFILE, 'V121_V3_OVERLAY'),
+                                (snapshot.V121_V4_PROFILE, 'V121_V4_OVERLAY'),
                                 (snapshot.ACTIVE_PROFILE, 'ACTIVE_OVERLAY')):
             with self.subTest(profile=profile):
                 changed = self.root / 'changed.zip'
@@ -150,6 +155,7 @@ assert record['availability']['status'] == 'incomplete'
                  (None, True, ACTIVE_PROFILE), ('current-v5', False, snapshot.V121_PROFILE),
                  (None, True, snapshot.V121_V2_PROFILE),
                  ('current-v5', False, snapshot.V121_V3_PROFILE),
+                 ('current-v5', False, snapshot.V121_V4_PROFILE),
                  ('current-v5', False, snapshot.V5_PROFILE),
                  ('current-v5', False, PROFILE), ('current-v5', False, V2_PROFILE),
                  ('current-v5', False, V3_PROFILE), ('current-v5', False, V4_PROFILE),
@@ -201,8 +207,9 @@ target = Path(sys.argv[3])
                 release_review = evidence.read_json(save)
                 self.assertEqual(emitted['implementation_digest'], release_review['provenance']['implementation_digest'])
                 self.assertEqual(release_review['provenance']['versions']['skillevaluator'],
-                                 '1.2.1' if profile in (snapshot.V121_PROFILE, snapshot.V121_V2_PROFILE,
-                                                        snapshot.V121_V3_PROFILE, ACTIVE_PROFILE) else '1.0.1')
+                                 '1.4.0' if profile == ACTIVE_PROFILE else '1.2.1' if profile in (
+                                     snapshot.V121_PROFILE, snapshot.V121_V2_PROFILE,
+                                     snapshot.V121_V3_PROFILE, snapshot.V121_V4_PROFILE) else '1.0.1')
                 self.assertEqual(subprocess.run([*command, 'validate', *args, '--review', str(save)],
                     env=env, capture_output=True, timeout=45).returncode, 0)
                 if key == 'current-v5' and profile == ACTIVE_PROFILE:

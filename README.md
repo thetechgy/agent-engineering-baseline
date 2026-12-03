@@ -723,10 +723,10 @@ Windows 11 or Ubuntu 26.04 acceptance.
 ### Evaluate authored skills
 
 A skill can look useful without improving results. I use NVIDIA's
-[SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator/releases/tag/v1.2.1)
+[SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator/releases/tag/v1.4.0)
 to evaluate locally maintained skills in `.apm/skills/`. Static quality and public
-reporting use the released 1.2.1 runtime. Native benchmarks and private reviews
-use independently pinned 1.2.1 environments. Released native benchmarks have
+reporting use the released 1.4.0 runtime. Native benchmarks use Harbor 0.27.0.
+Private reviews use their own Harbor-free 1.4.0 environment. Released native benchmarks have
 their own score series. Retained results preserve their original producers,
 scores, and validator identities. To reproduce the retired 0.3.0 environment,
 check out the reviewed pre-retirement revision documented in the evaluation plan.

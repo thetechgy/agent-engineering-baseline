@@ -8,7 +8,7 @@ kind=${1:-quality-static}
 case "$kind" in
   native-benchmark-121-retained) ;;
   quality-next) exec bash "$root/.github/scripts/setup-skillevaluator.sh" quality-next ;;
-  quality-static|quality-retained-101|scanner-contracts|data-host|native-startup|native-benchmark-candidate|native-benchmark-candidate-101|native-benchmark-101|native-benchmark-121|native-benchmark-1730|review-candidate|review-contracts|review-retained-101|review-retained-121|review-retained-121-sdk3) ;;
+  quality-static|quality-retained-101|scanner-contracts|data-host|native-startup|native-benchmark-candidate|native-benchmark-candidate-101|native-benchmark-101|native-benchmark-121|native-benchmark-1730|native-benchmark-140|review-candidate|review-contracts|review-retained-101|review-retained-121|review-retained-121-sdk3|review-retained-121-sdk362) ;;
   *) exit 2 ;;
 esac
 : "${RUNNER_TEMP:?}" "${GITHUB_WORKSPACE:?}" "${GITHUB_ENV:?}"
@@ -38,7 +38,15 @@ export XDG_STATE_HOME="$tools/state"
 pins=$(PYTHONPATH="$root/.github/scripts" python3 -B -c '
 import sys
 import static_evaluator as owner
-pins = owner.RETAINED if sys.argv[1].endswith("-101") else owner.VERSIONS
+kind = sys.argv[1]
+if kind.endswith("-101"):
+    pins = owner.RETAINED
+elif kind in ("native-startup", "native-benchmark-candidate", "native-benchmark-121",
+              "native-benchmark-121-retained", "native-benchmark-1730", "review-retained-121",
+              "review-retained-121-sdk3", "review-retained-121-sdk362"):
+    pins = owner.RETAINED_121
+else:
+    pins = owner.VERSIONS
 print(pins["evaluator_revision"], pins["lock_sha256"], pins["python"], pins["skillevaluator"])
 ' "$kind")
 read -r revision lock python_version release_version <<< "$pins"
@@ -77,6 +85,7 @@ if [[ "$kind" == review-* ]]; then
   if [ "$kind" = review-retained-101 ]; then profile=review-101; fi
   if [ "$kind" = review-retained-121 ]; then profile=review-121-v1; fi
   if [ "$kind" = review-retained-121-sdk3 ]; then profile=review-121-v3; fi
+  if [ "$kind" = review-retained-121-sdk362 ]; then profile=review-121-v4; fi
   printf '%s  %s\n' "$overlay_digest" "$overlay" | sha256sum --check --strict
   uv pip install --python "$python" --no-deps --only-binary :all: --require-hashes --requirement "$overlay"
   if [ "$kind" = review-contracts ]; then
@@ -90,6 +99,7 @@ if [[ "$kind" == review-* ]]; then
     review-retained-101) review_export=SKILL_REVIEW_RETAINED_PYTHON ;;
     review-retained-121) review_export=SKILL_REVIEW_RETAINED_121_PYTHON ;;
     review-retained-121-sdk3) review_export=SKILL_REVIEW_RETAINED_121_SDK3_PYTHON ;;
+    review-retained-121-sdk362) review_export=SKILL_REVIEW_RETAINED_121_SDK362_PYTHON ;;
   esac
   PYTHONPATH="$root/.github/scripts" "$python" -B -c '
 import sys
@@ -101,7 +111,7 @@ private_review_runtime.validate_install(sys.argv[1])
 fi
 apply_evaluator_patch() {
   local name=$1 digest=$2 patch
-  patch="$root/.github/patches/skillevaluator-v$release_version-$name.patch"
+  patch="$root/.github/patches/skillevaluator-v${3:-$release_version}-$name.patch"
   printf '%s  %s\n' "$digest" "$patch" | sha256sum --check --strict
   git -C "$evaluator" apply --check "$patch"
   git -C "$evaluator" apply "$patch"
@@ -111,7 +121,8 @@ if [[ "$kind" == native-startup || "$kind" == native-benchmark-* ]]; then
   PYTHONPATH="$root/.github/scripts" "$python" -B -c '
 import sys
 import static_evaluator as owner
-owner.validate_install(owner=owner.RETAINED if sys.argv[1] == "1.0.1" else owner.VERSIONS)
+pins = {item["skillevaluator"]: item for item in owner.STATIC_OWNERS.values()}
+owner.validate_install(owner=pins[sys.argv[1]])
 ' "$release_version"
   python_export=SKILL_NATIVE_BENCHMARK_CANDIDATE_PYTHON
   if [ "$kind" = native-startup ]; then python_export=SKILL_NATIVE_STARTUP_PYTHON; fi
@@ -120,6 +131,14 @@ owner.validate_install(owner=owner.RETAINED if sys.argv[1] == "1.0.1" else owner
     wheel_kind=--benchmark-candidate
     wheel_digest=0899cdc4c270d5fe817b256c099457551f6b273b65aaf5418da99ae5ff60052b
     apply_evaluator_patch benchmark-request 029ac12e32476d83b5a8555291b7c094be7df3262cd862396ddff1b453ec1821
+  elif [ "$kind" = native-benchmark-140 ]; then
+    wheel_version=1.7.0
+    wheel_kind=--benchmark-140
+    wheel_digest=20418548ed46198adc6e094b0535ff754e2d7472ec8af54b907a06734576ecb2
+    apply_evaluator_patch benchmark-contracts 40cbcb798a24b408fc551a769bada1df95264cb181f3dbad7106ce2e46c41e2a
+    apply_evaluator_patch benchmark-staging e763a97c0ed3b48f014aa30f0e39181f89b0151324a739a738eecc4fec435c3e 1.2.1
+    apply_evaluator_patch benchmark-recovery 3360099d6c936ba5e67fdb485fc53210db7c8477152099daf41e3c86fee78bb6 1.2.1
+    python_export=SKILL_NATIVE_BENCHMARK_PYTHON
   elif [ "$kind" = native-benchmark-1730 ]; then
     wheel_version=1.6.0
     wheel_kind=--benchmark-1730
@@ -164,8 +183,10 @@ import benchmark_native as native
 import evaluator_profiles as profiles
 require_runtime()
 kind, version = sys.argv[1:]
-if kind == "native-benchmark-1730":
+if kind == "native-benchmark-140":
     native.validate_runtime()
+elif kind == "native-benchmark-1730":
+    profiles.validate_install(native.native_profile(owner=native.CODEX_1730_PRODUCER))
 elif kind == "native-benchmark-121":
     profiles.validate_install(native.native_profile(owner=native.CODEX_1720_PRODUCER))
 elif kind == "native-benchmark-121-retained":
@@ -190,7 +211,9 @@ mkdir "$tools/bin" "$tools/dependencies"
 # shellcheck source=setup-skill-scanners.sh
 source "$root/.github/scripts/setup-skill-scanners.sh"
 install_skill_scanners "$tools" "$evaluator/.venv/bin" "$root"
-if [ "$release_version" = 1.2.1 ]; then
+if [ "$release_version" = 1.4.0 ]; then
+  apply_evaluator_patch scanner-contracts 417ce8bebda6dd5544f279cf27fe6421afeb66358533c135fb2e2f82fd81400e
+elif [ "$release_version" = 1.2.1 ]; then
   apply_evaluator_patch scanner-contracts 6873c37c0ca482b2222e2774700b6982302e74fccfb805192bd54b0447e860a9
 fi
 if [ "$kind" = scanner-contracts ]; then

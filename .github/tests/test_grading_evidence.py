@@ -249,9 +249,9 @@ class InstalledPatchTests(unittest.TestCase):
     def test_production_patch_against_exact_pinned_source(self):
         from importlib.metadata import version
 
-        if version('skillevaluator') == '1.2.1':
-            import benchmark_native
+        import benchmark_native
 
+        if version('skillevaluator') == benchmark_native.native_versions()['skillevaluator']:
             benchmark_native.validate_runtime()
             environment = {**os.environ, 'GRADING_PATCH_CHILD': '1', 'CURRENT_NATIVE_CONTROLS': '1',
                            'PYTHONDONTWRITEBYTECODE': '1', 'PYTHON_DOTENV_DISABLED': '1'}

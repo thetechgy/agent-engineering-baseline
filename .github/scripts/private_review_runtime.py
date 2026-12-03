@@ -13,6 +13,7 @@ PYDANTIC_VERSION = '2.14.4'
 PINS = {'openai': OPENAI_VERSION, 'pydantic': PYDANTIC_VERSION, 'skillevaluator': static_evaluator.VERSION}
 RETAINED_121 = 'review-121-v1'
 RETAINED_SDK3_PROFILES = ('review-121-v2', 'review-121-v3')
+RETAINED_SDK362 = 'review-121-v4'
 RETAINED_OVERLAY = {'openai': '2.54.0', 'pydantic': '2.14.3', 'certifi': '2026.10.23',
                     'pydantic-core': '2.50.4', 'typing-inspection': '0.4.5', 'httpx': '0.28.1'}
 OVERLAY = {**RETAINED_OVERLAY, **PINS, 'pydantic-core': '2.50.5',
@@ -20,11 +21,15 @@ OVERLAY = {**RETAINED_OVERLAY, **PINS, 'pydantic-core': '2.50.5',
 
 
 def owner(profile):
-    return static_evaluator.VERSIONS if profile in ('active', *RETAINED_SDK3_PROFILES, RETAINED_121) else static_evaluator.RETAINED
+    if profile == 'active':
+        return static_evaluator.VERSIONS
+    if profile in (*RETAINED_SDK3_PROFILES, RETAINED_121, RETAINED_SDK362):
+        return static_evaluator.RETAINED_121
+    return static_evaluator.RETAINED
 
 
 def validator_pins(profile='active'):
-    if profile == 'active':
+    if profile in ('active', RETAINED_SDK362):
         pins = OVERLAY
     elif profile in RETAINED_SDK3_PROFILES:
         pins = {**OVERLAY, 'openai': '3.60.0'}

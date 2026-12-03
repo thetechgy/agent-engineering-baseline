@@ -13,7 +13,7 @@ import skill_evidence as evidence
 import static_evaluator
 
 ROOT = evidence.ROOT
-REPORTING_PATCH = ROOT / '.github/patches/static-evaluator-1.2.1-reporting.patch'
+REPORTING_PATCH = ROOT / '.github/patches/static-evaluator-1.4.0-reporting.patch'
 CONTROL = 'static-secret-control'
 CONTROL_REPOSITORY = 'fixture/static-quality'
 TOP = 'input.txt'
