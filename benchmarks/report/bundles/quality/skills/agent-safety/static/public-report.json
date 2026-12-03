@@ -20,7 +20,7 @@
       "check": "body_recommended_section",
       "line": null,
       "member": null,
-      "reference": "sha256:4605f73c103e9407d6b2a12bd05bd96976b806db613e3e1cbeb4791b856bff66",
+      "reference": "sha256:e9b5316d10e4e9c7c5c11dd13471711205f6de8c311ad991ebca95ff3b15a467",
       "scanner": "SCHEMA",
       "severity": "medium"
     },
@@ -28,7 +28,7 @@
       "check": "body_recommended_section",
       "line": null,
       "member": null,
-      "reference": "sha256:2316966e027d6a7ab8db7ece6a7cda7389a36c8ea44d2685c55523242a5813ab",
+      "reference": "sha256:4b4620d9b285b5222aeb12f2578afacde97eb6dae49b2596bb037daad980fbe2",
       "scanner": "SCHEMA",
       "severity": "medium"
     },
@@ -36,7 +36,7 @@
       "check": "author_missing",
       "line": null,
       "member": null,
-      "reference": "sha256:b6dcb0a0d459093bd6dc45036917483bcfc032af3c756bffdd75aebabaff04fa",
+      "reference": "sha256:366f280b6ffae344c2f23c02a0a6bec610fcda6547dfd6465d6edf0835160e22",
       "scanner": "SCHEMA",
       "severity": "low"
     },
@@ -44,7 +44,7 @@
       "check": "description_trigger",
       "line": null,
       "member": null,
-      "reference": "sha256:c1f98f24bc5a6c2cdd997068759cc9e8ae61617b0b8be99a770ae79a33e15a6a",
+      "reference": "sha256:acea3b5f13115c9bb2ebb013f64116fd1b86afa43a0eabef21e2b7c161a2331e",
       "scanner": "SCHEMA",
       "severity": "low"
     },
@@ -52,7 +52,7 @@
       "check": "RA1",
       "line": 92,
       "member": "SKILL.md",
-      "reference": "sha256:cf4219e6b3d016c72f723c0531deece2250516ad72a933f1acef9a259894cb73",
+      "reference": "sha256:b1cefbe729d8fc0c2fc0908e93f9aad287e3c32cd0b660024c720596930ce608",
       "scanner": "SECURITY",
       "severity": "high"
     },
@@ -60,7 +60,7 @@
       "check": "EA1",
       "line": 17,
       "member": "SKILL.md",
-      "reference": "sha256:31f6321ca78c3331bb0b3d55e8da94c00fd66f5e73bb954c13e3ec1f51de9c1c",
+      "reference": "sha256:afc045a33370c7357c9d7da54153039bf2141eb06e83e116b37d5adc7d34b0cf",
       "scanner": "SECURITY",
       "severity": "medium"
     },
@@ -68,7 +68,7 @@
       "check": "quality_correctness",
       "line": null,
       "member": null,
-      "reference": "sha256:5b677f88718b2d843c14545f07a7ef5b2915ba673b05bdbbcd7d71f12f08e74c",
+      "reference": "sha256:2838dcb5e464242b403ddcc3165f21d286235d96d276fcbc691bcf1c71da5ac6",
       "scanner": "QUALITY",
       "severity": "medium"
     },
@@ -76,7 +76,7 @@
       "check": "quality_correctness",
       "line": null,
       "member": null,
-      "reference": "sha256:5fe6843700a54bc55e643e78d8010cf62b97c692b56a2f7b5af5e8e05b26c92e",
+      "reference": "sha256:129769fa2dce45b102cfc1c941daf1e91c08aa972bd7751865302486f0c82515",
       "scanner": "QUALITY",
       "severity": "medium"
     },
@@ -84,7 +84,7 @@
       "check": "quality_discoverability",
       "line": null,
       "member": null,
-      "reference": "sha256:319524145f9db16e04bfc45c5bcf011084ae5db2ca8ea2982ef272761091bc27",
+      "reference": "sha256:a7dc5a4a3245757f829ccc71b027720ac008ac14161aa86fd07bca3d4b9368a2",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -92,7 +92,7 @@
       "check": "quality_discoverability",
       "line": null,
       "member": null,
-      "reference": "sha256:d64ee885e6a737b9b879df267a9b489bb9d6ca30058aefafc7b4b2e65c7bebf4",
+      "reference": "sha256:44366d4d3576010d267df9904fe6a03a9487d3c56ad3d7fcdc5c14bed2610e58",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -100,7 +100,7 @@
       "check": "quality_reliability",
       "line": null,
       "member": null,
-      "reference": "sha256:0f5ed3f3035bc38ad1a5b60a918f8fa256dee82db1842ac33481dd1a8209a9ff",
+      "reference": "sha256:65bf2f601f4e03855b76cbabb130e499680e3e29b6306d7fff949d465b1dfae4",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -108,7 +108,7 @@
       "check": "quality_reliability",
       "line": null,
       "member": null,
-      "reference": "sha256:147f14146736b4039e7ca2f4cefebab0a1adf66b00167f0b8be7b3dda68988c1",
+      "reference": "sha256:0e355b181bcf28ad641f5c7680b0b20a24bc7e360e6206c649afaf0f83daf67e",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -116,7 +116,7 @@
       "check": "quality_reliability",
       "line": null,
       "member": null,
-      "reference": "sha256:61d1aad4f5895477f9b69d9f54acc5ec9c7e6b79d3513e622138caa37c83307f",
+      "reference": "sha256:320f7bfede91ad0221a98d3048c7c111a7031518bdd766066b39298137714dbb",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -124,7 +124,7 @@
       "check": "CP-RELOAD",
       "line": null,
       "member": null,
-      "reference": "sha256:ea6315bd3f76dc3f0d0d04e5f4dadfdf09e41b8350055fb029955a74821a0da8",
+      "reference": "sha256:bfc3b6017fc03d6d96adb5aec84a1bf6f4ac99b97ee002dfdba0aa0049317371",
       "scanner": "HARNESS",
       "severity": "info"
     },
@@ -132,7 +132,7 @@
       "check": "HM-DESC-60",
       "line": null,
       "member": null,
-      "reference": "sha256:a9ee8e00393f5c9f017fbbaf36967c470a9a8c13729380551221ea5f5780e05f",
+      "reference": "sha256:6e02f6d68298ac7a6df061b5e1028f98dca91d94f0868d3a53ebe7f225b2960b",
       "scanner": "HARNESS",
       "severity": "info"
     },
@@ -140,7 +140,7 @@
       "check": "OC-RELOAD",
       "line": null,
       "member": null,
-      "reference": "sha256:263ad1909603c1735ce72766d157c5c12c4949d7bab706aa63ed7f5a2f1e0515",
+      "reference": "sha256:12a2d6ff67fde91efb27bbdffc3de4747980e6ef076cdccacf3b588f61ff1548",
       "scanner": "HARNESS",
       "severity": "info"
     }
@@ -195,8 +195,8 @@
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2ba0d8ed319eba361ab69545e6c84fe25010a063217929b6e143492b75fde217",
-      "id": "sha256:c2c4462f2bdabe4f807cff458e621bdb444baca4a1efa33253a15ddfd81b0c3c",
+      "digest": "sha256:919896dc77a238f1e88a9f57e4f9f2e74fdaea217917ed7f3ff3bd7d498219c7",
+      "id": "sha256:afffada610f0327519da6ed28da45d28f94fbcc68957c216504702554bb16b64",
       "locator": [],
       "member": "reports/catalog-summary.json",
       "provenance": "runtime_recorded"
@@ -205,414 +205,414 @@
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:63d18232b9ffef27f654ab74a378ddd4ee99ce9940bd1657d1e6c0c74937a727",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:c9da5c83266ef228ab8dfbbea11d280545ce540f603cadd51735d1ecd2b9e555",
       "locator": [],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:77a30d70a1bf4818c2bcd83c5b0a1c227b6a155f319db5cf3d653c0119908ece",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:8da6f5d99fa43d6ac8b38ee977722fd4543feca8bf46092a26c7a8cf38813a7d",
       "locator": [
         "results",
         0
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:02101a32551cfd5066eca99a66b4d794fe7820a56777737d15b6dc7215a64abf",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:6df3a00f7a48b5cb72dc73335806f5313e4beaa729ed26f22c0b06c8a25db20c",
       "locator": [
         "results",
         1
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:21302598db29f7ceaceeb19110dc5f082562b057b1b9f347edd86ee776e8364d",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:735c837b81d0ef6d3422ee92d585ec4a0d071e6b86a799ec4fac806f2af907ff",
       "locator": [
         "results",
         2
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:cf7cfea8e30a4937b6399d796d994a8f18d5ba9c91cb1cab65ee4d7985e88a30",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:b4aec3b43d48344ddcba589b55483d8a8e0d14f3a2da0538f7c1272fb8b5da54",
       "locator": [
         "results",
         3
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:1285509fef74c1ad027c3b4db159b47174f83bfe3f2d7e57023218657b53e808",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:18abd329ceb9b16533fc5325a471dbfd8440bc58dd8e2e094fbbd81480b25f9e",
       "locator": [
         "results",
         4
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:23f83de9616db691c1362126b1cdb704bc1d69abdf7f0fbdb16d4e84b05d9c84",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:c309356602687cf90058874ca530907b8c8312a99fc0528c971885e6b4cd0d05",
       "locator": [
         "results",
         5
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:f1c09da98a30443ae5dbfeda79b27911eac78164ba4b3643c6849317d81d6c07",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:a0a1cb34f9e4a8374478c1a8d50207e9dcdcc3e9ab666b018ffe6cc971fe3cf0",
       "locator": [
         "results",
         6
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:d63c01fae445282b3eb05ca8653e866a9c7f396a18ba3944218179ca32b7c0a6",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:3e683c836b57617ef502db8365b99f12052adb7bb187394b00ce121aa81c0fb4",
       "locator": [
         "results",
         7
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:0a318713e7b1f4d71a2c32283cfd6a5d87391e4ebee46299b6bb33cfe489eda7",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:b0fbdd192e459f6a98a9482b300c79db695d7a3083cffdd4b617a68d3a02b518",
       "locator": [
         "results",
         8
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:530de1f29a608478c77174a8e697342bea54b92f76b95d639fb64eee773217e9",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:ebd502e6233b5269118e4024ad74410a54bcbad08d60c0761e899df3cd0d29ca",
       "locator": [
         "results",
         9
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:a5dae1c7ed03e0d9853f51dd137f25aa5f42e69f77d62bcb6b1befcb3c22d207",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:a7a4e6bb161094735490ee965dabe41a633e00fb207d2d4d153fa3054949037e",
       "locator": [
         "results",
         10
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:6b556392df20f8bccfdab6c5e0bb7046eedb23b0018b72d5efa3f0f0ac687699",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:1a032cf27b7452fb450dc1a5d8a40d61fc1dc9e9e07a220c2439e9c2f0c914c8",
       "locator": [
         "results",
         11
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:4605f73c103e9407d6b2a12bd05bd96976b806db613e3e1cbeb4791b856bff66",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:e9b5316d10e4e9c7c5c11dd13471711205f6de8c311ad991ebca95ff3b15a467",
       "locator": [
         "results",
         0,
         "findings",
         0
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:2316966e027d6a7ab8db7ece6a7cda7389a36c8ea44d2685c55523242a5813ab",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:4b4620d9b285b5222aeb12f2578afacde97eb6dae49b2596bb037daad980fbe2",
       "locator": [
         "results",
         0,
         "findings",
         1
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:b6dcb0a0d459093bd6dc45036917483bcfc032af3c756bffdd75aebabaff04fa",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:366f280b6ffae344c2f23c02a0a6bec610fcda6547dfd6465d6edf0835160e22",
       "locator": [
         "results",
         0,
         "findings",
         2
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:c1f98f24bc5a6c2cdd997068759cc9e8ae61617b0b8be99a770ae79a33e15a6a",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:acea3b5f13115c9bb2ebb013f64116fd1b86afa43a0eabef21e2b7c161a2331e",
       "locator": [
         "results",
         0,
         "findings",
         3
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:cf4219e6b3d016c72f723c0531deece2250516ad72a933f1acef9a259894cb73",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:b1cefbe729d8fc0c2fc0908e93f9aad287e3c32cd0b660024c720596930ce608",
       "locator": [
         "results",
         2,
         "findings",
         0
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:31f6321ca78c3331bb0b3d55e8da94c00fd66f5e73bb954c13e3ec1f51de9c1c",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:afc045a33370c7357c9d7da54153039bf2141eb06e83e116b37d5adc7d34b0cf",
       "locator": [
         "results",
         2,
         "findings",
         1
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:5b677f88718b2d843c14545f07a7ef5b2915ba673b05bdbbcd7d71f12f08e74c",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:2838dcb5e464242b403ddcc3165f21d286235d96d276fcbc691bcf1c71da5ac6",
       "locator": [
         "results",
         9,
         "findings",
         0
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:5fe6843700a54bc55e643e78d8010cf62b97c692b56a2f7b5af5e8e05b26c92e",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:129769fa2dce45b102cfc1c941daf1e91c08aa972bd7751865302486f0c82515",
       "locator": [
         "results",
         9,
         "findings",
         1
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:319524145f9db16e04bfc45c5bcf011084ae5db2ca8ea2982ef272761091bc27",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:a7dc5a4a3245757f829ccc71b027720ac008ac14161aa86fd07bca3d4b9368a2",
       "locator": [
         "results",
         9,
         "findings",
         2
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:d64ee885e6a737b9b879df267a9b489bb9d6ca30058aefafc7b4b2e65c7bebf4",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:44366d4d3576010d267df9904fe6a03a9487d3c56ad3d7fcdc5c14bed2610e58",
       "locator": [
         "results",
         9,
         "findings",
         3
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:0f5ed3f3035bc38ad1a5b60a918f8fa256dee82db1842ac33481dd1a8209a9ff",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:65bf2f601f4e03855b76cbabb130e499680e3e29b6306d7fff949d465b1dfae4",
       "locator": [
         "results",
         9,
         "findings",
         4
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:147f14146736b4039e7ca2f4cefebab0a1adf66b00167f0b8be7b3dda68988c1",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:0e355b181bcf28ad641f5c7680b0b20a24bc7e360e6206c649afaf0f83daf67e",
       "locator": [
         "results",
         9,
         "findings",
         5
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:61d1aad4f5895477f9b69d9f54acc5ec9c7e6b79d3513e622138caa37c83307f",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:320f7bfede91ad0221a98d3048c7c111a7031518bdd766066b39298137714dbb",
       "locator": [
         "results",
         9,
         "findings",
         6
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:ea6315bd3f76dc3f0d0d04e5f4dadfdf09e41b8350055fb029955a74821a0da8",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:bfc3b6017fc03d6d96adb5aec84a1bf6f4ac99b97ee002dfdba0aa0049317371",
       "locator": [
         "results",
         11,
         "findings",
         0
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:a9ee8e00393f5c9f017fbbaf36967c470a9a8c13729380551221ea5f5780e05f",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:6e02f6d68298ac7a6df061b5e1028f98dca91d94f0868d3a53ebe7f225b2960b",
       "locator": [
         "results",
         11,
         "findings",
         1
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:a86783744ba133c63473b93d93623c8232554cf3703078ddfd182a5a6e6a6d75",
-      "id": "sha256:263ad1909603c1735ce72766d157c5c12c4949d7bab706aa63ed7f5a2f1e0515",
+      "digest": "sha256:a0ba9f6a6df17622442d35a12bd722fd3209d33b47a7a23fcb8defa5c2bbc51a",
+      "id": "sha256:12a2d6ff67fde91efb27bbdffc3de4747980e6ef076cdccacf3b588f61ff1548",
       "locator": [
         "results",
         11,
         "findings",
         2
       ],
-      "member": "reports/agent-safety/skillevaluator-output-20261203004329.json",
+      "member": "reports/agent-safety/skillevaluator-output-20261203013904.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:b63c20dec199f9f6d972dc92ea0aadeee28efef46b3f9099258eb47f3f7fde42",
-      "id": "sha256:e131442a47d4c7e410555059099a372f9f2355823369d84156bf1a3649b54c20",
+      "digest": "sha256:a39e126a50929ac1e6a30d541e86485d1a41ba2411d7102debb3659373a97da0",
+      "id": "sha256:efab0f9b833847bd24f76a3053068746708f1f0d690f27bb5d034d49e5af42b5",
       "locator": [],
       "member": "versions.json",
       "provenance": "runtime_recorded"
@@ -623,14 +623,14 @@
     "adapter_patch": "sha256:6873c37c0ca482b2222e2774700b6982302e74fccfb805192bd54b0447e860a9",
     "evaluator_revision": "f7fcd35d79d0506fadbd79f2b3ff384c98bd10f3",
     "semgrep_lock": "sha256:401d18c1cc679c04f48b85af731ba0f241f3a998f6bbec2b64214f5dec2d0cb2",
-    "skillspector_lock": "sha256:dce3490ca4850bfc44169abd5a5b93d3ee0d62e3bc9b95eb7d8fab9da25f7f80",
-    "skillspector_revision": "c323ad4c43e3c8f2de051572cc25b2711d11e648",
+    "skillspector_lock": "sha256:854a854a40fc8954c0d77b55b40eda3f10aed73144c2d0959671d8cae3f26d7e",
+    "skillspector_revision": "d695bf06922eabf07ba2c4bc0c91d4af932c512a",
     "versions": {
       "bandit": "1.9.4",
       "gitleaks": "8.30.1",
       "pip-audit": "2.10.1",
       "semgrep": "1.187.0",
-      "skillspector": "2.13.7"
+      "skillspector": "2.13.8"
     }
   },
   "scans": [
@@ -638,7 +638,7 @@
       "blocking": true,
       "passed": false,
       "references": [
-        "sha256:63d18232b9ffef27f654ab74a378ddd4ee99ce9940bd1657d1e6c0c74937a727"
+        "sha256:c9da5c83266ef228ab8dfbbea11d280545ce540f603cadd51735d1ecd2b9e555"
       ],
       "scanner": "catalog-total",
       "severity_counts": {
@@ -653,7 +653,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:77a30d70a1bf4818c2bcd83c5b0a1c227b6a155f319db5cf3d653c0119908ece"
+        "sha256:8da6f5d99fa43d6ac8b38ee977722fd4543feca8bf46092a26c7a8cf38813a7d"
       ],
       "scanner": "SCHEMA",
       "severity_counts": {
@@ -668,7 +668,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:02101a32551cfd5066eca99a66b4d794fe7820a56777737d15b6dc7215a64abf"
+        "sha256:6df3a00f7a48b5cb72dc73335806f5313e4beaa729ed26f22c0b06c8a25db20c"
       ],
       "scanner": "VERSION",
       "severity_counts": {
@@ -683,7 +683,7 @@
       "blocking": true,
       "passed": false,
       "references": [
-        "sha256:21302598db29f7ceaceeb19110dc5f082562b057b1b9f347edd86ee776e8364d"
+        "sha256:735c837b81d0ef6d3422ee92d585ec4a0d071e6b86a799ec4fac806f2af907ff"
       ],
       "scanner": "SECURITY",
       "severity_counts": {
@@ -698,7 +698,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:cf7cfea8e30a4937b6399d796d994a8f18d5ba9c91cb1cab65ee4d7985e88a30"
+        "sha256:b4aec3b43d48344ddcba589b55483d8a8e0d14f3a2da0538f7c1272fb8b5da54"
       ],
       "scanner": "PII",
       "severity_counts": {
@@ -713,7 +713,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:1285509fef74c1ad027c3b4db159b47174f83bfe3f2d7e57023218657b53e808"
+        "sha256:18abd329ceb9b16533fc5325a471dbfd8440bc58dd8e2e094fbbd81480b25f9e"
       ],
       "scanner": "LICENSE",
       "severity_counts": {
@@ -728,7 +728,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:23f83de9616db691c1362126b1cdb704bc1d69abdf7f0fbdb16d4e84b05d9c84"
+        "sha256:c309356602687cf90058874ca530907b8c8312a99fc0528c971885e6b4cd0d05"
       ],
       "scanner": "CODE_RISK",
       "severity_counts": {
@@ -743,7 +743,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:f1c09da98a30443ae5dbfeda79b27911eac78164ba4b3643c6849317d81d6c07"
+        "sha256:a0a1cb34f9e4a8374478c1a8d50207e9dcdcc3e9ab666b018ffe6cc971fe3cf0"
       ],
       "scanner": "SECRETS",
       "severity_counts": {
@@ -758,7 +758,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:d63c01fae445282b3eb05ca8653e866a9c7f396a18ba3944218179ca32b7c0a6"
+        "sha256:3e683c836b57617ef502db8365b99f12052adb7bb187394b00ce121aa81c0fb4"
       ],
       "scanner": "HYGIENE",
       "severity_counts": {
@@ -773,7 +773,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:0a318713e7b1f4d71a2c32283cfd6a5d87391e4ebee46299b6bb33cfe489eda7"
+        "sha256:b0fbdd192e459f6a98a9482b300c79db695d7a3083cffdd4b617a68d3a02b518"
       ],
       "scanner": "UNICODE",
       "severity_counts": {
@@ -788,7 +788,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:530de1f29a608478c77174a8e697342bea54b92f76b95d639fb64eee773217e9"
+        "sha256:ebd502e6233b5269118e4024ad74410a54bcbad08d60c0761e899df3cd0d29ca"
       ],
       "scanner": "QUALITY",
       "severity_counts": {
@@ -803,7 +803,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:a5dae1c7ed03e0d9853f51dd137f25aa5f42e69f77d62bcb6b1befcb3c22d207"
+        "sha256:a7a4e6bb161094735490ee965dabe41a633e00fb207d2d4d153fa3054949037e"
       ],
       "scanner": "SCRIPT_LINT",
       "severity_counts": {
@@ -818,7 +818,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:6b556392df20f8bccfdab6c5e0bb7046eedb23b0018b72d5efa3f0f0ac687699"
+        "sha256:1a032cf27b7452fb450dc1a5d8a40d61fc1dc9e9e07a220c2439e9c2f0c914c8"
       ],
       "scanner": "HARNESS",
       "severity_counts": {
@@ -847,7 +847,7 @@
     "lineage": null,
     "owner": "local",
     "repository": "thetechgy/agent-engineering-baseline",
-    "revision": "8218745ff340dd56cdbd01831ab554e354995736",
+    "revision": "9f2bfe802ef9e0b7338508257c93d6992622ea06",
     "skill_id": "agent-safety",
     "source_path": ".apm/skills/agent-safety"
   }
