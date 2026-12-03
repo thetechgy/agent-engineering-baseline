@@ -229,7 +229,7 @@ def main():
     scored = score_comparison(args.baseline_python)
     sys.addaudithook(restrict_network)
     result = {'schema': 1, 'versions': versions, 'source_tree_digest': RELEASE_CANDIDATE['source_tree_digest'],
-              'release_lock_sha256': static_evaluator.LOCK, 'producer_profile': PRODUCER_PROFILE,
+              'release_lock_sha256': RELEASE_CANDIDATE['lock_sha256'], 'producer_profile': PRODUCER_PROFILE,
               'inference': False, 'history_eligible': False, 'agent_dispatch': agent_dispatch(output.parent),
               'verifier': verifier_requests(), 'scoring': scored}
     with output.open('x') as stream:
