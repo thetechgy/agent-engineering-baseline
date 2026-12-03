@@ -1,7 +1,5 @@
 """Successor admission for the released Pester benchmark verifier."""
 
-PURPOSE = 'benchmark-1730-admission'
-PROFILE = 'pester-pilot-v6'
 SOURCE = (
     '.github/scripts/pester_benchmark_admission.py',
     '.github/scripts/pester_static_templates.py',

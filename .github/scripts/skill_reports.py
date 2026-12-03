@@ -39,6 +39,8 @@ METRICS = {
     "Discoverability": ("dimensions_with_skill", "discoverability", "score"),
 }
 MODES = {"standard": POLICY["standard_attempts"], "confirmation": 3}
+PESTER_ADMISSION_PROFILE = "pester-pilot-v6"
+PESTER_ADMISSION_PURPOSE = "benchmark-1730-admission"
 PATCH = ".github/patches/skillevaluator-v0.3.0-pin-codex.patch"
 RETAINED_GH_REVISION = "63837fb778d6a39f02be0ce76ff89f2bc8d74bdc"
 GH_TASK_BUILD = {
