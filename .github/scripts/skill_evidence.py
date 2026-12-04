@@ -3707,7 +3707,11 @@ def source_successor_paths(workspace):
         NATIVE_1720_SOURCE_SUCCESSORS, PODMAN_COMPARISON_SOURCE_SUCCESSORS,
         *(f'.github/evals/source-v{version}.json' for version in range(53, current_source(workspace) + 1)),
     )
-PESTER_BENCHMARK_PROFILES = {'benchmark-1720': 'pester-pilot-v4', 'benchmark-1730': 'pester-pilot-v5'}
+PESTER_BENCHMARK_PROFILES = {
+    'benchmark-1720': 'pester-pilot-v4',
+    'benchmark-1730': 'pester-pilot-v5',
+    reports.PESTER_ADMISSION_PURPOSE: reports.PESTER_ADMISSION_PROFILE,
+}
 CUSTOM_OUTCOMES = ('passed', 'failed', 'invalid', 'unsupported', 'timeout',
                    'infrastructure_error', 'interrupted', 'unknown')
 CUSTOM_MEASURED = ('passed', 'failed')
@@ -4022,10 +4026,16 @@ def custom_contract(name, workspace=ROOT, *, profile_id=None, purpose=None):
     else:
         if profile_id not in registry['profiles']:
             registry = custom_registry(workspace)
-        if profile_id == PESTER_BENCHMARK_PROFILES['benchmark-1730']:
+        if profile_id in ('pester-pilot-v5', reports.PESTER_ADMISSION_PROFILE):
             previous = registry['profiles'].get(PESTER_BENCHMARK_PROFILES['benchmark-1720'])
             require(previous is not None and profile_id not in registry['profiles'], 'Invalid Pester benchmark successor')
             registered = dict(previous, id=profile_id, runtime=dict(previous['runtime'], codex='0.173.0'))
+            if profile_id == reports.PESTER_ADMISSION_PROFILE:
+                registered.update(
+                    grader_digest='sha256:9ed668befa210197a694d0e6031179aee9338cf4b9debe35fa1bca3d311a6552',
+                    fixture_digest='sha256:bc72263c97efe7480af3cd8e625c24c96a4384372ffbe4d6a0fd4986f871d549',
+                    runtime_digest='sha256:24d33a6da052a4fb2fdb830272bc3a5ad76b9d51a6527c43355c158a44b2e0bc',
+                )
         else:
             require(profile_id in registry['profiles'], 'Unknown custom metric namespace or profile')
             registered = registry['profiles'][profile_id]
@@ -4059,9 +4069,15 @@ def custom_source_manifest(workspace, name, *, purpose=None, bound=False):
         values.append({'member': 'producer/native-build-1720-v1.json', 'digest': digest_bytes(read_bytes(NATIVE_BUILD))})
         values = [{**row, 'digest': digest_bytes(pester_staging_bytes(
                        workspace / '.github/evals' / name / row['member'], purpose))}
-                  if row['member'] in ('evals/grader.py', 'support/Runner.ps1', 'support/install-runtime.py')
+                  if row['member'] in ('evals/grader.py', 'support/Runner.ps1', 'support/install-runtime.py',
+                                       'support/EXECUTION-PROFILE.md')
                   or row['member'].endswith('/input/README.md') else row for row in values]
     values.append({'member': 'producer/' + helper, 'digest': digest_bytes(read_bytes(workspace / '.github/scripts' / helper))})
+    if purpose == reports.PESTER_ADMISSION_PURPOSE:
+        from pester_benchmark_admission import SOURCE
+
+        values.extend({'member': 'producer/' + Path(member).name,
+                       'digest': digest_bytes(read_bytes(workspace / member))} for member in SOURCE)
     if purpose in ('cli_pilot', 'cli_pilot_control', 'cli_pilot_probe', 'cli_pilot_replay', 'skill_effectiveness', 'skill_effectiveness_probe', 'skill_effectiveness_control'):
         from codex_pilot_contract import pilot_inputs
         values.extend(pilot_inputs(workspace))
@@ -4141,7 +4157,11 @@ def pester_staging_bytes(path, purpose):
         from benchmark_native import NATIVE_BUILD
         from pester_evaluations import current_runtime
 
-        return current_runtime(path.name, raw, read_json(NATIVE_BUILD)['powershell'])
+        raw = current_runtime(path.name, raw, read_json(NATIVE_BUILD)['powershell'])
+    if purpose == reports.PESTER_ADMISSION_PURPOSE:
+        from pester_benchmark_admission import staged_bytes
+
+        raw = staged_bytes(path.name, raw)
     return raw
 
 
@@ -4373,10 +4393,10 @@ def custom_capture(workspace, name, bundle, task_rows, *, purpose, attempts, age
     else:
         producer = profiles.by_version(version('skillevaluator'))
     if producer_versions is not None:
-        from benchmark_native import PESTER_CAPTURE_PURPOSES, native_versions
+        from benchmark_native import native_versions, pester_capture_purpose
 
         require(name == 'powershell-pester-6'
-                and purpose == PESTER_CAPTURE_PURPOSES.get(producer_versions.get('producer_profile'))
+                and purpose == pester_capture_purpose(producer_versions.get('producer_profile'), profile['id'])
                 and producer_versions == native_versions(owner=producer_versions['producer_profile']),
                 'Invalid released diagnostic capture owner')
         producer = profiles.runtime(producer_versions, owning=True)
@@ -4575,6 +4595,11 @@ def validate_custom_capture(capture, name, workspace, *, captured_state=None, re
         else:
             helper = 'pester_evaluations.py' if name == 'powershell-pester-6' else 'gh_evaluations.py'
             track('.github/scripts/' + helper)
+        if purpose == reports.PESTER_ADMISSION_PURPOSE:
+            from pester_benchmark_admission import SOURCE
+
+            for member in SOURCE:
+                track(member)
     approved_inputs = custom_source_manifest(workspace, name, purpose=purpose, bound=bound)
     if not bound and capture['contract_digest'] != contract:
         for retained_id, digests in retained_capture_inputs(name, purpose):
@@ -4595,16 +4620,17 @@ def validate_custom_capture(capture, name, workspace, *, captured_state=None, re
     require(capture['authored_digest'] == profile['dataset_digest'] == custom_authored_digest(workspace, name, profile),
             'Authored dataset drift')
     producer = profiles.by_revision(capture['evaluator_revision'])
-    from benchmark_native import DIAGNOSTIC_BACKEND, LOOPBACK_VERIFIER, NATIVE_OWNERS, PESTER_CAPTURE_PURPOSES, native_versions
+    from benchmark_native import (DIAGNOSTIC_BACKEND, LOOPBACK_VERIFIER, NATIVE_OWNERS, PESTER_CAPTURE_PURPOSES,
+                                  native_versions, pester_capture_purpose)
 
     recorded = capture.get('producer')
     recorded_owner = recorded.get('producer_profile') if type(recorded) is dict else None
     if capture['purpose'] in PESTER_BENCHMARK_PROFILES or recorded_owner in PESTER_CAPTURE_PURPOSES:
-        require(capture['purpose'] == PESTER_CAPTURE_PURPOSES.get(recorded_owner),
+        require(capture['purpose'] == pester_capture_purpose(recorded_owner, profile['id']),
                 'Released diagnostic capture purpose mismatch')
     released_diagnostic = type(recorded_owner) is str and recorded_owner in NATIVE_OWNERS
     if released_diagnostic:
-        expected_purpose = PESTER_CAPTURE_PURPOSES.get(recorded_owner, 'benchmark')
+        expected_purpose = pester_capture_purpose(recorded_owner, profile['id']) or 'benchmark'
         require(name == 'powershell-pester-6' and capture['purpose'] == expected_purpose
                 and capture['producer'] == native_versions(owner=recorded_owner) and capture['attempts'] == reports.MODES['confirmation'],
                 'Invalid released diagnostic capture')
@@ -4740,7 +4766,8 @@ def validate_custom_capture(capture, name, workspace, *, captured_state=None, re
             expected_input = {'environment/input/' + p.relative_to(fixture_root / 'input').as_posix(): digest_bytes(pester_staging_bytes(p, capture['purpose']))
                               for p in safe_tree(fixture_root / 'input')}
             if task['source_case_id'] != 'pester-005':
-                expected_input['environment/input/EXECUTION-PROFILE.md'] = digest_bytes(read_bytes(overlay / 'support/EXECUTION-PROFILE.md'))
+                expected_input['environment/input/EXECUTION-PROFILE.md'] = digest_bytes(pester_staging_bytes(
+                    overlay / 'support/EXECUTION-PROFILE.md', capture['purpose']))
                 if capture['purpose'] in ('skill_effectiveness', 'skill_effectiveness_probe', 'skill_effectiveness_control'):
                     from codex_pilot_effectiveness import execution_profile_bytes
                     expected_input['environment/input/EXECUTION-PROFILE.md'] = digest_bytes(execution_profile_bytes(workspace))
@@ -5327,9 +5354,9 @@ def validate_custom_evidence(data, *, public=False, _observed_at=None):
     if released_profile is not None or profile['id'] in PESTER_BENCHMARK_PROFILES.values():
         require(released_profile == profile['id'], 'Released diagnostic evidence profile mismatch')
     if released_profile:
-        from benchmark_native import PESTER_CAPTURE_PURPOSES
+        from benchmark_native import pester_capture_purpose
 
-        require(PESTER_CAPTURE_PURPOSES.get(data['policy'].get('producer_profile')) == custom['purpose'],
+        require(pester_capture_purpose(data['policy'].get('producer_profile'), profile['id']) == custom['purpose'],
                 'Released diagnostic evidence producer mismatch')
         require(custom['agent_version'] in (None, profile['runtime']['codex']), 'Agent version drift')
     pilot_profile = 'campaign' not in profile and profile_family(profile) in ('pester-cli-pilot-v1', 'pester-cli-pilot-external-v2', 'pester-cli-pilot-external-v3', 'pester-cli-pilot-external-v4', 'pester-cli-pilot-retained-v2', 'pester-cli-pilot-retained-v3', 'pester-cli-pilot-retained-v4', 'pester-cli-pilot-retained-v5', 'pester-cli-pilot-retained-v6', 'pester-effectiveness-v1', 'pester-effectiveness-v2', 'pester-effectiveness-v3', 'pester-effectiveness-v4', 'pester-effectiveness-v5', 'pester-effectiveness-v6')

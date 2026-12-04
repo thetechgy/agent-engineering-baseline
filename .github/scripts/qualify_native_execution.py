@@ -27,9 +27,14 @@ from skill_reports import MODES, POLICY, benchmark_artifacts, read_json, require
 
 
 CASES = {"podman": "1", "gh": "gh-001"}
-PESTER_SOLUTIONS = {"pester-001": "classic.Tests.ps1", "pester-002": "classic.Tests.ps1",
-                    "pester-003": "external.Tests.ps1", "pester-004": "discovery.Tests.ps1",
-                    "pester-005": "good.json"}
+PESTER_ADMISSION_CONTROLS = native.ROOT / ".github/tests/fixtures/pester-benchmark-admission"
+PESTER_SOLUTIONS = {
+    "pester-001": PESTER_ADMISSION_CONTROLS / "pester-001.Tests.ps1",
+    "pester-002": PESTER_ADMISSION_CONTROLS / "pester-002.Tests.ps1",
+    "pester-003": PESTER_ADMISSION_CONTROLS / "pester-003.Tests.ps1",
+    "pester-004": native.ROOT / pester.OVERLAY / "support/qualification/pester-004/discovery.Tests.ps1",
+    "pester-005": native.ROOT / pester.OVERLAY / "support/qualification/pester-005/good.json",
+}
 SENTINEL = "native-launcher-test-not-a-provider-credential"
 
 
@@ -148,10 +153,9 @@ def controls(root, name):
     for arm, present in (("with", True), ("without", False)):
         job = f"{name}-codex-{arm}"
         if name == pester.NAME:
-            support = native.ROOT / pester.OVERLAY / "support"
-            for case, filename in PESTER_SOLUTIONS.items():
-                submitted = (support / "qualification" / case / filename).read_text()
-                destination = ("summary.json" if filename.endswith(".json") else "Subject.Tests.ps1")
+            for case, solution in PESTER_SOLUTIONS.items():
+                submitted = solution.read_text()
+                destination = "summary.json" if solution.suffix == ".json" else "Subject.Tests.ps1"
                 payload = ["printf %s " + shlex.quote(submitted) + " > output/" + destination]
                 write_json(root / (job + "-" + case + ".json"), {"scenario": "benchmark-priced", "commands": payload})
             fixtures[job] = root

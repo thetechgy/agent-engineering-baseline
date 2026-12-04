@@ -39,6 +39,8 @@ METRICS = {
     "Discoverability": ("dimensions_with_skill", "discoverability", "score"),
 }
 MODES = {"standard": POLICY["standard_attempts"], "confirmation": 3}
+PESTER_ADMISSION_PROFILE = "pester-pilot-v6"
+PESTER_ADMISSION_PURPOSE = "benchmark-1730-admission"
 PATCH = ".github/patches/skillevaluator-v0.3.0-pin-codex.patch"
 RETAINED_GH_REVISION = "63837fb778d6a39f02be0ce76ff89f2bc8d74bdc"
 GH_TASK_BUILD = {
@@ -729,9 +731,12 @@ def capture_benchmark_custom(workspace, root, name):
         return
     tasks = run / '_harbor-tasks/codex'
     if not tasks.exists(): return
-    from benchmark_native import PESTER_CAPTURE_PURPOSES
-    purpose = (PESTER_CAPTURE_PURPOSES.get(producer.get('producer_profile'), 'benchmark')
-               if name == 'powershell-pester-6' and producer is not None else 'benchmark')
+    from benchmark_native import pester_capture_purpose
+    purpose = 'benchmark'
+    if producer is not None:
+        prepared = read_json(root / 'native-preparation.json')
+        purpose = pester_capture_purpose(producer['producer_profile'], prepared['dataset_profile'])
+        require(purpose is not None, 'Unknown released Pester producer')
     rows = []
     for arm, directory in (('with_skill', 'with'), ('without_skill', 'without')):
         task_root = evidence.safe_path(tasks / directory, directory=True)
