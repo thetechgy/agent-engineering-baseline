@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 
+import evaluation_archive
 import qualify_static_evaluator as qualification
 import skill_evidence as evidence
 import static_evaluator
@@ -81,10 +82,24 @@ def authored_input(scripts, output, runner):
         shutil.copytree(staged, output)
 
 
+def stage_report_history(tooling, revision, env):
+    # Give the copied tools a self-contained object store for archived registry reads.
+    archive_revision = evaluation_archive.archive_index(tooling)['revision']
+    qualification.run(['git', 'init', '--quiet', '--template='], env, cwd=tooling,
+                      diagnostic='Could not initialize the reporting object store')
+    qualification.run(['git', '-c', 'protocol.allow=never', '-c', 'protocol.file.allow=always',
+                       '-c', 'maintenance.auto=false', 'fetch', '--quiet', '--no-tags', '--no-write-fetch-head',
+                       '--depth=1', str(ROOT), revision, archive_revision], env, cwd=tooling,
+                      diagnostic='Could not stage the pinned reporting revisions from local Git history')
+    qualification.run(['git', 'update-ref', '--no-deref', 'HEAD', revision], env, cwd=tooling,
+                      diagnostic='Could not bind reporting tools to the source revision')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
-    commands.add_parser('tools')
+    tools = commands.add_parser('tools')
+    tools.add_argument('--with-history', action='store_true', help='Include pinned Git objects for behavioral reports')
     commands.add_parser('versions').add_argument('--tools', required=True, type=Path)
     commands.add_parser('authored-input').add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
@@ -95,9 +110,16 @@ def main():
     evidence.require(not runner.is_relative_to(ROOT), 'Static tooling must be outside the checkout')
     if args.command == 'tools':
         env = os.environ.copy()
-        scripts = qualification.reporting_tools(runner, env)
+        revision = 'HEAD'
+        if args.with_history:
+            env = evidence.offline_git_environment()
+            revision = evidence.git_revision(ROOT)
+            evidence.revision(revision)
+        scripts = qualification.reporting_tools(runner, env, revision)
         qualification.run(['git', 'apply', HISTORY_PATCH], env, cwd=scripts.parents[1],
                           diagnostic='Could not install static history compatibility')
+        if args.with_history:
+            stage_report_history(scripts.parents[1], revision, env)
         print(scripts)
     else:
         authored_input(runner / 'reporting-tools/.github/scripts', args.output, runner)
