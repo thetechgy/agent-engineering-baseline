@@ -411,9 +411,22 @@ class PagesTests(unittest.TestCase):
         source = bundle(self.root / 'confirmation-source', [record])
         api = FixtureAPI(record['source']['revision'], 'f' * 40, source)
         api.run.update(workflow_id=200, path=pages.WORKFLOWS['benchmark'], event='workflow_dispatch')
-        api.jobs = [api.job('evaluate', evaluation)]
+        standard_metrics = 'Summarize native results and prepare standard metrics'
+        diagnostic = 'Capture custom-only Pester diagnostic evidence'
+        api.jobs = [api.job('evaluate', evaluation + [diagnostic])]
+        steps = {step['name']: step for step in api.jobs[0]['steps']}
+        steps[standard_metrics]['conclusion'] = 'skipped'
         api.artifacts[0]['name'] = 'skill-public-benchmark-powershell-pester-6-confirmation-20-1'
-        pages.acquire(api, api.run, api.jobs, 'benchmark', self.site, self.state, ROOT, self.root / 'download-confirmation')
+        api.run['conclusion'] = 'failure'
+        with self.assertRaisesRegex(ValueError, 'Only completed successful main'):
+            pages.authenticate(api, 20, 1, ROOT, self.revision)
+        api.run['conclusion'] = 'success'
+        kind, run, jobs = pages.authenticate(api, 20, 1, ROOT, self.revision)
+        steps[diagnostic]['conclusion'] = 'skipped'
+        with self.assertRaisesRegex(ValueError, diagnostic):
+            pages.acquire(api, run, jobs, kind, self.site, self.state, ROOT, self.root / 'invalid-confirmation')
+        steps[diagnostic]['conclusion'] = 'success'
+        pages.acquire(api, run, jobs, kind, self.site, self.state, ROOT, self.root / 'download-confirmation')
         self.save()
         self.assertIn('standard--podman', self.state['slots'])
         self.assertIn('confirmation--powershell-pester-6', self.state['slots'])

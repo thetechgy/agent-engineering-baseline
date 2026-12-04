@@ -2557,8 +2557,9 @@ The publication tree under `gh-pages:benchmarks/` retains:
   slots. Pester oracle qualification uploads only its existing inventory/public-report
   projection after qualification and checkout integrity succeed. Its retained 52-trial
   fixture contains no standard headline metrics and explicitly incomplete coverage.
-  Oracle outcomes qualify the harness; confirmation runs remain diagnostic. Neither
-  enters qualified performance history or enables custom-metric comparisons.
+  Oracle outcomes qualify the harness. Pester confirmation requires a successful
+  diagnostic capture and a validated public artifact from the exact producer
+  attempt. Both slots represent diagnostic evidence outside performance history.
 - `report/publication.json`: versioned slot provenance and hashes of every retained
   public member; `report/analysis.json`: saved consolidated analysis; `index.html`:
   the existing consolidated renderer with explicit public Pages context. Manifest
