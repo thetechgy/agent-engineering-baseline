@@ -1399,7 +1399,7 @@ def native_diagnostic_profile(revision, patch, producer=None):
         return None
     from benchmark_native import native_owner, native_profile
 
-    owner = native_owner(revision, patch, producer=producer)
+    owner = native_owner(revision, patch, producer=producer, suite='powershell-pester-6')
     return native_profile(owner=owner) if owner else None
 
 
@@ -2715,6 +2715,11 @@ def _normalize_behavioral_v1(root, name, selected=None, workspace=ROOT, *, nativ
             if 'gh_upstream_revision' in prepared:
                 revision(gh_revision)
                 fields += ('gh_upstream_revision',)
+        expected = released_policy(name, owner=owner, gh_revision=gh_revision)
+        if 'instruction_sha256' in expected:
+            fields += ('instruction_sha256',)
+            require(prepared.get('instruction_sha256') == expected['instruction_sha256'],
+                    'Released Podman instruction digest differs from its profile')
         closed(prepared, fields)
         mode = prepared['mode']
         require(type(prepared['schema_version']) is int and prepared['schema_version'] == 1
@@ -2722,7 +2727,6 @@ def _normalize_behavioral_v1(root, name, selected=None, workspace=ROOT, *, nativ
                 and prepared['producer_profile'] == owner, 'Released preparation differs from the report')
         revision(prepared['revision'])
         sha('sha256:' + prepared['dataset_sha256'])
-        expected = released_policy(name, owner=owner, gh_revision=gh_revision)
         require(prepared['backend'] == expected['environment'] and prepared['dataset_profile'] == expected['dataset_profile'],
                 'Released preparation policy differs from the report')
         require((name == 'gh' and isinstance(prepared['gh_manifest'], str)
