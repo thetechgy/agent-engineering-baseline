@@ -1,5 +1,6 @@
 """Stage Podman benchmark cases through the released evaluator projector."""
 
+import hashlib
 from pathlib import Path
 import re
 import shutil
@@ -12,6 +13,10 @@ CODEX_ROOT = "/opt/reviewed/codex"
 CODEX_PROFILE = Path(__file__).resolve().parents[1] / "evals/codex-execution-1730.json"
 RETAINED_CODEX_PROFILE = CODEX_PROFILE.with_name("codex-execution-1710.json")
 SMOKE_CASE = "1"
+DIRECT_EVIDENCE_POLICY = ".github/evals/podman-direct-evidence-v1.json"
+DIRECT_EVIDENCE_PRODUCER = "skillevaluator-1.4.0-podman-direct-evidence-v1"
+DIRECT_EVIDENCE_DATASET = "podman-authored-direct-evidence-v1"
+DIRECT_EVIDENCE_SHA256 = "30a9d006f8a351b289b1d975393259e5e20ad92a10b1465e2b16b7b269fb19b2"
 DIRECT_EVIDENCE_INSTRUCTIONS = (
     "\n## Benchmark execution evidence\n\n"
     "Run each host or repository inspection as its own direct `exec_command` tool call "
@@ -22,8 +27,14 @@ DIRECT_EVIDENCE_INSTRUCTIONS = (
 )
 
 
-def stage_tasks(skill: Path, work: Path, *, cases: tuple[str, ...], with_skill: bool,
-                direct_evidence: bool = False) -> tuple[Path, ...]:
+def direct_evidence_bytes():
+    guidance = DIRECT_EVIDENCE_INSTRUCTIONS.encode("utf-8")
+    require(hashlib.sha256(guidance).hexdigest() == DIRECT_EVIDENCE_SHA256,
+            "Podman direct evidence instructions differ from the reviewed profile")
+    return guidance
+
+
+def stage_tasks(skill: Path, work: Path, *, cases: tuple[str, ...], with_skill: bool) -> tuple[Path, ...]:
     from skillevaluator.tier3.harbor.adapter import generate_harbor_tasks
 
     options = benchmark_options("podman")
@@ -41,7 +52,7 @@ def stage_tasks(skill: Path, work: Path, *, cases: tuple[str, ...], with_skill: 
     for case in cases:
         selected = by_case[case]
         task = selected.rename(staged / selected.name)
-        configure_agent(task, case=case, with_skill=with_skill, direct_evidence=direct_evidence)
+        configure_agent(task, case=case, with_skill=with_skill)
         tasks.append(task)
     return tuple(tasks)
 
@@ -58,7 +69,7 @@ def configure_agent(task: Path, *, case: str, with_skill: bool, direct_evidence:
         instruction = task / "instruction.md"
         require(instruction.is_file() and not instruction.is_symlink(), "Unsafe Podman benchmark instruction")
         existing = instruction.read_bytes()
-        guidance = DIRECT_EVIDENCE_INSTRUCTIONS.encode("utf-8")
+        guidance = direct_evidence_bytes()
         require(existing.endswith(b"\n") and guidance not in existing, "Unexpected Podman benchmark instruction")
         instruction.write_bytes(existing + guidance)
     descriptor.write_text(source.replace("[agent]", '[agent]\nuser = "agent"'))

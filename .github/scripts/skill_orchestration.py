@@ -212,11 +212,15 @@ def sources(workspace, revision, files):
 
 def candidate_podman_fingerprint(workspace, revision, *, released=False):
     """Fingerprint the reviewed candidate inputs without changing historical lookups."""
+    from benchmark_podman import DIRECT_EVIDENCE_POLICY
+
     files = manifest(workspace, revision)
     prefixes = CANDIDATE_RUNTIME_FILES + SUITE_FILES['podman']
     if released:
         # Pre-merge qualification binds the released implementation before the adoption marker exists.
         prefixes += tuple(member for member in NATIVE_RUNTIME_FILES if member != NATIVE_BENCHMARK_POLICY)
+        if DIRECT_EVIDENCE_POLICY in files:
+            prefixes += (DIRECT_EVIDENCE_POLICY,)
     require(all(subset(files, (prefix,)) for prefix in prefixes), 'Missing candidate benchmark input')
     return identity(subset(files, prefixes))
 
@@ -233,6 +237,8 @@ def benchmark_runtime_inputs(files):
 
 
 def snapshots(workspace, revision):
+    from benchmark_podman import DIRECT_EVIDENCE_POLICY
+
     files = manifest(workspace, revision)
     catalog = sources(workspace, revision, files)
     runtime = benchmark_runtime_inputs(files)
@@ -244,8 +250,9 @@ def snapshots(workspace, revision):
         dependencies = {name: catalog[name]}
         if name == 'gh':
             dependencies['github-actions-hardening'] = catalog['github-actions-hardening']
-        suites[name] = {'cases': len(dataset['evals']), 'runtime': identity(runtime),
-                        'fingerprint': identity({'source': dependencies, 'runtime': runtime,
+        suite_runtime = runtime | subset(files, (DIRECT_EVIDENCE_POLICY,)) if name == 'podman' else runtime
+        suites[name] = {'cases': len(dataset['evals']), 'runtime': identity(suite_runtime),
+                        'fingerprint': identity({'source': dependencies, 'runtime': suite_runtime,
                                                  'inputs': subset(files, SUITE_FILES[name])})}
     return catalog, suites, identity(subset(files, ('.apm/instructions/',)))
 
@@ -321,12 +328,19 @@ def qualified(api, workspace, main, run, name, current, ledger):
     native_policy = next((member for member in (NATIVE_BENCHMARK_POLICY, CODEX_1730_BENCHMARK_POLICY, CODEX_1720_BENCHMARK_POLICY, PREVIOUS_NATIVE_BENCHMARK_POLICY, RETAINED_NATIVE_BENCHMARK_POLICY)
                           if member in files), None)
     if native_policy:
-        from benchmark_native import native_versions, score_series
+        from benchmark_native import native_versions, released_policy, score_series
+        from benchmark_podman import DIRECT_EVIDENCE_POLICY, DIRECT_EVIDENCE_PRODUCER
 
         recorded = pages.parse(blob(workspace, run['head_sha'], native_policy))['runtime']
         profile = reports.read_json(workspace / native_policy)['runtime']
         owner = profile['producer_profile']
         require(recorded == profile == native_versions(owner=owner), 'Reference native owner differs')
+        if name == 'podman' and DIRECT_EVIDENCE_POLICY in files:
+            owner = DIRECT_EVIDENCE_PRODUCER
+            expected = released_policy(name, owner=owner)
+            contract = {key: expected[key] for key in ('producer_profile', 'dataset_profile', 'instruction_sha256')}
+            require(pages.parse(blob(workspace, run['head_sha'], DIRECT_EVIDENCE_POLICY)) == contract,
+                    'Reference Podman direct evidence policy differs')
         published_policy = score_series(name, 'standard', owner=owner)
     else:
         patch = hashlib.sha256(blob(workspace, run['head_sha'], reports.PATCH)).hexdigest()

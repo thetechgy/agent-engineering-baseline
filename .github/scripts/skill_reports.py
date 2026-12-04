@@ -665,7 +665,7 @@ def validate_history_metric_rows(rows):
 
 def validate_released_metrics(data, workspace, name, revision, *, mode, historical=False):
     """Validate the released score projection on the lean publication host."""
-    from benchmark_native import NATIVE_PRODUCER, native_owner, released_policy, score_series
+    from benchmark_native import current_producer, native_owner, released_policy, score_series
 
     required = {"schema_version", "skill", "mode", "revision", "series", "policy", "patch_sha256",
                 "dataset_digest", "metrics"}
@@ -679,9 +679,9 @@ def validate_released_metrics(data, workspace, name, revision, *, mode, historic
     policy = data['policy']
     require(type(policy) is dict and type(data['patch_sha256']) is str, "Invalid released history producer")
     owner = native_owner(policy.get('evaluator_revision'), 'sha256:' + data['patch_sha256'],
-                         producer=policy.get('producer_profile'))
+                         producer=policy.get('producer_profile'), suite=name)
     gh_revision = policy.get("upstream_revision") if historical else None
-    require(owner is not None and (historical or owner == NATIVE_PRODUCER)
+    require(owner is not None and (historical or owner == current_producer(name))
             and policy == released_policy(name, owner=owner, gh_revision=gh_revision),
             "Released history producer or policy differs")
     require(data["series"] == score_series(name, mode, owner=owner, gh_revision=gh_revision),
@@ -803,9 +803,10 @@ def benchmark_artifacts(workspace, root, name, destination):
     released = preparation.exists()
     released_diagnostic = released and benchmark_options(name)['diagnostic_only']
     if released:
-        from benchmark_native import native_versions
+        from benchmark_native import current_producer, native_versions
 
-        require(read_json(root / "versions.json") == native_versions() and read_json(preparation)["skill"] == name
+        require(read_json(root / "versions.json") == native_versions(owner=current_producer(name))
+                and read_json(preparation)["skill"] == name
                 and (released_diagnostic or not (root / "custom-metric-capture.json").exists()),
                 "Released benchmark artifact producer differs")
     if not released or released_diagnostic:

@@ -190,10 +190,13 @@ class OrchestrationTests(unittest.TestCase):
             'Verify evaluator left the checkout unchanged'])
         self.api.job(run, 'publish-history', ['Validate metric allowlist and canonical series',
             'Append standard result to durable history', 'Capture and verify the exact published history commit'])
-        if orchestration.NATIVE_BENCHMARK_POLICY in orchestration.manifest(self.workspace, run['head_sha']):
-            from benchmark_native import score_series
+        files = orchestration.manifest(self.workspace, run['head_sha'])
+        if orchestration.NATIVE_BENCHMARK_POLICY in files:
+            from benchmark_native import NATIVE_PRODUCER, score_series
+            from benchmark_podman import DIRECT_EVIDENCE_POLICY
 
-            policy = score_series(name, 'standard')
+            owner = NATIVE_PRODUCER if DIRECT_EVIDENCE_POLICY not in files else None
+            policy = score_series(name, 'standard', owner=owner)
         else:
             patch_digest = hashlib.sha256((self.workspace / reports.PATCH).read_bytes()).hexdigest()
             policy = hashlib.sha256(json.dumps([reports.benchmark_policy(name), patch_digest], sort_keys=True).encode()).hexdigest()[:16]

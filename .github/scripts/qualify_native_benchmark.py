@@ -190,7 +190,7 @@ def qualify(root, name, mode, revision):
             raise ValueError("Pester capture admitted a substituted verifier network")
     interruption = interrupted_podman(root, revision) if name == "podman" and mode == "standard" else None
     write_json(root / "qualification.json", {
-        "schema_version": 1, "revision": revision, "skill": name, "mode": mode, "producer": native.NATIVE_PRODUCER,
+        "schema_version": 1, "revision": revision, "skill": name, "mode": mode, "producer": native.current_producer(name),
         "backend": native.EXECUTION_BACKENDS[name], "cases_per_arm": count, "dataset_digest": snapshot["dataset_digest"],
         "planned_trials": count * MODES[mode] * 2, "docker_started": False, "provider_requests": 0,
         "matrix_started": False, "preflight_intercepted": True, "docker_host_handoff_verified": True,
