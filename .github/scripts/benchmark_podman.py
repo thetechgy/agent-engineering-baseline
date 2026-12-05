@@ -21,15 +21,19 @@ PODMAN_DEPENDENCY_POLICY = ".github/evals/podman-direct-evidence-v2.json"
 PODMAN_DEPENDENCY_PRODUCER = "skillevaluator-1.4.0-podman-direct-evidence-v2"
 PODMAN_SYSTEMCTL_POLICY = ".github/evals/podman-direct-evidence-v3.json"
 PODMAN_SYSTEMCTL_PRODUCER = "skillevaluator-1.4.0-podman-direct-evidence-v3"
+PODMAN_SOCKET_POLICY = ".github/evals/podman-direct-evidence-v4.json"
+PODMAN_SOCKET_PRODUCER = "skillevaluator-1.4.0-podman-direct-evidence-v4"
+PODMAN_SOCKET_PATCH = ".github/patches/skillevaluator-v1.4.0-podman-socket-metadata.patch"
 PODMAN_BUILD = ".github/evals/podman-build-v1.json"
 PODMAN_BUILD_PACKAGES = ("bash", "curl", "git", "jq", "procps", "ripgrep", "systemd")
 PODMAN_DIRECT_POLICIES = {
     DIRECT_EVIDENCE_PRODUCER: DIRECT_EVIDENCE_POLICY,
     PODMAN_DEPENDENCY_PRODUCER: PODMAN_DEPENDENCY_POLICY,
     PODMAN_SYSTEMCTL_PRODUCER: PODMAN_SYSTEMCTL_POLICY,
+    PODMAN_SOCKET_PRODUCER: PODMAN_SOCKET_POLICY,
 }
 PODMAN_DIRECT_PRODUCERS = tuple(PODMAN_DIRECT_POLICIES)
-PODMAN_BUILD_PRODUCERS = (PODMAN_SYSTEMCTL_PRODUCER,)
+PODMAN_BUILD_PRODUCERS = (PODMAN_SYSTEMCTL_PRODUCER, PODMAN_SOCKET_PRODUCER)
 PODMAN_DEPENDENCY_PATCH = ".github/patches/skillevaluator-v1.4.0-podman-dependency-attribution.patch"
 DIRECT_EVIDENCE_DATASET = "podman-authored-direct-evidence-v1"
 DIRECT_EVIDENCE_SHA256 = "30a9d006f8a351b289b1d975393259e5e20ad92a10b1465e2b16b7b269fb19b2"
