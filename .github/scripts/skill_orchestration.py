@@ -108,6 +108,7 @@ SUITE_FILES = {'podman': ('.apm/skills/podman/',),
                                       '.github/evals/powershell-pester-6/support/',
                                       '.github/scripts/pester_evaluations.py',
                                       '.github/scripts/pester_benchmark_admission.py',
+                                      '.github/scripts/pester_probe_admission.py',
                                       '.github/scripts/pester_static_templates.py',
                                       '.github/evals/active-grading.json', '.github/scripts/skill_evidence.py')}
 CODEX_1730_RUNTIME_FILES = (

@@ -3761,6 +3761,7 @@ PESTER_BENCHMARK_PROFILES = {
     'benchmark-1720': 'pester-pilot-v4',
     'benchmark-1730': 'pester-pilot-v5',
     reports.PESTER_ADMISSION_PURPOSE: reports.PESTER_ADMISSION_PROFILE,
+    reports.PESTER_PROBE_PURPOSE: reports.PESTER_PROBE_PROFILE,
 }
 CUSTOM_OUTCOMES = ('passed', 'failed', 'invalid', 'unsupported', 'timeout',
                    'infrastructure_error', 'interrupted', 'unknown')
@@ -4076,7 +4077,7 @@ def custom_contract(name, workspace=ROOT, *, profile_id=None, purpose=None):
     else:
         if profile_id not in registry['profiles']:
             registry = custom_registry(workspace)
-        if profile_id in ('pester-pilot-v5', reports.PESTER_ADMISSION_PROFILE):
+        if profile_id in ('pester-pilot-v5', reports.PESTER_ADMISSION_PROFILE, reports.PESTER_PROBE_PROFILE):
             previous = registry['profiles'].get(PESTER_BENCHMARK_PROFILES['benchmark-1720'])
             require(previous is not None and profile_id not in registry['profiles'], 'Invalid Pester benchmark successor')
             registered = dict(previous, id=profile_id, runtime=dict(previous['runtime'], codex='0.173.0'))
@@ -4085,6 +4086,12 @@ def custom_contract(name, workspace=ROOT, *, profile_id=None, purpose=None):
                     grader_digest='sha256:9ed668befa210197a694d0e6031179aee9338cf4b9debe35fa1bca3d311a6552',
                     fixture_digest='sha256:bc72263c97efe7480af3cd8e625c24c96a4384372ffbe4d6a0fd4986f871d549',
                     runtime_digest='sha256:24d33a6da052a4fb2fdb830272bc3a5ad76b9d51a6527c43355c158a44b2e0bc',
+                )
+            elif profile_id == reports.PESTER_PROBE_PROFILE:
+                registered.update(
+                    grader_digest='sha256:dec254e81445332b5a1505844f854f570fb7be24b49fa08a31c4e58b594fd40b',
+                    fixture_digest='sha256:4324539a70c27c4183be73394628892bc34fb202d9abd6006395e00ab5f516c1',
+                    runtime_digest='sha256:394787d3a6d710b0f32cb6b4dd56b36f35233f79a4c651131c7b2f4a29c0aa38',
                 )
         else:
             require(profile_id in registry['profiles'], 'Unknown custom metric namespace or profile')
@@ -4101,6 +4108,16 @@ def custom_contract(name, workspace=ROOT, *, profile_id=None, purpose=None):
         case['metrics'] = [metrics[key]['native_name'] for key in case['metrics']]
         case['denominators'] = {metrics[key]['native_name']: value for key, value in case['denominators'].items()}
     return profile, definitions, identity({'profile': definition, 'definitions': definitions})
+
+
+def pester_admission_adapter(purpose):
+    if purpose == reports.PESTER_ADMISSION_PURPOSE:
+        import pester_benchmark_admission as adapter
+    elif purpose == reports.PESTER_PROBE_PURPOSE:
+        import pester_probe_admission as adapter
+    else:
+        return None
+    return adapter
 
 
 def custom_source_manifest(workspace, name, *, purpose=None, bound=False):
@@ -4123,11 +4140,10 @@ def custom_source_manifest(workspace, name, *, purpose=None, bound=False):
                                        'support/EXECUTION-PROFILE.md')
                   or row['member'].endswith('/input/README.md') else row for row in values]
     values.append({'member': 'producer/' + helper, 'digest': digest_bytes(read_bytes(workspace / '.github/scripts' / helper))})
-    if purpose == reports.PESTER_ADMISSION_PURPOSE:
-        from pester_benchmark_admission import SOURCE
-
+    adapter = pester_admission_adapter(purpose)
+    if adapter is not None:
         values.extend({'member': 'producer/' + Path(member).name,
-                       'digest': digest_bytes(read_bytes(workspace / member))} for member in SOURCE)
+                       'digest': digest_bytes(read_bytes(workspace / member))} for member in adapter.SOURCE)
     if purpose in ('cli_pilot', 'cli_pilot_control', 'cli_pilot_probe', 'cli_pilot_replay', 'skill_effectiveness', 'skill_effectiveness_probe', 'skill_effectiveness_control'):
         from codex_pilot_contract import pilot_inputs
         values.extend(pilot_inputs(workspace))
@@ -4208,10 +4224,9 @@ def pester_staging_bytes(path, purpose):
         from pester_evaluations import current_runtime
 
         raw = current_runtime(path.name, raw, read_json(NATIVE_BUILD)['powershell'])
-    if purpose == reports.PESTER_ADMISSION_PURPOSE:
-        from pester_benchmark_admission import staged_bytes
-
-        raw = staged_bytes(path.name, raw)
+    adapter = pester_admission_adapter(purpose)
+    if adapter is not None:
+        raw = adapter.staged_bytes(path.name, raw)
     return raw
 
 
@@ -4645,10 +4660,9 @@ def validate_custom_capture(capture, name, workspace, *, captured_state=None, re
         else:
             helper = 'pester_evaluations.py' if name == 'powershell-pester-6' else 'gh_evaluations.py'
             track('.github/scripts/' + helper)
-        if purpose == reports.PESTER_ADMISSION_PURPOSE:
-            from pester_benchmark_admission import SOURCE
-
-            for member in SOURCE:
+        adapter = pester_admission_adapter(purpose)
+        if adapter is not None:
+            for member in adapter.SOURCE:
                 track(member)
     approved_inputs = custom_source_manifest(workspace, name, purpose=purpose, bound=bound)
     if not bound and capture['contract_digest'] != contract:
