@@ -2540,7 +2540,9 @@ expanded sizes, member counts, and layouts. Public validators run with read-only
 permissions. The commit job downloads the generated artifact by ID, verifies its seal against
 the digest emitted directly by the read-only preparation job, checks every member
 hash, preserves native ledger bytes, and executes only trusted publisher code.
-Deployment uses the protected `github-pages` environment and the exact committed SHA.
+The read-only upload job checks out that exact commit and names the Pages artifact
+for its upload attempt. Deployment uses that artifact in the protected
+`github-pages` environment and verifies the committed SHA is still current.
 No inference credentials, paid schedules, evaluator upgrades, or skill edits are
 part of reporting.
 
@@ -2646,10 +2648,12 @@ job/step results for handoff failures, and the commit output for the prepared SH
 
 Generation failure leaves the live site unchanged. If commit succeeded but deployment
 failed, the prepared revision remains on `gh-pages` and the previous live deployment
-remains available. Rerun the deployment job for that exact revision, or request a
-retained-state rebuild. A deployment-only rerun checks the current remote branch and
-refuses a cached revision if `gh-pages` has advanced; rebuild retained state instead. A
-missing/expired quality or diagnostic artifact cannot replace a retained slot. Rebuild
+remains available. A deployment-only rerun reuses the successful upload job's
+artifact and checks that `gh-pages` still points to the prepared revision. Request
+a retained-state rebuild if the artifact has expired, the branch has advanced,
+or the failed run combined upload and deployment in one job.
+
+A missing/expired quality or diagnostic artifact cannot replace a retained slot. Rebuild
 retained state or replay a producer whose public artifact is still available. Replaying
 older validation runs may provide quality only if they predate the public-only oracle
 upload. Inspect workflow failures rather than weakening validation, changing identities,

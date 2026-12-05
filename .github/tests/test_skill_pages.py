@@ -583,7 +583,7 @@ class PagesTests(unittest.TestCase):
         pages.write(candidate, 'benchmarks/' + self.member, b'changed ledger'); pages.seal(candidate, revision)
         with self.assertRaisesRegex(ValueError, 'changed native history'): pages.commit(candidate, self.root / 'history-change', str(remote))
 
-    def test_deployment_entry_point_refuses_cached_commit_after_branch_movement(self):
+    def test_deployment_entry_point_reuses_handoff_and_refuses_stale_commit(self):
         import shlex
         remote = self.root / 'deployment-remote.git'; remote.mkdir(); pages.git(remote, 'init', '--bare', '--quiet')
         checkout = self.root / 'deploy-checkout'; checkout.mkdir(); pages.git(checkout, 'init', '--quiet')
@@ -599,15 +599,35 @@ class PagesTests(unittest.TestCase):
         gh = bin_dir / 'gh'
         gh.write_text('#!/bin/sh\nexec git --git-dir=' + shlex.quote(str(remote)) + ' rev-parse refs/heads/gh-pages\n')
         gh.chmod(0o700)
-        workflow = yaml.safe_load((ROOT / '.github/workflows/publish-skill-report.yml').read_text())
-        check = next(step['run'] for step in workflow['jobs']['deploy']['steps'] if 'run' in step and 'remote_sha=' in step['run'])
+        jobs = yaml.safe_load((ROOT / '.github/workflows/publish-skill-report.yml').read_text())['jobs']
+        upload_check = next(step['run'] for step in jobs['upload']['steps'] if step.get('id') == 'publication')
+        deploy_check = next(step['run'] for step in jobs['deploy']['steps'] if 'remote_sha=' in step.get('run', ''))
         environment = {**os.environ, 'PATH': str(bin_dir) + os.pathsep + os.environ['PATH'],
                        'PUBLICATION_SHA': prepared, 'GITHUB_REPOSITORY': pages.REPOSITORY}
-        current = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', check], cwd=checkout, env=environment, capture_output=True)
+        output = self.root / 'upload-outputs'
+        upload_env = {**environment, 'GITHUB_RUN_ATTEMPT': '1', 'GITHUB_OUTPUT': str(output)}
+        uploaded = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', upload_check],
+                                  cwd=checkout, env=upload_env, capture_output=True)
+        self.assertEqual(uploaded.returncode, 0, uploaded.stderr)
+        handoff = output.read_text()
+        self.assertEqual(handoff, f'sha={prepared}\nartifact_name=github-pages-1\n')
+        publication = dict(line.split('=', 1) for line in handoff.splitlines())
+        deploy_env = {**environment, 'GITHUB_RUN_ATTEMPT': '2', 'PUBLICATION_SHA': publication['sha'],
+                      'ARTIFACT_NAME': publication['artifact_name']}
+        current = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', deploy_check],
+                                 cwd=self.root, env=deploy_env, capture_output=True)
         self.assertEqual(current.returncode, 0, current.stderr)
+        missing_artifact = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', deploy_check],
+                                          cwd=self.root, env={**deploy_env, 'ARTIFACT_NAME': ''}, capture_output=True)
+        self.assertNotEqual(missing_artifact.returncode, 0)
         pages.git(remote, 'update-ref', 'refs/heads/gh-pages', parent)
-        stale = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', check], cwd=checkout, env=environment, capture_output=True)
-        self.assertNotEqual(stale.returncode, 0)
+        stale_upload = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', upload_check],
+                                      cwd=checkout, env=upload_env, capture_output=True)
+        stale_deploy = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', deploy_check],
+                                      cwd=self.root, env=deploy_env, capture_output=True)
+        self.assertNotEqual(stale_upload.returncode, 0)
+        self.assertNotEqual(stale_deploy.returncode, 0)
+        self.assertEqual(output.read_text(), handoff)
         self.assertEqual(pages.git(checkout, 'rev-parse', 'HEAD'), prepared)
 
     def test_trusted_seal_digest_rejects_a_resealed_candidate(self):
@@ -710,7 +730,14 @@ else:
         commit = next(s for s in jobs['commit']['steps'] if s.get('id') == 'commit')
         self.assertIn('python3 .github/scripts/skill_pages.py commit', commit['run'])
         self.assertEqual(jobs['commit']['permissions'], {'contents': 'write'})
-        self.assertEqual(jobs['deploy']['permissions'], {'contents': 'read', 'pages': 'write', 'id-token': 'write'})
+        upload = jobs['upload']
+        deploy = jobs['deploy']
+        self.assertEqual(upload['needs'], 'commit')
+        self.assertEqual(deploy['needs'], 'upload')
+        self.assertEqual(upload['permissions'], {'contents': 'read'})
+        self.assertNotIn('environment', upload)
+        self.assertEqual(deploy['permissions'], {'contents': 'read', 'pages': 'write', 'id-token': 'write'})
+        self.assertEqual(deploy['environment']['name'], 'github-pages')
         benchmark = yaml.safe_load((ROOT / '.github/workflows/benchmark-skills.yml').read_text())
         self.assertEqual(workflow['concurrency'], benchmark['jobs']['publish-history']['concurrency'])
         self.assertEqual(workflow['concurrency'], {'group': 'skill-report-publication', 'queue': 'max', 'cancel-in-progress': False})
@@ -720,14 +747,23 @@ else:
             for step in job['steps']:
                 if 'uses' in step: self.assertRegex(step['uses'], r'@[0-9a-f]{40}$')
                 if step.get('uses', '').startswith('actions/checkout@'): self.assertFalse(step['with']['persist-credentials'])
-        checkout = jobs['deploy']['steps'][0]
+        checkout = upload['steps'][0]
         self.assertEqual(checkout['with']['ref'], '${{ needs.commit.outputs.publication_sha }}')
+        self.assertEqual(upload['outputs'], {'publication_sha': '${{ steps.publication.outputs.sha }}',
+                                             'artifact_name': '${{ steps.publication.outputs.artifact_name }}'})
+        upload_action, = (s for s in upload['steps'] if s.get('uses', '').startswith('actions/upload-pages-artifact@'))
+        deployment, = (s for s in deploy['steps'] if s.get('uses', '').startswith('actions/deploy-pages@'))
+        self.assertEqual(upload_action['with']['name'], '${{ steps.publication.outputs.artifact_name }}')
+        self.assertEqual(deployment['with']['artifact_name'], '${{ needs.upload.outputs.artifact_name }}')
+        steps = deploy['steps']
+        self.assertFalse(any(s.get('uses', '').startswith(('actions/upload-', 'actions/checkout@')) for s in steps))
+        self.assertEqual(steps[steps.index(deployment) - 1]['env']['PUBLICATION_SHA'], '${{ needs.upload.outputs.publication_sha }}')
         validation = yaml.safe_load((ROOT / '.github/workflows/validate.yml').read_text())
         steps = validation['jobs']['pester-eval-feasibility']['steps']
-        upload = next(step for step in steps if step['name'] == 'Upload validated public Pester oracle evidence')
-        self.assertIn("steps.qualification.outcome == 'success'", upload['if'])
-        self.assertIn("steps.pester-integrity.outcome == 'success'", upload['if'])
-        self.assertNotIn('consolidated', upload['with']['path'])
+        oracle_upload = next(step for step in steps if step['name'] == 'Upload validated public Pester oracle evidence')
+        self.assertIn("steps.qualification.outcome == 'success'", oracle_upload['if'])
+        self.assertIn("steps.pester-integrity.outcome == 'success'", oracle_upload['if'])
+        self.assertNotIn('consolidated', oracle_upload['with']['path'])
 
 
 if __name__ == '__main__':
