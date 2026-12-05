@@ -187,6 +187,34 @@ class BenchmarkAdmissionTests(unittest.TestCase):
         ]
         self.assert_admission_controls(lambda raw: staged_bytes('Runner.ps1', raw), controls)
 
+    @unittest.skipUnless(shutil.which('pwsh'), 'Requires the PowerShell parser')
+    def test_type_successor_admits_only_reviewed_classic_type_forms(self):
+        from pester_probe_admission import staged_bytes as v7
+        from pester_type_admission import staged_bytes as v8
+
+        additions = (
+            ('002', "1 | Should -BeOfType -ExpectedType ([int])"),
+            ('003', "'value' | Should -BeOfType -ExpectedType [string]"),
+            ('003', "$true | Should -BeOfType -ExpectedType [bool]"),
+        )
+        self.assert_admission_controls(
+            lambda raw: v7('Runner.ps1', raw), [(case, script, 'unsupported') for case, script in additions],
+        )
+        self.assert_admission_controls(lambda raw: v8('Runner.ps1', raw), [
+            *[(case, script, 'admitted') for case, script in additions],
+            ('001', additions[0][1], 'unsupported'),
+            ('002', "$true | Should -BeOfType -ExpectedType ([bool])", 'unsupported'),
+            ('002', "1 | Should -BeOfType -ExpectedType [int]", 'unsupported'),
+            ('002', "1 | Should -BeOfType -ExpectedType ($type)", 'unsupported'),
+            ('002', "1 | Should -BeOfType -ExpectedType ([int] 1)", 'unsupported'),
+            ('002', "1 | Should -BeOfType -ExpectedType $(1; [int])", 'unsupported'),
+            ('003', "$true | Should -BeOfType -ExpectedType $type", 'unsupported'),
+            ('003', "$true | Should -BeOfType -ExpectedType '[bool]'", 'unsupported'),
+            ('003', "1 | Should -BeOfType -ExpectedType [int]", 'unsupported'),
+            ('003', "$true | Should -BeTrue -ExpectedType [bool]", 'unsupported'),
+            ('003', "Mock -ModuleName Probe Wrong-Command { $true }", 'unsupported'),
+        ])
+
     def assert_admission_controls(self, runner_bytes, controls):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -332,9 +360,12 @@ class NativeStagingTests(unittest.TestCase):
             path, = (root / 'public' / 'skills' / pilot.NAME / 'behavioral').glob('*/public-report.json')
             public = reports.read_json(path)
             self.assertEqual(public['availability']['status'], 'complete')
-            self.assertEqual(public['custom']['profile_id'], reports.PESTER_PROBE_PROFILE)
+            self.assertEqual(public['custom']['profile_id'], reports.PESTER_TYPE_PROFILE)
             self.assertEqual(public['custom']['agent_version'], '0.173.0')
             self.assertEqual(public['custom']['runtime']['powershell'], '7.7.0')
+            self.assertIsNone(public['policy']['published_id'])
+            self.assertFalse(public['policy']['judge']['enabled'])
+            self.assertFalse((prepared / 'released-scores.json').exists())
             public['custom']['agent_version'] = '0.171.0'
             with self.assertRaisesRegex(ValueError, 'Agent version drift'):
                 evidence.validate_public(public)
