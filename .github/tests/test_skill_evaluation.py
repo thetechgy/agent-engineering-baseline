@@ -286,11 +286,12 @@ class ReportTests(unittest.TestCase):
         self.assertRegex(self.output.read_text(), r"^history_dir=benchmarks/podman/[0-9a-f]{16}\n$")
 
     def test_released_publisher_checks_each_exact_mode_and_series(self):
-        from benchmark_native import NATIVE_PATCH_DIGEST, released_policy, score_series
+        from benchmark_native import current_producer, native_versions, released_policy, score_series
 
         directory = self.root / "metrics"
         legacy = self.metrics()
-        candidate = {**legacy, "policy": released_policy("podman"), "patch_sha256": NATIVE_PATCH_DIGEST,
+        candidate = {**legacy, "policy": released_policy("podman"),
+                     "patch_sha256": native_versions(owner=current_producer("podman"))["patch_sha256"],
                      "series": score_series("podman", "standard")}
         confirmation = {**candidate, "mode": "confirmation", "series": score_series("podman", "confirmation")}
         reports.validate_released_metrics(confirmation, self.workspace, "podman", SHA, mode="confirmation")
@@ -385,7 +386,7 @@ class ReportTests(unittest.TestCase):
 
     def test_released_policy_uses_its_own_closed_identity(self):
         import skill_evidence as evidence
-        from benchmark_native import NATIVE_PATCH_DIGEST, released_policy, score_series
+        from benchmark_native import current_producer, native_versions, released_policy, score_series
 
         for suite in ("podman", "gh"):
             policy = released_policy(suite)
@@ -394,7 +395,8 @@ class ReportTests(unittest.TestCase):
             for mode, maximum in reports.MODES.items():
                 attempts = {"mode": mode, "maximum": maximum, "stop_on_pass": False, "pass_threshold": 0.5}
                 published_id = score_series(suite, mode)
-                result = evidence.make_policy(fields, "sha256:" + NATIVE_PATCH_DIGEST, "skill-evaluator-default-v2",
+                digest = native_versions(owner=current_producer(suite))["patch_sha256"]
+                result = evidence.make_policy(fields, "sha256:" + digest, "skill-evaluator-default-v2",
                                               judge, attempts, "runtime_recorded", published_id)
                 evidence.validate_policy(result)
                 self.assertNotIn("producer_profile", result)

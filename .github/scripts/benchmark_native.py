@@ -14,8 +14,9 @@ import subprocess
 import sys
 import tomllib
 
-from benchmark_podman import (CODEX_PROFILE, DIRECT_EVIDENCE_DATASET, DIRECT_EVIDENCE_POLICY, DIRECT_EVIDENCE_PRODUCER,
-                              DIRECT_EVIDENCE_SHA256, codex_members, configure_agent, configure_openai_task,
+from benchmark_podman import (CODEX_PROFILE, DIRECT_EVIDENCE_DATASET, DIRECT_EVIDENCE_PRODUCER,
+                              DIRECT_EVIDENCE_SHA256, PODMAN_DEPENDENCY_POLICY, PODMAN_DEPENDENCY_PRODUCER,
+                              PODMAN_DIRECT_PRODUCERS, codex_members, configure_agent, configure_openai_task,
                               direct_evidence_bytes)
 import evaluator_profiles as profiles
 import gh_candidate
@@ -53,7 +54,8 @@ NATIVE_OWNERS = {
     },
 }
 for producer, launcher in ((CODEX_1720_PRODUCER, profiles.NATIVE_1720),
-                           (CODEX_1730_PRODUCER, profiles.NATIVE_1730), (NATIVE_PRODUCER, profiles.NATIVE_140)):
+                           (CODEX_1730_PRODUCER, profiles.NATIVE_1730), (NATIVE_PRODUCER, profiles.NATIVE_140),
+                           (PODMAN_DEPENDENCY_PRODUCER, profiles.NATIVE_140_PODMAN)):
     NATIVE_OWNERS[producer] = {
         'backends': (launcher,), 'source_tree_digest': launcher['source_tree_digest'],
         'patch_sha256': launcher['patch_sha256'],
@@ -225,7 +227,7 @@ def native_owner(revision, patch, *, producer=None, suite=None, mode=None, serie
     """Match a recorded policy to the only release that published it."""
     matches = (name for name, pins in NATIVE_OWNERS.items()
                if pins["backends"][0]["revision"] == revision and patch == "sha256:" + pins["patch_sha256"]
-               and (name != DIRECT_EVIDENCE_PRODUCER or suite in (None, "podman")))
+               and (name not in PODMAN_DIRECT_PRODUCERS or suite in (None, "podman")))
     if producer is not None:
         return next((name for name in matches if name == producer), None)
     if series is not None:
@@ -235,7 +237,7 @@ def native_owner(revision, patch, *, producer=None, suite=None, mode=None, serie
 
 
 def current_producer(name):
-    return DIRECT_EVIDENCE_PRODUCER if name == "podman" else NATIVE_PRODUCER
+    return PODMAN_DEPENDENCY_PRODUCER if name == "podman" else NATIVE_PRODUCER
 
 
 def native_profile(*, backend=None, owner=NATIVE_PRODUCER):
@@ -273,10 +275,12 @@ def validate_adoption(workspace, name=None):
     require(read_json(workspace / NATIVE_BENCHMARK_POLICY) == adoption_policy(),
             "Released production benchmark policy differs")
     if name == "podman":
-        require(read_json(workspace / DIRECT_EVIDENCE_POLICY) == {
-            "producer_profile": DIRECT_EVIDENCE_PRODUCER, "dataset_profile": DIRECT_EVIDENCE_DATASET,
+        owner = current_producer(name)
+        require(read_json(workspace / PODMAN_DEPENDENCY_POLICY) == {
+            "producer_profile": owner, "dataset_profile": DIRECT_EVIDENCE_DATASET,
             "instruction_sha256": DIRECT_EVIDENCE_SHA256,
-        }, "Released Podman direct evidence policy differs")
+            **{key: NATIVE_OWNERS[owner][key] for key in ("patch_sha256", "source_tree_digest")},
+        }, "Released Podman dependency attribution policy differs")
 
 
 def validate_runtime(name=None):
@@ -685,7 +689,7 @@ def statistics_summary(statistics):
 def released_policy(name, *, owner=None, gh_revision=None):
     owner = current_producer(name) if owner is None else owner
     require(name in BACKENDS and owner in NATIVE_OWNERS
-            and (owner != DIRECT_EVIDENCE_PRODUCER or name == "podman"), "Unsupported released score policy")
+            and (owner not in PODMAN_DIRECT_PRODUCERS or name == "podman"), "Unsupported released score policy")
     if owner == RETAINED_NATIVE_PRODUCER:
         policy = read_json(ROOT / ".github/evals/benchmark-native-101-policies.json")[name]
         require(gh_revision is None or policy.get("upstream_revision") == gh_revision,
@@ -696,7 +700,7 @@ def released_policy(name, *, owner=None, gh_revision=None):
     if gh_revision is None:
         gh_revision = gh.UPSTREAM if owner in PESTER_CAPTURE_PURPOSES else RETAINED_GH_REVISION
     policy = benchmark_policy(name, gh_revision=gh_revision)
-    if owner in PESTER_CAPTURE_PURPOSES or owner == DIRECT_EVIDENCE_PRODUCER:
+    if owner in PESTER_CAPTURE_PURPOSES or owner in PODMAN_DIRECT_PRODUCERS:
         codex = CODEX_PROFILE.with_name("codex-execution-1720.json") if owner == CODEX_1720_PRODUCER else CODEX_PROFILE
         policy = {**policy, "codex": read_json(codex)["cli"]}
         if name == "gh":
@@ -708,9 +712,9 @@ def released_policy(name, *, owner=None, gh_revision=None):
             "producer_profile": owner, "scoring_policy": profile["scoring"],
             "judge_contract": "skill-evaluator-judges-v2", "lock_sha256": profile["lock_sha256"],
             "task_source": "native_harbor" if name == "gh" else "evals_json",
-            "dataset_profile": (DIRECT_EVIDENCE_DATASET if owner == DIRECT_EVIDENCE_PRODUCER else
+            "dataset_profile": (DIRECT_EVIDENCE_DATASET if owner in PODMAN_DIRECT_PRODUCERS else
                                 GH_DATASET_PROFILE if name == "gh" else "podman-authored"),
-            **({"instruction_sha256": DIRECT_EVIDENCE_SHA256} if owner == DIRECT_EVIDENCE_PRODUCER else {})}
+            **({"instruction_sha256": DIRECT_EVIDENCE_SHA256} if owner in PODMAN_DIRECT_PRODUCERS else {})}
 
 
 def score_series(name, mode, *, owner=None, gh_revision=None):
@@ -742,7 +746,8 @@ def score_record(workspace, root, name, mode, revision, *, selected=None, statis
     result = read_json(run / "result.json")
     metrics = validate_collected_pair(result, run, root, name, mode, revision, cases, statistics=statistics)
     return {"schema_version": 1, "skill": name, "mode": mode, "revision": revision,
-            "series": score_series(name, mode), "policy": released_policy(name), "patch_sha256": NATIVE_PATCH_DIGEST,
+            "series": score_series(name, mode), "policy": released_policy(name),
+            "patch_sha256": NATIVE_OWNERS[current_producer(name)]["patch_sha256"],
             "dataset_digest": result["dataset_digest"], "metrics": metrics}
 
 

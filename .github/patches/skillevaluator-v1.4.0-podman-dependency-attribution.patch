@@ -1,0 +1,14 @@
+diff --git a/src/skillevaluator/tier3/eval_core/checks.py b/src/skillevaluator/tier3/eval_core/checks.py
+--- a/src/skillevaluator/tier3/eval_core/checks.py
++++ b/src/skillevaluator/tier3/eval_core/checks.py
+@@ -14533,7 +14533,9 @@
+     declared = normalized(missing) in declared_names or normalized(aliases.get(missing.lower(), "")) in declared_names
+     skill_name = normalized(str(context.get("skill_name") or ""))
+     used = skill_name != normalized(missing) and bool(
+-        re.search(r"(?<![\w-])" + re.escape(missing) + r"(?![\w-])", context.get("skill_text", ""))
++        # A filename such as compose.go does not imply a dependency on go.
++        # Keep sentence-ending periods as delimiters for standalone tool names.
++        re.search(r"(?<![\w.-])" + re.escape(missing) + r"(?![\w-]|\.[\w-])", context.get("skill_text", ""))
+     )
+     used = (
+         used or missing in context.get("script_imports", []) or _command_executes_skill(command, expected_script, paths)

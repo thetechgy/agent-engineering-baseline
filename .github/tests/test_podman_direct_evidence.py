@@ -1,6 +1,8 @@
 """Exercise the Podman evidence instruction through native task staging."""
+import hashlib
 import importlib.metadata
 import importlib.util
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -53,27 +55,67 @@ class PodmanDirectEvidenceTests(unittest.TestCase):
                         for member in ("task.toml", "environment/Dockerfile", "tests/entry.json"):
                             self.assertEqual((after / member).read_bytes(), (before / member).read_bytes())
 
+    @unittest.skipUnless(os.getenv("PODMAN_DEPENDENCY_CONTROLS") == "1", "Requires the Podman-only launcher")
+    def test_dependency_attribution_through_the_installed_podman_owner(self):
+        from skillevaluator.tier3.eval_core.checks import _classify_execution_failure
+        from skillevaluator.tier3.harbor.templates.eval import _dependency_context
+
+        native.validate_runtime("podman")
+        context = _dependency_context("podman", skills_root=ROOT / ".apm/skills")
+        self.assertIn("compose.go", context["skill_text"])
+        cases = (
+            ("go version", context, "agent_tool_choice"),
+            ("go version", {**context, "skill_text": "Use go."}, "undeclared_dependency"),
+            ("go version", {**context, "apt": ["go"]}, "declared_dependency_unavailable"),
+            (f"{context['skill_dirs'][0]}/scripts/build.sh", context, "undeclared_dependency"),
+        )
+        for command, inputs, expected in cases:
+            with self.subTest(command=command, expected=expected):
+                failure = _classify_execution_failure(command, "/bin/bash: line 1: go: command not found", None, inputs)
+                self.assertEqual(failure["fault_kind"], expected)
+        failure = _classify_execution_failure("python tool.py", "ModuleNotFoundError: No module named 'yaml'",
+                                              None, {**context, "script_imports": {"yaml"}})
+        self.assertEqual(failure["fault_kind"], "undeclared_dependency")
+
     def test_series_binds_direct_guidance_and_preserves_retained_policy(self):
         from skill_reports import METRICS, validate_released_metrics
 
         native.validate_adoption(ROOT, "podman")
-        retained = native.released_policy("podman", owner=native.NATIVE_PRODUCER)
+        v1 = native.DIRECT_EVIDENCE_PRODUCER
+        v2 = native.current_producer("podman")
+        retained = native.released_policy("podman", owner=v1)
         active = native.released_policy("podman")
-        self.assertNotIn("instruction_sha256", retained)
         self.assertEqual(active["instruction_sha256"], native.DIRECT_EVIDENCE_SHA256)
-        self.assertNotEqual(active["dataset_profile"], retained["dataset_profile"])
-        self.assertNotEqual(native.score_series("podman", "standard", owner=native.NATIVE_PRODUCER),
+        self.assertEqual(active["dataset_profile"], retained["dataset_profile"])
+        self.assertEqual(native.score_series("podman", "standard", owner=v1), "81ec4de8d8246658")
+        self.assertEqual(native.score_series("podman", "confirmation", owner=v1), "325245811770be30")
+        self.assertNotEqual(native.score_series("podman", "standard", owner=v1),
                             native.score_series("podman", "standard"))
+        self.assertEqual(native.current_producer("gh"), native.NATIVE_PRODUCER)
+        self.assertEqual(native.current_producer(native.pester.NAME), native.NATIVE_PRODUCER)
+        patches = ROOT / ".github/patches"
+        suffixes = ("-v1.4.0-benchmark-contracts.patch", "-v1.2.1-benchmark-staging.patch",
+                    "-v1.2.1-benchmark-recovery.patch", "-v1.4.0-podman-dependency-attribution.patch")
+        inputs = b"".join((patches / ("skillevaluator" + suffix)).read_bytes() for suffix in suffixes)
+        self.assertEqual(hashlib.sha256(inputs).hexdigest(), native.native_versions(owner=v2)["patch_sha256"])
+        self.assertNotEqual(native.native_versions(owner=v1)["source_tree_digest"],
+                            native.native_versions(owner=v2)["source_tree_digest"])
         common = {"schema_version": 1, "skill": "podman", "mode": "standard", "revision": "1" * 40,
                   "patch_sha256": native.NATIVE_PATCH_DIGEST, "dataset_digest": "sha256:" + "0" * 64,
                   "metrics": [{"name": name, "unit": "score", "value": 0.5} for name in METRICS]}
-        old = {**common, "policy": retained,
-               "series": native.score_series("podman", "standard", owner=native.NATIVE_PRODUCER)}
-        new = {**common, "policy": active, "series": native.score_series("podman", "standard")}
+        old = {**common, "policy": retained, "series": native.score_series("podman", "standard", owner=v1)}
+        new = {**common, "policy": active, "series": native.score_series("podman", "standard"),
+               "patch_sha256": native.native_versions(owner=v2)["patch_sha256"]}
         validate_released_metrics(old, ROOT, "podman", common["revision"], mode="standard", historical=True)
         validate_released_metrics(new, ROOT, "podman", common["revision"], mode="standard")
         with self.assertRaisesRegex(ValueError, "history producer or policy differs"):
             validate_released_metrics(old, ROOT, "podman", common["revision"], mode="standard")
+        for mismatched in ({**new, "patch_sha256": old["patch_sha256"]},
+                           {**old, "patch_sha256": new["patch_sha256"]}):
+            with self.assertRaisesRegex(ValueError, "history producer or policy differs"):
+                validate_released_metrics(mismatched, ROOT, "podman", common["revision"], mode="standard", historical=True)
+        with self.assertRaisesRegex(ValueError, "history series differs"):
+            validate_released_metrics({**new, "series": old["series"]}, ROOT, "podman", common["revision"], mode="standard")
         modified = {**new, "policy": {**active, "instruction_sha256": "0" * 64}}
         with self.assertRaisesRegex(ValueError, "history producer or policy differs"):
             validate_released_metrics(modified, ROOT, "podman", common["revision"], mode="standard")

@@ -2,6 +2,7 @@
 
 import argparse
 from copy import deepcopy
+from functools import partial
 import json
 import os
 from pathlib import Path
@@ -27,7 +28,8 @@ from skill_reports import MODES, POLICY, benchmark_artifacts, read_json, require
 
 
 PODMAN_INSPECTIONS = {"1": "ls -d /workspace/output", "3": "id -u", "8": "pwd"}
-CASES = {"podman": tuple(PODMAN_INSPECTIONS), "gh": ("gh-001",)}
+PODMAN_PROBE = "go version"
+CASES = {"podman": tuple(map(str, range(1, 11))), "gh": ("gh-001",)}
 PESTER_ADMISSION_CONTROLS = native.ROOT / ".github/tests/fixtures/pester-benchmark-admission"
 PESTER_SOLUTIONS = {
     "pester-001": PESTER_ADMISSION_CONTROLS / "pester-001.Tests.ps1",
@@ -48,7 +50,7 @@ class FixtureInput:
         identity = job
         if job.startswith((f"{pester.NAME}-codex-", "podman-codex-")):
             case = self.logs_dir.parent.name.split("__", 1)[0]
-            require(case in (PODMAN_INSPECTIONS if job.startswith("podman-") else PESTER_SOLUTIONS),
+            require(case in (CASES["podman"] if job.startswith("podman-") else PESTER_SOLUTIONS),
                     "Unexpected native fixture case")
             identity += "-" + case
         fixture = fixture_home / (identity + ".json")
@@ -163,8 +165,11 @@ def controls(root, name):
                 write_json(root / (job + "-" + case + ".json"), {"scenario": "benchmark-priced", "commands": payload})
             fixtures[job] = root
         elif name == "podman":
-            for case, inspection in PODMAN_INSPECTIONS.items():
+            for case in CASES[name]:
                 payload = ["head -n 8 /workspace/skills/podman/SKILL.md"] if present and case != "8" else []
+                if present and case == "1":
+                    payload.append(PODMAN_PROBE)
+                inspection = PODMAN_INSPECTIONS.get(case, "ls -d /workspace/output")
                 write_json(root / f"{job}-{case}.json",
                            {"scenario": "benchmark-priced", "commands": [*payload, inspection]})
             fixtures[job] = root
@@ -219,15 +224,25 @@ def inspect_trial(result_path, *, preflight, suite):
     direct_inspection = {}
     if suite == "podman":
         case = str(reward["entry_id"])
-        command = PODMAN_INSPECTIONS[case]
+        command = PODMAN_INSPECTIONS.get(case, "ls -d /workspace/output")
         trajectory = read_json(trial / "agent/trajectory.json")
         from skillevaluator.tier3.harbor.templates.eval import extract_tool_calls_as_dicts
 
-        calls = [row for row in extract_tool_calls_as_dicts(trajectory)
-                 if row.get("action") == "exec_command" and row.get("action_input", {}).get("cmd") == command]
-        require(len(calls) == 1 and calls[0].get("observation_status") is None,
+        calls = [row for row in extract_tool_calls_as_dicts(trajectory) if row.get("action") == "exec_command"]
+        inspections = [row for row in calls if row.get("action_input", {}).get("cmd") == command]
+        require(len(inspections) == 1 and inspections[0].get("observation_status") is None,
                 "Podman inspection lacks an individually attributable tool result")
         direct_inspection = {"case": case, "direct_inspection": True}
+        if trial.parent.name == "podman-codex-with" and case == "1":
+            probe, = (row for row in calls if row.get("action_input", {}).get("cmd") == PODMAN_PROBE)
+            require(probe.get("observation_status") is None
+                    and any(message in probe["observation"] for message in ("go: not found", "go: command not found")),
+                    "Podman fixture did not retain the failed Go probe")
+            recovery = reward["details"]["skill_execution"]["error_recovery"]
+            failures = [row for row in recovery["failures"] if row["failed_cmd"] == PODMAN_PROBE]
+            require(len(failures) == 1 and failures[0]["fault_kind"] == "agent_tool_choice"
+                    and recovery["environment_faults"] == 0, "Optional Go probe blocked native grading")
+            direct_inspection["optional_go_probe"] = "agent_tool_choice"
     custom = None
     if (verifier / "custom_reward.json").exists():
         metrics = read_json(verifier / "custom_reward.json")["custom_metrics"]
@@ -236,9 +251,10 @@ def inspect_trial(result_path, *, preflight, suite):
             "custom": custom, "teardown_complete": teardown, **direct_inspection}
 
 
-def qualify_publication(root, destination, name):
+def qualify_publication(root, destination, name, mode, revision, fixture_agent):
     """Check the artifact boundary without creating a candidate history record."""
     import skill_evidence as evidence
+    import skill_reports as reports
 
     benchmark_artifacts(native.ROOT, root, name, destination)
     original = evidence.project(evidence.normalize_behavioral(root, name, native_layout=True))
@@ -249,7 +265,23 @@ def qualify_publication(root, destination, name):
         keys = ("id", "score", "scores", "deterministic_gate", "deterministic_scores")
         require(all(observed[key] == published[key] for key in keys),
                 "Redaction changed a released trial's measurements")
-    require(retained["dataset"]["case_ids"] == list(CASES[name]), "Unexpected released publication fixture scope")
+    require(retained["dataset"]["case_ids"] == sorted(CASES[name]), "Unexpected released publication fixture scope")
+    if name == "podman":
+        # Fixture identity is admitted only for this isolated publication check.
+        with (patch.object(native, "validate_collected_pair",
+                           wraps=partial(native.validate_collected_pair, agent_selector=fixture_agent)),
+              patch.dict(os.environ, GITHUB_SHA=revision)):
+            scores = native.score_record(native.ROOT, root, name, mode, revision)
+            reports.validate_released_metrics(scores, native.ROOT, name, revision, mode=mode)
+            public = destination.parent / "public"
+            reports.public_benchmark(native.ROOT, root, name, mode, public)
+        record_path, = (public / "skills" / name / "behavioral").glob("*/public-report.json")
+        record = read_json(record_path)
+        evidence.validate_public(record)
+        require(record["availability"]["status"] == "complete" and record["policy"]["published_id"] == scores["series"]
+                and len(record["observations"]) == 2 * len(CASES[name]) * MODES[mode],
+                "Podman fixture public report lacks the complete released population")
+        retained["availability"].update(status="incomplete", reasons=["coverage_missing"])
     try:
         evidence.require_released_report_population(retained)
     except ValueError as error:
@@ -271,25 +303,12 @@ def qualify(output, name, revision, *, mode="standard"):
     fixtures = controls(output / "fixtures", name)
     disconnected = output / "fixtures/disconnected.yaml"
     disconnected.write_text("services:\n  main:\n    network_mode: none\n")
-    local_skill = native.local_skill
     gh_task = native.configure_gh_task
     podman_task = native.configure_openai_task
     pester_task = native.configure_pester_task
     build = runner.build_harbor_run_command
     launch_environment = runner._harbor_launch_environment
     workspace = native.ROOT
-    subset = None
-    if name == "podman":
-        subset = output / "fixture-source/podman"
-        shutil.copytree(local_skill(workspace, name, dataset=True), subset)
-        subprocess.run(["git", "init", "--quiet", "--template=", str(subset)], check=True, timeout=20,
-                       env={**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"})
-        source = subset / "evals/evals.json"
-        dataset = read_json(source)
-        dataset["evals"] = [row for row in dataset["evals"] if str(row["id"]) in CASES[name]]
-        require(tuple(str(row["id"]) for row in dataset["evals"]) == CASES[name], "Unexpected Podman fixture scope")
-        write_json(source, dataset)
-
     fixture_agent = "qualify_native_execution:" + {
         "gh": "GhFixture", "podman": "PodmanFixture", pester.NAME: "PesterFixture",
     }[name]
@@ -324,8 +343,7 @@ def qualify(output, name, revision, *, mode="standard"):
         isolate_task(task, standard_judges=False)
 
     root = output / "run"
-    with (patch.object(native, "local_skill", return_value=subset),
-          patch.object(native, "configure_gh_task", side_effect=configure_gh),
+    with (patch.object(native, "configure_gh_task", side_effect=configure_gh),
           patch.object(native, "configure_openai_task", side_effect=configure_podman),
           patch.object(native, "configure_pester_task", side_effect=configure_pester)):
         native.prepare(workspace, root, name, mode, revision,
@@ -384,25 +402,33 @@ def qualify(output, name, revision, *, mode="standard"):
         require(str(error) == "Released trial summary differs from the complete arm", "Wrong trial population rejection")
     else:
         raise ValueError("Released score projection accepted a substituted trial identity")
-    rejection = {"podman": "Prepared benchmark scope differs",
+    rejection = {"podman": "Released trial identity or policy differs",
                  "gh": "Released score report requires the full authored gh cohort"}[name]
     try:
         native.score_record(workspace, root, name, mode, revision)
     except ValueError as error:
         require(str(error) == rejection, "Native fixture was rejected at the wrong report boundary")
     else:
-        raise ValueError("Partial native fixture entered the full-cohort score report")
-    qualify_publication(root, output / "retained", name)
+        raise ValueError("Native fixture entered the production score report")
+
+    if name == "podman":
+        require(sum(trial.get("optional_go_probe") == "agent_tool_choice" for trial in observed["podman-codex-with"])
+                == attempts, "Missing hosted optional Go probe evidence")
+    qualify_publication(root, output / "retained", name, mode, revision, fixture_agent)
     if name == "gh":
         for arm, gate in (("with", 1), ("without", 0)):
             expected = {"gh_evidence": 1, "gh_activation": gate, native.GH_ACCESS_METRIC: gate, "gh_gate": gate}
             require(all(trial["custom"] == expected for trial in observed["gh-codex-" + arm]),
                     "Released grouped custom grader changed its expected authorization outcomes")
-    receipt = {"schema_version": 2, "revision": revision, "producer": native.current_producer(name),
-               "patch_sha256": native.NATIVE_PATCH_DIGEST, "suite": name, "cases": cases, "observed": observed,
+    versions = native.native_versions(owner=native.current_producer(name))
+    receipt = {"schema_version": 2, "revision": revision, "producer": versions["producer_profile"],
+               "patch_sha256": versions["patch_sha256"], "suite": name, "cases": cases, "observed": observed,
                "mode": mode, "scored_attempts": 2 * len(cases) * attempts, "provider_requests": 0, "history_eligible": False,
                "full_cohort_report_rejected": True, "redacted_replay_verified": True,
                "origin": "non_forwarding_fixture"}
+    if name == "podman":
+        receipt.update(full_fixture_public_projection=True, source_tree_digest=versions["source_tree_digest"],
+                       score_series=native.score_series(name, mode))
     if not all(trial["teardown_complete"] for trials in observed.values() for trial in trials):
         write_json(output / "failure.json", {**receipt, "status": "teardown_incomplete"})
         raise ValueError("Fixture left Compose resources")

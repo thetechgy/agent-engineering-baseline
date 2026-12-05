@@ -1473,7 +1473,7 @@ def validate_policy(value, *, custom_only=False, static=False):
             'Unsupported candidate producer identity')
     closed(value, ('id', 'published_id', 'provenance', 'patch_digest', 'fields', 'metric_set', 'judge', 'attempts') + (('producer_profile', 'scoring_policy') if candidate else ()))
     if candidate:
-        require(candidate not in (profiles.NATIVE_1720, profiles.NATIVE_1730, profiles.NATIVE_140) or custom_only, 'Scored launcher requires custom-only grading')
+        require(candidate not in profiles.NATIVE_LAUNCHERS or custom_only, 'Scored launcher requires custom-only grading')
         require(value['judge']['enabled'] is False, 'Offline candidate judging must remain unavailable')
         require(value['producer_profile'] == candidate['id'] and value['scoring_policy'] == ('custom-overall-v1' if custom_only else candidate['scoring']), 'Unsupported candidate scoring profile')
         require(value['fields']['harbor'] == candidate['harbor'] and value['fields']['python'] == candidate['python'], 'Contradictory candidate policy')
@@ -1542,7 +1542,7 @@ def make_policy(fields=None, patch=None, metric_set=None, judge=None, attempts=N
     revision = value['fields']['evaluator_revision']
     diagnostic = native_diagnostic_profile(revision, patch, producer) if metric_set == 'custom-only' else None
     candidate = diagnostic or profiles.candidate_revision(revision, patch=patch)
-    if candidate in (profiles.NATIVE_1720, profiles.NATIVE_1730, profiles.NATIVE_140) and metric_set != 'custom-only':
+    if candidate in profiles.NATIVE_LAUNCHERS and metric_set != 'custom-only':
         candidate = None  # The same build also owns the released standard benchmark.
     if published not in static_evaluator.STATIC_PRODUCERS and candidate:
         value.update(producer_profile=candidate['id'], scoring_policy='custom-overall-v1' if metric_set == 'custom-only' else candidate['scoring'])
@@ -1764,10 +1764,11 @@ def validate_evidence(data, *, public=False, _observed_at=None):
                      and policy['fields']['evaluator_revision'] == profiles.NATIVE_140['revision']
                      and released_policy_identity(policy, custom_only=False, static=False))
     if rubric_checks:
-        from benchmark_native import DIRECT_EVIDENCE_PRODUCER, score_series
+        from benchmark_native import PODMAN_DIRECT_PRODUCERS, score_series
 
-        rubric_checks = policy['published_id'] == score_series(
-            'podman', policy['attempts']['mode'], owner=DIRECT_EVIDENCE_PRODUCER)
+        rubric_checks = policy['published_id'] in {
+            score_series('podman', policy['attempts']['mode'], owner=owner) for owner in PODMAN_DIRECT_PRODUCERS
+        }
     seen = set(); native_ids = set(); observation_ids = set()
     for obs in data['observations']:
         obs_fields = OBSERVATION_FIELDS + security_observation_fields(obs, data, references)
@@ -2741,7 +2742,7 @@ def _normalize_behavioral_v1(root, name, selected=None, workspace=ROOT, *, nativ
     producer = validate_runtime_versions(versions, historical_read=benchmark_meta is None)
     released_native = False
     if versions.get('producer_profile') is not None and producer.get('id') == versions['producer_profile']:
-        from benchmark_native import DIRECT_EVIDENCE_PRODUCER, NATIVE_OWNERS, released_policy, score_series
+        from benchmark_native import NATIVE_OWNERS, PODMAN_DIRECT_PRODUCERS, released_policy, score_series
 
         released_native = producer['id'] in NATIVE_OWNERS
     if released_native:
@@ -2905,7 +2906,7 @@ def _normalize_behavioral_v1(root, name, selected=None, workspace=ROOT, *, nativ
     policy = make_policy(declared_fields, patch_digest,
                          result.get('metric_set'), {k: judge.get(k) for k in ('model', 'provider', 'enabled')},
                          attempts, 'runtime_recorded', provenance.get('policy_id'), producer=versions.get('producer_profile'))
-    rubric_checks = released_native and owner == DIRECT_EVIDENCE_PRODUCER
+    rubric_checks = released_native and owner in PODMAN_DIRECT_PRODUCERS
     if not provenance.get('policy') or maximum is None:
         limitations.add('metadata_missing')
     data = evidence(name, 'behavioral', ids, src, policy); data['run_id'] = run.name

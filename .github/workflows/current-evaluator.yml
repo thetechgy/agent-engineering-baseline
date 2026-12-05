@@ -500,13 +500,24 @@ jobs:
           version: '0.13.12'
           enable-cache: false
       - name: Install the pinned released launcher owner
-        run: bash .github/scripts/setup-static-evaluator.sh native-benchmark-140
+        run: |
+          if [ "$QUALIFICATION_SKILL" = podman ]; then
+            bash .github/scripts/setup-static-evaluator.sh native-benchmark-140-podman
+          else
+            bash .github/scripts/setup-static-evaluator.sh native-benchmark-140
+          fi
       - name: Verify released execution evidence without inference
         env:
           GRADING_PATCH_CHILD: '1'
           CURRENT_NATIVE_CONTROLS: '1'
           PYTHONPATH: .github/tests
         run: '"$SKILL_NATIVE_BENCHMARK_PYTHON" -B -m unittest test_grading_evidence.GradingEvidenceTests -v'
+      - name: Verify the Podman dependency classifier
+        if: matrix.suite == 'podman'
+        env:
+          PODMAN_DEPENDENCY_CONTROLS: '1'
+          PYTHONPATH: .github/tests
+        run: '"$SKILL_NATIVE_BENCHMARK_PYTHON" -B -m unittest test_podman_direct_evidence.PodmanDirectEvidenceTests.test_dependency_attribution_through_the_installed_podman_owner'
       - name: Verify the paired launcher through its preflight boundary
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"

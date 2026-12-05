@@ -18,7 +18,12 @@ CURRENT_RELEASE = json.loads((Path(__file__).resolve().parents[1] / 'evals/evalu
 NATIVE_1720 = json.loads((Path(__file__).resolve().parents[1] / 'evals/evaluator-1.2.1-benchmark-launcher-1720-v1.json').read_text())
 NATIVE_1730 = json.loads((Path(__file__).resolve().parents[1] / 'evals/evaluator-1.2.1-benchmark-launcher-1730-v1.json').read_text())
 NATIVE_140 = json.loads((Path(__file__).resolve().parents[1] / 'evals/evaluator-1.4.0-benchmark-launcher-v1.json').read_text())
-CANDIDATES = (CANDIDATE, NEXT, RETAINED_NEXT, ACCOUNTING, CURRENT_RELEASE, RELEASE_BENCHMARK, RETAINED_RELEASE_BENCHMARK, NATIVE_1720, NATIVE_1730, NATIVE_140)
+PODMAN_DEPENDENCY = json.loads((Path(__file__).resolve().parents[1] / 'evals/podman-direct-evidence-v2.json').read_text())
+NATIVE_140_PODMAN = {**NATIVE_140, 'id': PODMAN_DEPENDENCY['producer_profile'],
+                     **{key: PODMAN_DEPENDENCY[key] for key in ('patch_sha256', 'source_tree_digest')}}
+NATIVE_LAUNCHERS = (NATIVE_1720, NATIVE_1730, NATIVE_140, NATIVE_140_PODMAN)
+CANDIDATES = (CANDIDATE, NEXT, RETAINED_NEXT, ACCOUNTING, CURRENT_RELEASE, RELEASE_BENCHMARK,
+              RETAINED_RELEASE_BENCHMARK, *NATIVE_LAUNCHERS)
 BENCHMARK_ACCOUNTING = json.loads((Path(__file__).resolve().parents[1] / 'evals/benchmark-090-accounting-v1.json').read_text())
 
 
