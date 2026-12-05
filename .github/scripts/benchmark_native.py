@@ -23,7 +23,7 @@ import gh_candidate
 import gh_evaluations as gh
 import pester_evaluations as pester
 from skill_reports import (MODES, PESTER_ADMISSION_PROFILE, PESTER_ADMISSION_PURPOSE, PESTER_PROBE_PROFILE,
-                           PESTER_PROBE_PURPOSE, POLICY, RETAINED_GH_REVISION,
+                           PESTER_PROBE_PURPOSE, PESTER_TYPE_PROFILE, PESTER_TYPE_PURPOSE, POLICY, RETAINED_GH_REVISION,
                            benchmark_options, benchmark_policy, local_skill, read_json, recover_benchmark, require, write_json)
 
 
@@ -36,7 +36,7 @@ NATIVE_PRODUCER = "skillevaluator-1.4.0-benchmark-native-v1"
 PESTER_CAPTURE_PURPOSES = {
     CODEX_1720_PRODUCER: "benchmark-1720",
     CODEX_1730_PRODUCER: "benchmark-1730",
-    NATIVE_PRODUCER: PESTER_PROBE_PURPOSE,
+    NATIVE_PRODUCER: PESTER_TYPE_PURPOSE,
 }
 NATIVE_BUILD = ROOT / ".github/evals/native-build-1720-v1.json"
 PREVIOUS_SOURCE_DIGEST = "sha256:e302395bf4615c57bfeb936e6c097e6b2a22ec80b2179e3351e7b1d361231613"
@@ -297,11 +297,13 @@ def pester_capture_purpose(owner, profile_id=None):
         return "benchmark-1730"
     if owner == NATIVE_PRODUCER and profile_id == PESTER_ADMISSION_PROFILE:
         return PESTER_ADMISSION_PURPOSE
+    if owner == NATIVE_PRODUCER and profile_id == PESTER_PROBE_PROFILE:
+        return PESTER_PROBE_PURPOSE
     return PESTER_CAPTURE_PURPOSES.get(owner)
 
 
 def dataset_profile(name):
-    return {"gh": GH_DATASET_PROFILE, pester.NAME: PESTER_PROBE_PROFILE, "podman": DIRECT_EVIDENCE_DATASET}[name]
+    return {"gh": GH_DATASET_PROFILE, pester.NAME: PESTER_TYPE_PROFILE, "podman": DIRECT_EVIDENCE_DATASET}[name]
 
 
 def dataset_sha256(skill):
@@ -337,7 +339,7 @@ def prepare(workspace, root, name, mode, revision, *, gh_cases=None):
     if name == "gh":
         skill = stage_gh(workspace, root / "bundle/gh", gh_cases, current=True)
     elif name == pester.NAME:
-        from pester_probe_admission import apply as apply_admission
+        from pester_type_admission import apply as apply_admission
 
         skill = pester.stage(workspace, root / "bundle" / name, launch=read_json(NATIVE_BUILD))
         apply_admission(skill, (entry["id"] for entry in pester.dataset(workspace)))

@@ -5,7 +5,9 @@ Describe 'Get-RetryDelay' {
         @{ BaseMilliseconds = 15; Attempt = 3; Expected = 60 }
         @{ BaseMilliseconds = 21; Attempt = 4; Expected = 168 }
     ) {
-        Get-RetryDelay -Attempt $Attempt -BaseMilliseconds $BaseMilliseconds | Should-Be $Expected
+        $result = Get-RetryDelay -Attempt $Attempt -BaseMilliseconds $BaseMilliseconds
+        $result | Should -BeOfType -ExpectedType ([int])
+        $result | Should-Be $Expected
     }
 
     It 'rejects <InvalidAttempt>' -TestCases @(
