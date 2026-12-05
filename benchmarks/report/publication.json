@@ -41,9 +41,26 @@
       "model": "GPT-6.2 Sol"
     }
   ],
-  "history_digest": "f7d709272ec465dc094e7cc1f12bcef6909e8eb6a41f856f5b0478eb0a9a7652",
+  "history_digest": "dcd7fc018c2397060552bafdf64a62ed5d56d37889376f9366da0135f4d151f9",
   "schema_version": 3,
   "slots": {
+    "confirmation--powershell-pester-6": {
+      "members": {
+        "inventory/inventory.json": "c226c774b6b0bef277a4621d4396da833e3623c9dfb052ebbfa1444f3d55886b",
+        "skills/powershell-pester-6/behavioral/20261205_162727_3041_3b04f13e40e1/public-report.json": "f231867a447ec6acd018254213708d35fca7362c719cb3ecfc3d38c366784a5e"
+      },
+      "provenance": {
+        "archive_digest": "sha256:56be6deb03f57fad7396473bf03307d4c7f9804d202d3425451d3c6d425bbe18",
+        "artifact_id": 15942748227,
+        "attempt": 1,
+        "event": "workflow_dispatch",
+        "repository": "thetechgy/agent-engineering-baseline",
+        "revision": "b3bd98d3317520be047d8d4ad284bb84ebe6e957",
+        "run_id": 47541958282,
+        "workflow_id": 361827575,
+        "workflow_path": ".github/workflows/benchmark-skills.yml"
+      }
+    },
     "oracle--powershell-pester-6": {
       "members": {
         "inventory/inventory.json": "c226c774b6b0bef277a4621d4396da833e3623c9dfb052ebbfa1444f3d55886b",
