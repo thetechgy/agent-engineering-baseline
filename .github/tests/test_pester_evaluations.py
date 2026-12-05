@@ -155,6 +155,39 @@ class BenchmarkAdmissionTests(unittest.TestCase):
             ('001', "Should-ContainCollection -Actual @(1) -Expected @(1)", 'admitted'),
             ('001', "Should-ContainCollection -Actual @(1) -Expected @(1) -IgnoreOrder", 'unsupported'),
         )
+        self.assert_admission_controls(runner_bytes, controls)
+
+    @unittest.skipUnless(shutil.which('pwsh'), 'Requires the PowerShell parser')
+    def test_probe_successor_preserves_module_and_argument_boundaries(self):
+        from pester_benchmark_admission import runner_bytes
+        from pester_probe_admission import staged_bytes
+
+        additions = (
+            "Mock -ModuleName Probe Test-ProbeConnection { $true }",
+            "Should-Invoke -ModuleName Probe Test-ProbeConnection -ExclusiveFilter { $Target -ceq 'service.invalid' }",
+            "$true | Should -BeTrue; $false | Should -BeFalse",
+            "Should -BeOfType -ActualValue 'value' -ExpectedType ([string]); "
+            "Should -BeOfType -ActualValue $true -ExpectedType ([bool])",
+        )
+        self.assert_admission_controls(runner_bytes, [('003', script, 'unsupported') for script in additions])
+        controls = [
+            *[('003', script, 'admitted') for script in additions],
+            ('002', "$true | Should -BeTrue", 'unsupported'),
+            ('003', "Mock -ModuleName Probe $dependency { $true }", 'unsupported'),
+            ('003', "Mock -ModuleName Other Test-ProbeConnection { $true }", 'unsupported'),
+            ('003', "Mock -ModuleName Probe OtherCommand { $true }", 'unsupported'),
+            ('003', "Should-Invoke -ModuleName Probe $dependency", 'unsupported'),
+            ('003', "Should-Invoke -ModuleName Probe Test-ProbeConnection -ExclusiveFilter $filter", 'unsupported'),
+            ('003', "Should-Invoke Test-ProbeConnection -ExclusiveFilter { Get-Content /tests/entry.json }", 'unsupported'),
+            ('003', "Should-Invoke Test-ProbeConnection -ExclusiveFilter { $env:HOME }", 'unsupported'),
+            ('003', "Should-NotInvoke Test-ProbeConnection -ExclusiveFilter { $true }", 'unsupported'),
+            ('003', "Should -BeOfType -ActualValue $true -ExpectedType $type", 'unsupported'),
+            ('003', "Should -BeOfType -ActualValue 1 -ExpectedType ([int])", 'unsupported'),
+            ('003', "Should -BeTrue -ActualValue $true -ExpectedType ([bool])", 'unsupported'),
+        ]
+        self.assert_admission_controls(lambda raw: staged_bytes('Runner.ps1', raw), controls)
+
+    def assert_admission_controls(self, runner_bytes, controls):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             runner = root / 'Runner.ps1'
@@ -299,7 +332,7 @@ class NativeStagingTests(unittest.TestCase):
             path, = (root / 'public' / 'skills' / pilot.NAME / 'behavioral').glob('*/public-report.json')
             public = reports.read_json(path)
             self.assertEqual(public['availability']['status'], 'complete')
-            self.assertEqual(public['custom']['profile_id'], 'pester-pilot-v6')
+            self.assertEqual(public['custom']['profile_id'], reports.PESTER_PROBE_PROFILE)
             self.assertEqual(public['custom']['agent_version'], '0.173.0')
             self.assertEqual(public['custom']['runtime']['powershell'], '7.7.0')
             public['custom']['agent_version'] = '0.171.0'
