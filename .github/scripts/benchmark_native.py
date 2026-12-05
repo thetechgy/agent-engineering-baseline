@@ -15,9 +15,10 @@ import sys
 import tomllib
 
 from benchmark_podman import (CODEX_PROFILE, DIRECT_EVIDENCE_DATASET, DIRECT_EVIDENCE_PRODUCER,
-                              DIRECT_EVIDENCE_SHA256, PODMAN_DEPENDENCY_POLICY, PODMAN_DEPENDENCY_PRODUCER,
-                              PODMAN_DIRECT_PRODUCERS, codex_members, configure_agent, configure_openai_task,
-                              direct_evidence_bytes)
+                              DIRECT_EVIDENCE_SHA256, PODMAN_BUILD, PODMAN_BUILD_PRODUCERS,
+                              PODMAN_DEPENDENCY_PRODUCER, PODMAN_DIRECT_POLICIES, PODMAN_DIRECT_PRODUCERS,
+                              PODMAN_SYSTEMCTL_PRODUCER, codex_members, configure_agent, configure_image,
+                              configure_openai_task, direct_evidence_bytes, task_build)
 import evaluator_profiles as profiles
 import gh_candidate
 import gh_evaluations as gh
@@ -61,6 +62,7 @@ for producer, launcher in ((CODEX_1720_PRODUCER, profiles.NATIVE_1720),
         'patch_sha256': launcher['patch_sha256'],
     }
 NATIVE_OWNERS[DIRECT_EVIDENCE_PRODUCER] = NATIVE_OWNERS[NATIVE_PRODUCER]
+NATIVE_OWNERS[PODMAN_SYSTEMCTL_PRODUCER] = NATIVE_OWNERS[PODMAN_DEPENDENCY_PRODUCER]
 NATIVE_PATCH_DIGEST = profiles.NATIVE_140['patch_sha256']
 BACKENDS = {"podman": "aeb-benchmark-docker", "gh": "aeb-gh-fixture"}
 DIAGNOSTIC_BACKEND = BACKENDS["podman"]
@@ -237,7 +239,7 @@ def native_owner(revision, patch, *, producer=None, suite=None, mode=None, serie
 
 
 def current_producer(name):
-    return PODMAN_DEPENDENCY_PRODUCER if name == "podman" else NATIVE_PRODUCER
+    return PODMAN_SYSTEMCTL_PRODUCER if name == "podman" else NATIVE_PRODUCER
 
 
 def native_profile(*, backend=None, owner=NATIVE_PRODUCER):
@@ -276,11 +278,24 @@ def validate_adoption(workspace, name=None):
             "Released production benchmark policy differs")
     if name == "podman":
         owner = current_producer(name)
-        require(read_json(workspace / PODMAN_DEPENDENCY_POLICY) == {
-            "producer_profile": owner, "dataset_profile": DIRECT_EVIDENCE_DATASET,
-            "instruction_sha256": DIRECT_EVIDENCE_SHA256,
-            **{key: NATIVE_OWNERS[owner][key] for key in ("patch_sha256", "source_tree_digest")},
-        }, "Released Podman dependency attribution policy differs")
+        require(read_json(workspace / PODMAN_DIRECT_POLICIES[owner]) == podman_producer_policy(workspace, owner),
+                "Released Podman producer policy differs")
+
+
+def podman_producer_policy(workspace, owner):
+    policy = {"producer_profile": owner, "dataset_profile": DIRECT_EVIDENCE_DATASET,
+              "instruction_sha256": DIRECT_EVIDENCE_SHA256}
+    if owner != DIRECT_EVIDENCE_PRODUCER:
+        policy.update({key: NATIVE_OWNERS[owner][key] for key in ("patch_sha256", "source_tree_digest")})
+    if owner in PODMAN_BUILD_PRODUCERS:
+        _, digest = task_build(workspace, owner)
+        policy.update(build_profile=PODMAN_BUILD, build_sha256=digest)
+    return policy
+
+
+def podman_preparation(workspace, owner):
+    _, digest = task_build(workspace, owner)
+    return {"instruction_sha256": DIRECT_EVIDENCE_SHA256, "task_build_sha256": digest}
 
 
 def validate_runtime(name=None):
@@ -354,6 +369,7 @@ def prepare(workspace, root, name, mode, revision, *, gh_cases=None):
         manifest = prepare_gh_manifest(skill, root).name
     elif name == "podman":
         direct_evidence_bytes()
+        validate_adoption(workspace, name)
         assets = root / "archive"
         assets.mkdir(mode=0o700)
         acquire(read_json(CODEX_PROFILE), assets)
@@ -366,11 +382,11 @@ def prepare(workspace, root, name, mode, revision, *, gh_cases=None):
         "dataset_sha256": dataset_sha256(skill), "gh_manifest": manifest,
         **({"gh_upstream_revision": gh.UPSTREAM} if name == "gh" else {}),
         **({"pester_bundle_sha256": pester_bundle_sha256(skill)} if name == pester.NAME else {}),
-        **({"instruction_sha256": DIRECT_EVIDENCE_SHA256} if name == "podman" else {}),
+        **(podman_preparation(workspace, versions["producer_profile"]) if name == "podman" else {}),
     })
 
 
-def podman_finalizer(skill, assets, emitted):
+def podman_finalizer(skill, assets, build, emitted):
     from skillevaluator.tier3.case_ids import validate_case_ids
     from skillevaluator.tier3.dataset_utils import load_dataset_entries
 
@@ -388,6 +404,7 @@ def podman_finalizer(skill, assets, emitted):
             instruction = task / "instruction.md"
             require(not instruction.is_symlink() and instruction.read_bytes() == cases[task.name],
                     "Staged Podman prompt differs from the authored case")
+            configure_image(task, build)
             configure_agent(task, case=task.name, with_skill=GH_ARMS[arm], direct_evidence=True)
             configure_openai_task(task, assets, profile)
             require(instruction.read_bytes() == cases[task.name] + guidance,
@@ -453,7 +470,7 @@ def validate_preparation(workspace, root, name, mode, revision):
                           "dataset_sha256": dataset_sha256(skill), "gh_manifest": prepared.get("gh_manifest"),
                           **({"gh_upstream_revision": gh.UPSTREAM} if name == "gh" else {}),
                           **({"pester_bundle_sha256": pester_bundle_sha256(skill)} if name == pester.NAME else {}),
-                          **({"instruction_sha256": DIRECT_EVIDENCE_SHA256} if name == "podman" else {})},
+                          **(podman_preparation(workspace, current_producer(name)) if name == "podman" else {})},
             "Prepared benchmark scope differs")
     return root, skill, prepared
 
@@ -476,8 +493,11 @@ def execute(workspace, root, name, mode, revision, key, *, progress_reporter=Non
         finalizer = partial(gh_finalizer, manifest)
     else:
         require(prepared["gh_manifest"] is None, "Unexpected isolated benchmark approval manifest")
-        finalizer = (partial(pester_finalizer, skill) if name == pester.NAME
-                     else partial(podman_finalizer, skill, root / "archive"))
+        if name == pester.NAME:
+            finalizer = partial(pester_finalizer, skill)
+        else:
+            build, _ = task_build(workspace, prepared["producer_profile"])
+            finalizer = partial(podman_finalizer, skill, root / "archive", build)
 
     options = benchmark_options(name)
     include = [skill.parent / gh.COMPETING] if name == "gh" else None
@@ -706,6 +726,8 @@ def released_policy(name, *, owner=None, gh_revision=None):
         if name == "gh":
             require(gh_revision == gh.UPSTREAM, "Unreviewed upstream attribution for current release")
             policy["task_build"] = read_json(NATIVE_BUILD)["build"]
+    if owner in PODMAN_BUILD_PRODUCERS:
+        policy["task_build"], _ = task_build(ROOT, owner)
     return {**policy, "grading": options["grading_mode"], "workspace_mode": options["workspace_mode"],
             "evaluator_revision": profile["revision"], "harbor": profile["harbor"],
             "python": profile["python"], "environment": BACKENDS[name],

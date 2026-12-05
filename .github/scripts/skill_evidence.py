@@ -1383,7 +1383,13 @@ def validate_build(value):
     closed(value, ('base_image', 'apt_snapshot', 'apt_packages'))
     require(type(value['base_image']) is str and bool(re.fullmatch(r'[a-z0-9./:_-]+@sha256:[0-9a-f]{64}', value['base_image'])), 'Invalid base image')
     require(type(value['apt_snapshot']) is str and bool(re.fullmatch(r'[0-9]{8}T[0-9]{6}Z', value['apt_snapshot'])), 'Invalid apt snapshot')
-    closed(value['apt_packages'], reports.GH_TASK_BUILD['apt_packages'])
+    require(type(value['apt_packages']) is dict, 'Invalid apt packages')
+    package_names = reports.GH_TASK_BUILD['apt_packages']
+    if 'systemd' in value['apt_packages']:
+        from benchmark_podman import PODMAN_BUILD_PACKAGES
+
+        package_names = PODMAN_BUILD_PACKAGES
+    closed(value['apt_packages'], package_names)
     for version in value['apt_packages'].values():
         token(version)
 
@@ -2742,7 +2748,8 @@ def _normalize_behavioral_v1(root, name, selected=None, workspace=ROOT, *, nativ
     producer = validate_runtime_versions(versions, historical_read=benchmark_meta is None)
     released_native = False
     if versions.get('producer_profile') is not None and producer.get('id') == versions['producer_profile']:
-        from benchmark_native import NATIVE_OWNERS, PODMAN_DIRECT_PRODUCERS, released_policy, score_series
+        from benchmark_native import (NATIVE_OWNERS, PODMAN_BUILD_PRODUCERS, PODMAN_DIRECT_PRODUCERS,
+                                      podman_preparation, released_policy, score_series)
 
         released_native = producer['id'] in NATIVE_OWNERS
     if released_native:
@@ -2760,7 +2767,12 @@ def _normalize_behavioral_v1(root, name, selected=None, workspace=ROOT, *, nativ
                 revision(gh_revision)
                 fields += ('gh_upstream_revision',)
         expected = released_policy(name, owner=owner, gh_revision=gh_revision)
-        if 'instruction_sha256' in expected:
+        if owner in PODMAN_BUILD_PRODUCERS:
+            build = podman_preparation(ROOT, owner)
+            fields += tuple(build)
+            require(all(prepared.get(key) == value for key, value in build.items()),
+                    'Released Podman preparation digests differ from its profile')
+        elif 'instruction_sha256' in expected:
             fields += ('instruction_sha256',)
             require(prepared.get('instruction_sha256') == expected['instruction_sha256'],
                     'Released Podman instruction digest differs from its profile')
