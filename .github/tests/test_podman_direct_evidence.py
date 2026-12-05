@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / ".github/scripts"))
 
 import benchmark_native as native
-from benchmark_podman import DIRECT_EVIDENCE_INSTRUCTIONS, stage_tasks
+from benchmark_podman import DIRECT_EVIDENCE_INSTRUCTIONS, PODMAN_DEPENDENCY_PRODUCER, stage_tasks, task_build
 from skill_reports import local_skill, read_json
 
 NATIVE_RUNTIME = (
@@ -38,8 +38,9 @@ class PodmanDirectEvidenceTests(unittest.TestCase):
                                            grading_mode="default", custom_dockerfile_mode="disabled")
                 for arm, present in native.GH_ARMS.items()
             }}
+            build, _ = task_build(ROOT, native.current_producer("podman"))
             with patch.object(native, "configure_openai_task") as install_runtime:
-                native.podman_finalizer(skill, root / "archive", emitted)
+                native.podman_finalizer(skill, root / "archive", build, emitted)
             self.assertEqual(install_runtime.call_count, 2 * len(cases))
             for arm, with_skill in native.GH_ARMS.items():
                 retained_root = root / f"retained-{with_skill}"
@@ -52,8 +53,15 @@ class PodmanDirectEvidenceTests(unittest.TestCase):
                         original = (before / "instruction.md").read_bytes()
                         self.assertNotIn(guidance, original)
                         self.assertEqual((after / "instruction.md").read_bytes(), original + guidance)
-                        for member in ("task.toml", "environment/Dockerfile", "tests/entry.json"):
+                        for member in ("task.toml", "tests/entry.json"):
                             self.assertEqual((after / member).read_bytes(), (before / member).read_bytes())
+                        image = (after / "environment/Dockerfile").read_text()
+                        original_image = (before / "environment/Dockerfile").read_text()
+                        self.assertTrue(image.startswith(f"FROM {build['base_image']}\n"))
+                        self.assertIn(f"systemd={build['apt_packages']['systemd']}", image)
+                        self.assertIn("signed-by=/usr/share/keyrings/debian-archive-keyring.gpg", image)
+                        self.assertEqual(image.split("&& rm -rf /var/lib/apt/lists/*\n")[1],
+                                         original_image.split("&& rm -rf /var/lib/apt/lists/*\n")[1])
 
     @unittest.skipUnless(os.getenv("PODMAN_DEPENDENCY_CONTROLS") == "1", "Requires the Podman-only launcher")
     def test_dependency_attribution_through_the_installed_podman_owner(self):
@@ -82,7 +90,16 @@ class PodmanDirectEvidenceTests(unittest.TestCase):
 
         native.validate_adoption(ROOT, "podman")
         v1 = native.DIRECT_EVIDENCE_PRODUCER
-        v2 = native.current_producer("podman")
+        v2 = PODMAN_DEPENDENCY_PRODUCER
+        active_owner = native.current_producer("podman")
+        self.assertEqual(native.score_series("podman", "standard", owner=v2), "1a4e9f0401b2ee2a")
+        self.assertEqual(native.score_series("podman", "confirmation", owner=v2), "d54e29a78c286a3b")
+        self.assertEqual(native.native_versions(owner=v2)["patch_sha256"],
+                         native.native_versions(owner=active_owner)["patch_sha256"])
+        self.assertEqual(native.native_versions(owner=v2)["source_tree_digest"],
+                         native.native_versions(owner=active_owner)["source_tree_digest"])
+        self.assertEqual(len({native.score_series("podman", mode, owner=owner)
+                             for owner in (v1, v2, active_owner) for mode in native.MODES}), 6)
         retained = native.released_policy("podman", owner=v1)
         active = native.released_policy("podman")
         self.assertEqual(active["instruction_sha256"], native.DIRECT_EVIDENCE_SHA256)
@@ -116,6 +133,13 @@ class PodmanDirectEvidenceTests(unittest.TestCase):
                 validate_released_metrics(mismatched, ROOT, "podman", common["revision"], mode="standard", historical=True)
         with self.assertRaisesRegex(ValueError, "history series differs"):
             validate_released_metrics({**new, "series": old["series"]}, ROOT, "podman", common["revision"], mode="standard")
+        previous = {**new, "policy": native.released_policy("podman", owner=v2),
+                    "series": native.score_series("podman", "standard", owner=v2)}
+        validate_released_metrics(previous, ROOT, "podman", common["revision"], mode="standard", historical=True)
+        for record in ({**new, "series": previous["series"]}, {**previous, "series": new["series"]}):
+            with self.assertRaisesRegex(ValueError, "history series differs"):
+                validate_released_metrics(record, ROOT, "podman", common["revision"],
+                                          mode="standard", historical=True)
         modified = {**new, "policy": {**active, "instruction_sha256": "0" * 64}}
         with self.assertRaisesRegex(ValueError, "history producer or policy differs"):
             validate_released_metrics(modified, ROOT, "podman", common["revision"], mode="standard")

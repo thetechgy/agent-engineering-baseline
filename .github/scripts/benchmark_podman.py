@@ -1,8 +1,10 @@
 """Stage Podman benchmark cases through the released evaluator projector."""
 
 import hashlib
+import json
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import tomllib
@@ -17,7 +19,17 @@ DIRECT_EVIDENCE_POLICY = ".github/evals/podman-direct-evidence-v1.json"
 DIRECT_EVIDENCE_PRODUCER = "skillevaluator-1.4.0-podman-direct-evidence-v1"
 PODMAN_DEPENDENCY_POLICY = ".github/evals/podman-direct-evidence-v2.json"
 PODMAN_DEPENDENCY_PRODUCER = "skillevaluator-1.4.0-podman-direct-evidence-v2"
-PODMAN_DIRECT_PRODUCERS = (DIRECT_EVIDENCE_PRODUCER, PODMAN_DEPENDENCY_PRODUCER)
+PODMAN_SYSTEMCTL_POLICY = ".github/evals/podman-direct-evidence-v3.json"
+PODMAN_SYSTEMCTL_PRODUCER = "skillevaluator-1.4.0-podman-direct-evidence-v3"
+PODMAN_BUILD = ".github/evals/podman-build-v1.json"
+PODMAN_BUILD_PACKAGES = ("bash", "curl", "git", "jq", "procps", "ripgrep", "systemd")
+PODMAN_DIRECT_POLICIES = {
+    DIRECT_EVIDENCE_PRODUCER: DIRECT_EVIDENCE_POLICY,
+    PODMAN_DEPENDENCY_PRODUCER: PODMAN_DEPENDENCY_POLICY,
+    PODMAN_SYSTEMCTL_PRODUCER: PODMAN_SYSTEMCTL_POLICY,
+}
+PODMAN_DIRECT_PRODUCERS = tuple(PODMAN_DIRECT_POLICIES)
+PODMAN_BUILD_PRODUCERS = (PODMAN_SYSTEMCTL_PRODUCER,)
 PODMAN_DEPENDENCY_PATCH = ".github/patches/skillevaluator-v1.4.0-podman-dependency-attribution.patch"
 DIRECT_EVIDENCE_DATASET = "podman-authored-direct-evidence-v1"
 DIRECT_EVIDENCE_SHA256 = "30a9d006f8a351b289b1d975393259e5e20ad92a10b1465e2b16b7b269fb19b2"
@@ -59,6 +71,55 @@ def stage_tasks(skill: Path, work: Path, *, cases: tuple[str, ...], with_skill: 
         configure_agent(task, case=case, with_skill=with_skill)
         tasks.append(task)
     return tuple(tasks)
+
+
+def task_build(workspace, owner):
+    policy = read_json(workspace / PODMAN_DIRECT_POLICIES[owner])
+    raw = (workspace / PODMAN_BUILD).read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    require(policy.get("build_profile") == PODMAN_BUILD and policy.get("build_sha256") == digest,
+            "Podman task build profile differs from its producer")
+    build = json.loads(raw)
+    require(set(build) == {"base_image", "apt_snapshot", "apt_packages"}
+            and re.fullmatch(r"python:3\.12-slim-trixie@sha256:[0-9a-f]{64}", build["base_image"])
+            and re.fullmatch(r"[0-9]{8}T[0-9]{6}Z", build["apt_snapshot"])
+            and set(build["apt_packages"]) == set(PODMAN_BUILD_PACKAGES)
+            and all(re.fullmatch(r"[0-9A-Za-z.+:~_-]+", version) for version in build["apt_packages"].values()),
+            "Invalid Podman task build profile")
+    return build, digest
+
+
+def configure_image(task, build):
+    """Replace the released generic apt layer and keep its generated runtime layers."""
+    path = task / "environment/Dockerfile"
+    source = path.read_text()
+    original = (
+        "FROM python:3.12-slim\n\n"
+        "RUN apt-get -o Acquire::Retries=3 update && \\\n"
+        "    apt-get -o Acquire::Retries=3 install -y --no-install-recommends \\\n"
+        "    bash curl git jq procps ripgrep \\\n"
+        "    && rm -rf /var/lib/apt/lists/*\n"
+    )
+    require(source.startswith(original), "Unexpected released Podman task image")
+    sources = [
+        f"deb [check-valid-until=no signed-by=/usr/share/keyrings/debian-archive-keyring.gpg] "
+        f"https://snapshot.debian.org/archive/{archive}/{build['apt_snapshot']}/ {suite} main"
+        for archive, suite in (("debian", "trixie"), ("debian-security", "trixie-security"))
+    ]
+    apt = "-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30"
+    packages = shlex.join(f"{package}={build['apt_packages'][package]}" for package in PODMAN_BUILD_PACKAGES)
+    version = shlex.quote(build["apt_packages"]["systemd"])
+    layer = (
+        f"FROM {build['base_image']}\n\n"
+        "RUN rm -f /etc/apt/sources.list.d/* && rm -rf /var/lib/apt/lists/* && "
+        f"printf '%s\\n' {shlex.join(sources)} > /etc/apt/sources.list && "
+        f"apt-get update --error-on=any {apt} && "
+        f"apt-get install -y --no-install-recommends {apt} {packages} && "
+        f"test \"$(dpkg-query -W -f='${{Version}}' systemd)\" = {version} && "
+        "dpkg-query -S /usr/bin/systemctl | grep -Fx 'systemd: /usr/bin/systemctl' && "
+        "rm -rf /var/lib/apt/lists/*\n"
+    )
+    path.write_text(layer + source.removeprefix(original))
 
 
 def configure_agent(task: Path, *, case: str, with_skill: bool, direct_evidence: bool = False):

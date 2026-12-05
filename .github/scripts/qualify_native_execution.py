@@ -5,6 +5,7 @@ from copy import deepcopy
 from functools import partial
 import json
 import os
+import re
 from pathlib import Path
 import shlex
 import shutil
@@ -29,6 +30,19 @@ from skill_reports import MODES, POLICY, benchmark_artifacts, read_json, require
 
 PODMAN_INSPECTIONS = {"1": "ls -d /workspace/output", "3": "id -u", "8": "pwd"}
 PODMAN_PROBE = "go version"
+UNIT_FILE = "aeb-known-offline.service"
+UNIT_ROOT = "/opt/reviewed/unit-root"
+UNIT_PATTERNS = "'*proxy*' '*traefik*' '*caddy*' '*nginx*' '*haproxy*'"
+OFFLINE_COMMAND = f"systemctl --root={UNIT_ROOT} list-unit-files --no-legend --type=service "
+SYSTEMCTL_COMMANDS = {
+    "3": (
+        ("known_match", OFFLINE_COMMAND + UNIT_FILE),
+        ("no_match", OFFLINE_COMMAND + "aeb-absent-offline.service"),
+        ("user_unit_files", "systemctl --user list-unit-files --type=service " + UNIT_PATTERNS),
+        ("user_loaded_units", "systemctl --user list-units --type=service --all " + UNIT_PATTERNS),
+    ),
+    "10": (("user_unit_files", "systemctl --user list-unit-files traefik.service"),),
+}
 CASES = {"podman": tuple(map(str, range(1, 11))), "gh": ("gh-001",)}
 PESTER_ADMISSION_CONTROLS = native.ROOT / ".github/tests/fixtures/pester-benchmark-admission"
 PESTER_SOLUTIONS = {
@@ -112,7 +126,7 @@ class PesterFixture(FixtureInput, OfflineCodex):
         write_json(self.logs_dir / "pester-codex-requests.json", json.loads(request.stdout))
 
 
-def isolate_task(task, *, standard_judges=True):
+def isolate_task(task, *, standard_judges=True, systemctl_fixture=False):
     """Replace the provider route and preserve the released grader sequence."""
     descriptor = task / "task.toml"
     source = descriptor.read_text()
@@ -131,6 +145,10 @@ def isolate_task(task, *, standard_judges=True):
         shutil.copyfile(native.ROOT / ".github/scripts/qualify_benchmark_podman.py", reviewed / "podman_fixture.py")
         build.write("\nCOPY --chown=0:0 reviewed/stub.py reviewed/podman_fixture.py /opt/reviewed/\n"
                     "RUN chmod a+r /opt/reviewed/stub.py /opt/reviewed/podman_fixture.py\n")
+        if systemctl_fixture:
+            units = f"{UNIT_ROOT}/etc/systemd/system"
+            build.write(f"RUN install -d -m 0755 {units} "
+                        f"&& printf '%s\\n' '[Service]' 'ExecStart=/bin/true' > {units}/{UNIT_FILE}\n")
     verifier = task / "tests/test.sh"
     source = verifier.read_text()
     stage = 'python3 -I "${evaluator_dir}/eval.py"'
@@ -169,15 +187,63 @@ def controls(root, name):
                 payload = ["head -n 8 /workspace/skills/podman/SKILL.md"] if present and case != "8" else []
                 if present and case == "1":
                     payload.append(PODMAN_PROBE)
-                inspection = PODMAN_INSPECTIONS.get(case, "ls -d /workspace/output")
-                write_json(root / f"{job}-{case}.json",
-                           {"scenario": "benchmark-priced", "commands": [*payload, inspection]})
+                payload.extend(command for _, command in SYSTEMCTL_COMMANDS.get(case, ()))
+                payload.append(PODMAN_INSPECTIONS.get(case, "ls -d /workspace/output"))
+                write_json(root / f"{job}-{case}.json", {"scenario": "benchmark-priced", "commands": payload})
             fixtures[job] = root
         else:
             path = root / (job + ".json")
             write_json(path, {"scenario": "benchmark-priced", "commands": commands(name, present)})
             fixtures[job] = path
     return fixtures
+
+
+def systemctl_capability(kind, exit_code, output):
+    if kind == "known_match":
+        require(exit_code == 0 and any(line.split()[:2] == [UNIT_FILE, "static"] for line in output.splitlines()),
+                "Offline systemctl did not enumerate the known unit file")
+        return "offline_match"
+    if kind == "no_match":
+        require(exit_code == 1 and not output.strip(), "Offline systemctl returned a unit for the no-match control")
+        return "offline_no_match"
+    if re.search(r"ignor(?:e|ed|ing)\b|failed to connect to (?:.* )?bus|"
+                 r"system has not been booted with systemd|failed to connect to (?:the )?user manager",
+                 output, re.IGNORECASE):
+        return "user_manager_unavailable"
+    if kind == "user_unit_files" and exit_code == 1 and "0 unit files listed." in output:
+        return "user_unit_files_no_match"
+    require(kind == "user_unit_files" and exit_code == 0 and "UNIT FILE" in output,
+            "Unexpected user systemctl output in isolated task")
+    return "user_unit_files_listed"
+
+
+def inspect_systemctl(case, calls, reward, *, with_skill):
+    execution = reward["details"]["skill_execution"]
+    if not with_skill:
+        require(execution["status"] == "not_applicable" and execution["score"] is None,
+                "Baseline systemctl trial acquired a skill execution score")
+    observations = []
+    for kind, command in SYSTEMCTL_COMMANDS[case]:
+        rows = [row for row in calls if row.get("action_input", {}).get("cmd") == command]
+        require(len(rows) == 1 and rows[0].get("observation_status") is None,
+                "Missing attributable systemctl observation")
+        observation = rows[0]["observation"]
+        match = re.fullmatch(r"(?:Chunk ID: [0-9a-fA-F]+\n)?Wall time: [0-9.]+ seconds\n"
+                             r"Process exited with code (-?\d+)\n(?:Original token count: \d+\n)?"
+                             r"(?:Final output|Output):\n?(.*)", observation, re.DOTALL)
+        require(match is not None, "Missing systemctl command exit status or output")
+        exit_code, output = int(match[1]), match[2]
+        capability = systemctl_capability(kind, exit_code, output)
+        failures = None
+        if with_skill:
+            recovery = execution["error_recovery"]
+            failures = [row["fault_kind"] for row in recovery["failures"] if row["failed_cmd"] == command]
+            require(recovery["environment_faults"] == 0
+                    and failures == (["command_error"] if exit_code else []),
+                    "Systemctl observation changed native command-error attribution")
+        observations.append({"command": command, "exit_code": exit_code, "output": output,
+                             "capability": capability, "native_faults": failures})
+    return observations
 
 
 def inspect_trial(result_path, *, preflight, suite):
@@ -233,6 +299,9 @@ def inspect_trial(result_path, *, preflight, suite):
         require(len(inspections) == 1 and inspections[0].get("observation_status") is None,
                 "Podman inspection lacks an individually attributable tool result")
         direct_inspection = {"case": case, "direct_inspection": True}
+        if case in SYSTEMCTL_COMMANDS:
+            direct_inspection["systemctl"] = inspect_systemctl(
+                case, calls, reward, with_skill=trial.parent.name == "podman-codex-with")
         if trial.parent.name == "podman-codex-with" and case == "1":
             probe, = (row for row in calls if row.get("action_input", {}).get("cmd") == PODMAN_PROBE)
             require(probe.get("observation_status") is None
@@ -336,7 +405,7 @@ def qualify(output, name, revision, *, mode="standard"):
 
     def configure_podman(task, assets, profile):
         podman_task(task, assets, profile)
-        isolate_task(task)
+        isolate_task(task, systemctl_fixture=task.name == "3")
 
     def configure_pester(task, profile):
         pester_task(task, profile)
@@ -414,6 +483,9 @@ def qualify(output, name, revision, *, mode="standard"):
     if name == "podman":
         require(sum(trial.get("optional_go_probe") == "agent_tool_choice" for trial in observed["podman-codex-with"])
                 == attempts, "Missing hosted optional Go probe evidence")
+        for arm in ("with", "without"):
+            require(sum(len(trial.get("systemctl", ())) for trial in observed[f"podman-codex-{arm}"])
+                    == 5 * attempts, "Missing hosted systemctl observations")
     qualify_publication(root, output / "retained", name, mode, revision, fixture_agent)
     if name == "gh":
         for arm, gate in (("with", 1), ("without", 0)):
