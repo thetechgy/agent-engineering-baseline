@@ -197,10 +197,8 @@ class OrchestrationTests(unittest.TestCase):
 
             owner = NATIVE_PRODUCER
             if name == 'podman':
-                if orchestration.PODMAN_DEPENDENCY_POLICY in files:
-                    owner = orchestration.PODMAN_DEPENDENCY_PRODUCER
-                elif orchestration.DIRECT_EVIDENCE_POLICY in files:
-                    owner = orchestration.DIRECT_EVIDENCE_PRODUCER
+                owner = next((producer for producer, member in reversed(orchestration.PODMAN_DIRECT_POLICIES.items())
+                              if member in files), owner)
             policy = score_series(name, 'standard', owner=owner)
         else:
             patch_digest = hashlib.sha256((self.workspace / reports.PATCH).read_bytes()).hexdigest()
@@ -903,7 +901,8 @@ class WorkflowAndUsageTests(unittest.TestCase):
         self.assertNotIn('secrets.', json.dumps(harness))
         self.assertEqual(workflow['permissions'], {'contents': 'read'})
         self.assertEqual(harness['strategy']['matrix']['include'], [
-            {'suite': 'podman', 'mode': 'standard'}, {'suite': 'gh', 'mode': 'confirmation'}])
+            {'suite': 'podman', 'mode': 'standard'}, {'suite': 'podman', 'mode': 'confirmation'},
+            {'suite': 'gh', 'mode': 'confirmation'}])
         for name in ('cohorts', 'native-gh', 'report', 'startup', 'benchmark-121'):
             self.assertIn('!inputs.benchmark-121-launcher', jobs[name]['if'])
         steps = [step.get('run', '') for step in harness['steps']]

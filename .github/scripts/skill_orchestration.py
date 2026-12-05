@@ -19,8 +19,8 @@ import zipfile
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from benchmark_podman import (DIRECT_EVIDENCE_POLICY, DIRECT_EVIDENCE_PRODUCER, PODMAN_DEPENDENCY_PATCH,
-                             PODMAN_DEPENDENCY_POLICY, PODMAN_DEPENDENCY_PRODUCER)
+from benchmark_podman import (DIRECT_EVIDENCE_POLICY, PODMAN_BUILD, PODMAN_DEPENDENCY_PATCH,
+                             PODMAN_DEPENDENCY_POLICY, PODMAN_DIRECT_POLICIES, PODMAN_SYSTEMCTL_POLICY)
 import skill_pages as pages
 import skill_reports as reports
 
@@ -239,11 +239,14 @@ def benchmark_runtime_inputs(files):
 
 
 def podman_runtime_prefixes(files):
-    if PODMAN_DEPENDENCY_POLICY in files:
-        require(PODMAN_DEPENDENCY_PATCH in files and DIRECT_EVIDENCE_POLICY in files,
-                'Missing Podman dependency attribution input')
-        return PODMAN_RUNTIME_FILES
-    return (DIRECT_EVIDENCE_POLICY,) if DIRECT_EVIDENCE_POLICY in files else ()
+    if PODMAN_SYSTEMCTL_POLICY in files:
+        prefixes = (*PODMAN_RUNTIME_FILES, PODMAN_SYSTEMCTL_POLICY, PODMAN_BUILD)
+    elif PODMAN_DEPENDENCY_POLICY in files:
+        prefixes = PODMAN_RUNTIME_FILES
+    else:
+        return (DIRECT_EVIDENCE_POLICY,) if DIRECT_EVIDENCE_POLICY in files else ()
+    require(all(member in files for member in prefixes), 'Missing Podman producer input')
+    return prefixes
 
 
 def snapshots(workspace, revision):
@@ -336,25 +339,20 @@ def qualified(api, workspace, main, run, name, current, ledger):
     native_policy = next((member for member in (NATIVE_BENCHMARK_POLICY, CODEX_1730_BENCHMARK_POLICY, CODEX_1720_BENCHMARK_POLICY, PREVIOUS_NATIVE_BENCHMARK_POLICY, RETAINED_NATIVE_BENCHMARK_POLICY)
                           if member in files), None)
     if native_policy:
-        from benchmark_native import native_versions, released_policy, score_series
+        from benchmark_native import native_versions, podman_producer_policy, score_series
 
         recorded = pages.parse(blob(workspace, run['head_sha'], native_policy))['runtime']
         profile = reports.read_json(workspace / native_policy)['runtime']
         owner = profile['producer_profile']
         require(recorded == profile == native_versions(owner=owner), 'Reference native owner differs')
-        if name == 'podman' and DIRECT_EVIDENCE_POLICY in files:
-            policy_path = DIRECT_EVIDENCE_POLICY
-            owner = DIRECT_EVIDENCE_PRODUCER
-            if PODMAN_DEPENDENCY_POLICY in files:
-                policy_path = PODMAN_DEPENDENCY_POLICY
-                owner = PODMAN_DEPENDENCY_PRODUCER
-            expected = released_policy(name, owner=owner)
-            contract = {key: expected[key] for key in ('producer_profile', 'dataset_profile', 'instruction_sha256')}
-            if owner == PODMAN_DEPENDENCY_PRODUCER:
-                runtime = native_versions(owner=owner)
-                contract.update({key: runtime[key] for key in ('patch_sha256', 'source_tree_digest')})
-            require(pages.parse(blob(workspace, run['head_sha'], policy_path)) == contract,
-                    'Reference Podman direct evidence policy differs')
+        if name == 'podman':
+            for podman_owner, policy_path in reversed(PODMAN_DIRECT_POLICIES.items()):
+                if policy_path in files:
+                    contract = podman_producer_policy(workspace, podman_owner)
+                    require(pages.parse(blob(workspace, run['head_sha'], policy_path)) == contract,
+                            'Reference Podman direct evidence policy differs')
+                    owner = podman_owner
+                    break
         published_policy = score_series(name, 'standard', owner=owner)
     else:
         patch = hashlib.sha256(blob(workspace, run['head_sha'], reports.PATCH)).hexdigest()
