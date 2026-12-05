@@ -140,6 +140,7 @@ owner.validate_install(owner=pins[sys.argv[1]])
     apply_evaluator_patch benchmark-recovery 3360099d6c936ba5e67fdb485fc53210db7c8477152099daf41e3c86fee78bb6 1.2.1
     if [ "$kind" = native-benchmark-140-podman ]; then
       apply_evaluator_patch podman-dependency-attribution 49411fb714c6b6a4ea54ffb0a2aa20f884a36851dcb181b42be21d837fb00d19
+      apply_evaluator_patch podman-socket-metadata 12b6c32084d73f2bec2a5e55094b1e9ffbd09d4042ead8703e66ea639aa9b3af
     fi
     python_export=SKILL_NATIVE_BENCHMARK_PYTHON
   elif [ "$kind" = native-benchmark-1730 ]; then
