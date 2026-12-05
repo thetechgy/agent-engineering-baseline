@@ -1383,10 +1383,12 @@ def validate_build(value):
     closed(value, ('base_image', 'apt_snapshot', 'apt_packages'))
     require(type(value['base_image']) is str and bool(re.fullmatch(r'[a-z0-9./:_-]+@sha256:[0-9a-f]{64}', value['base_image'])), 'Invalid base image')
     require(type(value['apt_snapshot']) is str and bool(re.fullmatch(r'[0-9]{8}T[0-9]{6}Z', value['apt_snapshot'])), 'Invalid apt snapshot')
-    from benchmark_podman import PODMAN_BUILD_PACKAGES
-
     require(type(value['apt_packages']) is dict, 'Invalid apt packages')
-    package_names = PODMAN_BUILD_PACKAGES if 'systemd' in value['apt_packages'] else reports.GH_TASK_BUILD['apt_packages']
+    package_names = reports.GH_TASK_BUILD['apt_packages']
+    if 'systemd' in value['apt_packages']:
+        from benchmark_podman import PODMAN_BUILD_PACKAGES
+
+        package_names = PODMAN_BUILD_PACKAGES
     closed(value['apt_packages'], package_names)
     for version in value['apt_packages'].values():
         token(version)
