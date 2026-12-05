@@ -71,7 +71,7 @@ jobs:
       - name: Stage isolated static reporting tools
         working-directory: trusted
         run: |
-          scripts=$(python3 -B .github/scripts/static_quality_ci.py tools)
+          scripts=$(python3 -B .github/scripts/static_quality_ci.py tools --with-history)
           printf 'STATIC_QUALITY_SCRIPTS=%s\n' "$scripts" >> "$GITHUB_ENV"
 
       - name: Authenticate producers and build complete candidate without write permissions

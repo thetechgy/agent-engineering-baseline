@@ -440,6 +440,32 @@ class PagesTests(unittest.TestCase):
             pages.acquire(api, api.run, api.jobs, 'benchmark', self.site, self.state, ROOT, self.root / 'corrupt')
         self.assertFalse(self.state['slots'])
 
+    def test_staged_reporting_tools_render_pester_confirmation(self):
+        with parity_archive(pester=True) as fixture:
+            diagnostic = evidence.parse_json(fixture.read(PESTER_RECORD))
+        source = bundle(self.root / 'report-inputs', [self.quality(), diagnostic])
+        env = dict(evidence.offline_git_environment(), RUNNER_TEMP=str(self.root))
+        stage = subprocess.run([sys.executable, '-B', str(ROOT / '.github/scripts/static_quality_ci.py'),
+                                'tools', '--with-history'], env=env, cwd=ROOT, capture_output=True,
+                               text=True, timeout=60)
+        self.assertEqual(stage.returncode, 0, stage.stderr)
+        scripts = Path(stage.stdout.strip())
+        analysis_dir = self.root / 'analysis'
+        rendered = self.root / 'html'
+        commands = [
+            [str(scripts / 'skill_analysis.py'), '--input', str(source), '--output', str(analysis_dir)],
+            [str(scripts / 'skill_report.py'), '--input', str(source), '--analysis',
+             str(analysis_dir / 'analysis.json'), '--output', str(rendered)],
+        ]
+        for command in commands:
+            result = subprocess.run([sys.executable, '-B', *command], env=env, cwd=ROOT,
+                                    capture_output=True, text=True, timeout=60)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        html = (rendered / 'report.html').read_text()
+        self.assertTrue('powershell-pester-6' in html, 'Pester section missing')
+        self.assertTrue('pester-001' in html and 'mutation_detection' in html,
+                        'Pester diagnostic detail missing')
+
     def test_production_prepare_and_offline_cli_rebuild(self):
         api = self.api()
         retained = self.root / 'retained'; retained.mkdir()

@@ -35,10 +35,10 @@ def run(command, env, *, cwd, diagnostic):
     return process.stdout
 
 
-def reporting_tools(scratch, env):
+def reporting_tools(scratch, env, revision='HEAD'):
     # Campaign and replay contracts bind the checked-in shared reporting bytes.
     # Qualify the candidate in a separate copy of those same tracked entry points.
-    archive = run(['git', 'archive', 'HEAD', '.github/scripts', '.github/evals'],
+    archive = run(['git', 'archive', revision, '.github/scripts', '.github/evals'],
                   env, cwd=ROOT, diagnostic='Could not capture tracked reporting tools')
     tooling = scratch / 'reporting-tools'
     tooling.mkdir()

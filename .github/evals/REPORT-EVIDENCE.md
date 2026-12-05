@@ -1238,7 +1238,9 @@ Set `GITHUB_WORKSPACE` to this checkout and `RUNNER_TEMP` to a fresh directory
 outside it. With the reviewed uv on `PATH`, run
 `bash .github/scripts/setup-static-evaluator.sh data-host` and load its
 `GITHUB_ENV` export. Stage the reporting tools with
-`public_scripts=$(python3 -B .github/scripts/static_quality_ci.py tools)`.
+`public_scripts=$(python3 -B .github/scripts/static_quality_ci.py tools --with-history)`.
+Use a checkout with the pinned legacy registry commit in its local Git history.
+Staging copies the source and registry Git objects into the tools' own object store.
 Run public analysis and rendering with `SKILL_DATA_PYTHON` from that setup.
 
 Native normalization uses the record's original evaluator interpreter
