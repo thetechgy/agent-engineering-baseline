@@ -587,24 +587,25 @@ def acquire(api, run, jobs, kind, site, state, workspace, temporary, historical=
                 'Upload validated public Pester oracle evidence'])
             selected.append(('oracle--powershell-pester-6', oracle_name))
     else:
-        successful_job(jobs, 'evaluate', ['Validate selection and clean checkout',
-            'Run native with-skill and without-skill evaluation', 'Summarize native results and prepare standard metrics',
-            'Verify evaluator left the checkout unchanged'])
         pattern = re.compile(r'skill-public-benchmark-(' + NAME + r')-(standard|confirmation)-' + str(run_id) + '-' + str(attempt))
-        matches = [(item, pattern.fullmatch(item['name'])) for item in artifacts]
-        matches = [(item, match) for item, match in matches if match]
+        matches = [match for item in artifacts if (match := pattern.fullmatch(item['name']))]
         require(len(matches) <= 1, 'Ambiguous public benchmark handoff')
-        if not matches:
-            # A standard result may already be validly admitted to the ledger.
-            successful_job(jobs, 'publish-history', ['Validate metric allowlist and canonical series',
-                'Append standard result to durable history', 'Capture and verify the exact published history commit'])
-            require(any(row['revision'] == run['head_sha'] for row in ledger(site)), 'Producer has no admitted ledger measurement')
-            return ['Detailed benchmark evidence unavailable; ledger remains authoritative.']
-        _, match = matches[0]
-        name, mode = match.groups()
+        match = matches[0] if matches else None
+        # A producer with no detailed artifact can hand off only standard history.
+        name, mode = match.groups() if match else (None, 'standard')
+        diagnostic = name == 'powershell-pester-6'
+        require(not diagnostic or mode == 'confirmation', 'Pester evidence requires diagnostic confirmation')
+        report_step = ('Capture custom-only Pester diagnostic evidence' if diagnostic
+                       else 'Summarize native results and prepare standard metrics')
+        successful_job(jobs, 'evaluate', ['Validate selection and clean checkout',
+            'Run native with-skill and without-skill evaluation', report_step,
+            'Verify evaluator left the checkout unchanged'])
         if mode == 'standard':
             successful_job(jobs, 'publish-history', ['Validate metric allowlist and canonical series',
                 'Append standard result to durable history', 'Capture and verify the exact published history commit'])
+        if match is None:
+            require(any(row['revision'] == run['head_sha'] for row in ledger(site)), 'Producer has no admitted ledger measurement')
+            return ['Detailed benchmark evidence unavailable; ledger remains authoritative.']
         successful_job(jobs, 'evaluate', ['Generate validated public benchmark evidence',
             'Verify public reporting left the checkout unchanged', 'Upload validated public benchmark evidence'])
         selected.append((('standard' if mode == 'standard' else 'confirmation') + '--' + name, match[0]))
