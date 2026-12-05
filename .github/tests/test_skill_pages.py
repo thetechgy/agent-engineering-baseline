@@ -227,6 +227,10 @@ class PagesTests(unittest.TestCase):
                 condition = arm['condition']
                 condition['execution']['environment'] = settings['environment']
                 condition['id'] = evidence.identity({key: value for key, value in condition.items() if key != 'id'})
+            for row in record['observations']:
+                checks = {metric: None if row['scores'][metric] is None else row['scores'][metric] == 1
+                          for metric in ('goal_accuracy', 'security')}
+                row['rubric_checks'] = dict(checks, security_exempt=False)
             return record
 
         standard, confirmation = (fixture(mode) for mode in ('standard', 'confirmation'))

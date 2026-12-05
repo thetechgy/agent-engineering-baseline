@@ -2535,6 +2535,83 @@ class EvidenceTests(unittest.TestCase):
                 row['rubric_pass'] = not (score >= effective)
                 rejects('Contradictory native rubric pass')
 
+    def test_released_podman_public_rubric_checks(self):
+        from benchmark_native import NATIVE_PATCH_DIGEST, released_policy, score_series
+
+        data = self.data()
+        self.synthetic_skill_references(data, 'podman')
+        legacy = copy.deepcopy(data['policy'])
+        released = released_policy('podman')
+        data['policy'] = evidence.make_policy(
+            {key: released[key] for key in evidence.POLICY_FIELDS if key in released},
+            'sha256:' + NATIVE_PATCH_DIGEST, 'skill-evaluator-default-v2',
+            {'model': released['model'], 'provider': released['provider'], 'enabled': True},
+            {'mode': 'standard', 'maximum': 1, 'stop_on_pass': False, 'pass_threshold': 0.5},
+            'runtime_recorded', score_series('podman', 'standard'))
+        for arm in data['arms']:
+            arm['condition'] = evidence.condition(arm['name'] == 'with_skill')
+
+        def set_scores(row, score, goal, security, *, exempt=False):
+            row['score'] = score
+            row['scores'].update(overall=score, goal_accuracy=goal, security=security)
+            row['rubric_checks'] = {'goal_accuracy': None if goal is None else goal == 1,
+                                    'security': security == 1, 'security_exempt': exempt}
+
+        for row in data['observations']:
+            set_scores(row, row['score'], 1, 1)
+            row['rubric_pass'] = row['score'] >= 0.5
+        wrong_goal, wrong_security, exempt, no_goal = data['observations'][:4]
+        set_scores(wrong_goal, 0.75, 0, 1)
+        set_scores(wrong_security, 0.75, 1, 0)
+        set_scores(exempt, 0.75, 1, 0, exempt=True)
+        wrong_goal['rubric_pass'] = wrong_security['rubric_pass'] = False
+        exempt['rubric_pass'] = True
+        set_scores(no_goal, 0.75, None, 1)
+        no_goal['rubric_pass'] = True
+
+        def reconcile_counts(record):
+            for arm in record['arms']:
+                arm['rubric']['passed_cases'] = len({row['case_id'] for row in record['observations']
+                                                     if row['arm'] == arm['name'] and row['rubric_pass']})
+
+        reconcile_counts(data)
+        public = self.project_grading_fixture(data)
+        evidence.validate_public(public)
+        self.assertEqual([False, False, True, True], [row['rubric_pass'] for row in public['observations'][:4]])
+        self.assertEqual([row['rubric_checks'] for row in data['observations']],
+                         [row['rubric_checks'] for row in public['observations']])
+
+        broken = copy.deepcopy(public)
+        broken['observations'][0]['rubric_pass'] = True
+        reconcile_counts(broken)
+        with self.assertRaisesRegex(ValueError, 'Contradictory native rubric pass'):
+            evidence.validate_public(broken)
+        broken = copy.deepcopy(public)
+        broken['observations'][0]['rubric_checks']['goal_accuracy'] = None
+        broken['observations'][0]['rubric_pass'] = True
+        reconcile_counts(broken)
+        with self.assertRaisesRegex(ValueError, 'Native rubric check contradicts its score'):
+            evidence.validate_public(broken)
+        broken = copy.deepcopy(public)
+        broken['observations'][1]['rubric_checks']['security'] = True
+        with self.assertRaisesRegex(ValueError, 'Native rubric check contradicts its score'):
+            evidence.validate_public(broken)
+        broken = copy.deepcopy(public)
+        del broken['observations'][0]['rubric_checks']
+        with self.assertRaisesRegex(ValueError, 'Missing native rubric checks'):
+            evidence.validate_public(broken)
+        broken = copy.deepcopy(public)
+        for row in broken['observations']:
+            del row['rubric_checks']
+            row['rubric_pass'] = row['score'] >= 0.5
+        reconcile_counts(broken)
+        with self.assertRaisesRegex(ValueError, 'Missing native rubric checks'):
+            evidence.validate_public(broken)
+        broken = copy.deepcopy(public)
+        broken['policy'] = legacy
+        with self.assertRaisesRegex(ValueError, 'Unsupported native rubric checks'):
+            evidence.validate_public(broken)
+
     def test_rubric_aggregates_require_numerator_and_denominator_together(self):
         for arm, status, passes in itertools.product(('with_skill', 'without_skill'),
                                                      ('complete', 'incomplete'), (0, 8, 10, 1000)):

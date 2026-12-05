@@ -437,7 +437,7 @@ are `source`, `run_id`, `dataset`, `policy`, `arms`, `metrics`, `observations`,
 | `dataset` | Suite owner, authored-file digest and provenance, staged snapshot digest/algorithm and provenance, canonical case IDs/cohort digest |
 | `policy` | Separate canonical ID, optional published ID, recorded policy fields, patch digest, metric set, judge and attempt policy |
 | `arms` | With/without target condition identities, recorded execution status/error count, expected/recorded/scored/unscored coverage, native rubric counts |
-| `observations` | Stable observation ID, arm/case/attempt, native scores, native rubric pass, separate deterministic scores/gate, reference IDs |
+| `observations` | Stable observation ID, arm/case/attempt, native scores, native rubric pass and supported rubric checks, separate deterministic scores/gate, reference IDs |
 | `scans` / `findings` | Native scanner states/counts and structured finding severity/check/member/line references; no explanations |
 | `references` | Stable reference ID, artifact/member hashes, relative member, structured locator, provenance and availability |
 | `availability` | Complete/incomplete/unavailable, bounded reason codes and provenance classification |
@@ -701,9 +701,14 @@ threshold in shared normalized/public validation. A missing value remains null;
 the validator does not fill either carrier from the other. For validation only,
 it uses the arm threshold when known, otherwise the known policy threshold.
 This effective threshold checks required scored outcomes for complete case
-details and checks every supplied outcome against its score, including partial
-case details. Zero is a known threshold; equality passes. Only when both
-carriers are unknown does validation leave the score/outcome relationship unknown.
+details and checks every supplied outcome, including partial case details.
+The Podman direct-evidence policy requires the native goal-accuracy and
+security checks and exemption status for every scored attempt. Normalization
+verifies each verdict against the retained trial reward before publishing those
+checks. Validation binds each check to its score. An attempt can fail a required
+check even when its score meets the threshold. Zero is a known threshold and
+equality meets it. When both threshold fields are unknown, the score/outcome
+relationship remains unknown.
 
 Reason codes are `results_not_supplied`, `coverage_missing`,
 `execution_incomplete`, `case_details_missing`, `metadata_missing`,

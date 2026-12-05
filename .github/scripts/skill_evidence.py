@@ -1665,6 +1665,24 @@ def security_observation_fields(obs, data, references):
     return ('security_evidence',)
 
 
+def validate_rubric_checks(observation):
+    checks = observation['rubric_checks']
+    closed(checks, ('goal_accuracy', 'security', 'security_exempt'))
+    for metric in ('goal_accuracy', 'security'):
+        score = observation['scores'][metric]
+        expected = None if score is None else score == 1
+        require(checks[metric] is expected, 'Native rubric check contradicts its score')
+    boolean(checks['security_exempt'])
+    require(not checks['security_exempt'] or checks['security'] is False, 'Invalid native rubric security exemption')
+
+
+def passes_rubric(observation, threshold):
+    checks = observation.get('rubric_checks')
+    gates_pass = checks is None or (checks['goal_accuracy'] is not False
+                                    and (checks['security'] is not False or checks['security_exempt']))
+    return gates_pass and observation['score'] >= threshold
+
+
 def validate_evidence(data, *, public=False, _observed_at=None):
     if isinstance(data, dict) and data.get('schema_version') == 2:
         return validate_custom_evidence(data, public=public, _observed_at=_observed_at)
@@ -1741,9 +1759,21 @@ def validate_evidence(data, *, public=False, _observed_at=None):
         require(bool(references) and all(ref['provenance'] == 'reviewed_extract' for ref in references),
                 'Reviewed availability missing reviewed references')
     require(type(data['observations']) is list and len(data['observations']) <= MAX_TRIALS, 'Trial limit exceeded')
+    policy = data['policy']
+    rubric_checks = (data['kind'] == 'behavioral' and data['source']['skill_id'] == 'podman'
+                     and policy['fields']['evaluator_revision'] == profiles.NATIVE_140['revision']
+                     and released_policy_identity(policy, custom_only=False, static=False))
+    if rubric_checks:
+        from benchmark_native import DIRECT_EVIDENCE_PRODUCER, score_series
+
+        rubric_checks = policy['published_id'] == score_series(
+            'podman', policy['attempts']['mode'], owner=DIRECT_EVIDENCE_PRODUCER)
     seen = set(); native_ids = set(); observation_ids = set()
     for obs in data['observations']:
         obs_fields = OBSERVATION_FIELDS + security_observation_fields(obs, data, references)
+        if 'rubric_checks' in obs:
+            require(rubric_checks, 'Unsupported native rubric checks')
+            obs_fields += ('rubric_checks',)
         if 'producer_profile' in data['policy']: obs_fields += ('raw_scores', 'raw_deterministic_scores')
         closed(obs, obs_fields if public else obs_fields + ('native_id', 'native_trial', 'native_task'))
         if 'raw_scores' in obs:
@@ -1769,7 +1799,10 @@ def validate_evidence(data, *, public=False, _observed_at=None):
             optional(val, number)
         require(obs['scores']['overall'] == obs['score'], 'Conflicting overall score')
         if obs['score'] is None:
-            require(obs['rubric_pass'] is None, 'Unscored trial has rubric outcome')
+            require(obs['rubric_pass'] is None and 'rubric_checks' not in obs, 'Unscored trial has rubric outcome')
+        elif rubric_checks:
+            require('rubric_checks' in obs, 'Missing native rubric checks')
+            validate_rubric_checks(obs)
         closed(obs['deterministic_scores'], GATE_FIELDS)
         for val in obs['deterministic_scores'].values():
             optional(val, lambda v: number(v, 0, 1))
@@ -1876,7 +1909,7 @@ def validate_evidence(data, *, public=False, _observed_at=None):
                 require(all(o['score'] is None or o['rubric_pass'] is not None for o in recorded),
                         'Missing scored rubric outcome')
             require(all(o['rubric_pass'] is None or o['score'] is not None
-                        and o['rubric_pass'] == (o['score'] >= threshold) for o in recorded),
+                        and o['rubric_pass'] == passes_rubric(o, threshold) for o in recorded),
                     'Contradictory native rubric pass')
         if arm['execution_status'] == 'succeeded':
             require(arm['execution_error_count'] == 0, 'Succeeded arm has errors')
@@ -2187,7 +2220,7 @@ def project(data, *, static_bundle=None, behavioral_bundle=None):
     if 'scanner_runtime' in data: out['scanner_runtime'] = copy.deepcopy(data['scanner_runtime'])
     if 'coverage_caveats' in data: out['coverage_caveats'] = copy.deepcopy(data['coverage_caveats'])
     out['observations'] = [{key: copy.deepcopy(obs[key]) for key in
-        OBSERVATION_FIELDS + (('security_evidence',) if 'security_evidence' in obs else ())}
+        OBSERVATION_FIELDS + tuple(key for key in ('security_evidence', 'rubric_checks') if key in obs)}
         for obs in data['observations']]
     if 'producer_profile' in data['policy']:
         for original, obs in zip(data['observations'], out['observations']):
@@ -2614,6 +2647,16 @@ def reconcile_policy(fields, versions, config, agent, attempt_policy):
                     and harbor[config_key] == attempt_policy[key], 'Attempt policy disagreement')
 
 
+def capture_rubric_checks(reward, score, threshold, passed):
+    from skillevaluator.tier3.attempt_verdict import attempt_verdict
+
+    require(reward is not None, 'Native rubric checks require the trial reward')
+    verdict = attempt_verdict(score, threshold, reward=reward)
+    require(verdict.passed is passed, 'Native rubric pass contradicts the trial reward')
+    return {'goal_accuracy': verdict.correct_answer, 'security': verdict.security_clean,
+            'security_exempt': verdict.security_exempt}
+
+
 def _normalize_behavioral_v1(root, name, selected=None, workspace=ROOT, *, native_layout=False,
                              _numeric_excerpts=None, _custom_admission=False, _captured_gh_revision=None):
     from skillevaluator.tier3.harbor import report_data as native_reports
@@ -2698,7 +2741,7 @@ def _normalize_behavioral_v1(root, name, selected=None, workspace=ROOT, *, nativ
     producer = validate_runtime_versions(versions, historical_read=benchmark_meta is None)
     released_native = False
     if versions.get('producer_profile') is not None and producer.get('id') == versions['producer_profile']:
-        from benchmark_native import NATIVE_OWNERS, released_policy, score_series
+        from benchmark_native import DIRECT_EVIDENCE_PRODUCER, NATIVE_OWNERS, released_policy, score_series
 
         released_native = producer['id'] in NATIVE_OWNERS
     if released_native:
@@ -2862,6 +2905,7 @@ def _normalize_behavioral_v1(root, name, selected=None, workspace=ROOT, *, nativ
     policy = make_policy(declared_fields, patch_digest,
                          result.get('metric_set'), {k: judge.get(k) for k in ('model', 'provider', 'enabled')},
                          attempts, 'runtime_recorded', provenance.get('policy_id'), producer=versions.get('producer_profile'))
+    rubric_checks = released_native and owner == DIRECT_EVIDENCE_PRODUCER
     if not provenance.get('policy') or maximum is None:
         limitations.add('metadata_missing')
     data = evidence(name, 'behavioral', ids, src, policy); data['run_id'] = run.name
@@ -3105,6 +3149,8 @@ def _normalize_behavioral_v1(root, name, selected=None, workspace=ROOT, *, nativ
                        'native_trial': trial, 'native_task': trial_result['task_name'], 'score': overall,
                        'scores': scores, 'rubric_pass': attempt.get('passed'),
                        'deterministic_gate': gates['gate'], 'deterministic_scores': gates, 'references': obs_refs}
+                if rubric_checks and overall is not None:
+                    obs['rubric_checks'] = capture_rubric_checks(reward, overall, attempts['pass_threshold'], obs['rubric_pass'])
                 if diagnostic is not None and producer in (profiles.NEXT, profiles.ACCOUNTING):
                     obs['security_evidence'] = copy.deepcopy(diagnostic['details']['security'])
                 observed.append(obs)
