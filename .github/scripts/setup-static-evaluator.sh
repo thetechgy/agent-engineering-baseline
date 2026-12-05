@@ -8,7 +8,7 @@ kind=${1:-quality-static}
 case "$kind" in
   native-benchmark-121-retained) ;;
   quality-next) exec bash "$root/.github/scripts/setup-skillevaluator.sh" quality-next ;;
-  quality-static|quality-retained-101|scanner-contracts|data-host|native-startup|native-benchmark-candidate|native-benchmark-candidate-101|native-benchmark-101|native-benchmark-121|native-benchmark-1730|native-benchmark-140|review-candidate|review-contracts|review-retained-101|review-retained-121|review-retained-121-sdk3|review-retained-121-sdk362) ;;
+  quality-static|quality-retained-101|scanner-contracts|data-host|native-startup|native-benchmark-candidate|native-benchmark-candidate-101|native-benchmark-101|native-benchmark-121|native-benchmark-1730|native-benchmark-140|native-benchmark-140-podman|review-candidate|review-contracts|review-retained-101|review-retained-121|review-retained-121-sdk3|review-retained-121-sdk362) ;;
   *) exit 2 ;;
 esac
 : "${RUNNER_TEMP:?}" "${GITHUB_WORKSPACE:?}" "${GITHUB_ENV:?}"
@@ -131,13 +131,16 @@ owner.validate_install(owner=pins[sys.argv[1]])
     wheel_kind=--benchmark-candidate
     wheel_digest=0899cdc4c270d5fe817b256c099457551f6b273b65aaf5418da99ae5ff60052b
     apply_evaluator_patch benchmark-request 029ac12e32476d83b5a8555291b7c094be7df3262cd862396ddff1b453ec1821
-  elif [ "$kind" = native-benchmark-140 ]; then
+  elif [[ "$kind" == native-benchmark-140 || "$kind" == native-benchmark-140-podman ]]; then
     wheel_version=1.7.0
     wheel_kind=--benchmark-140
     wheel_digest=20418548ed46198adc6e094b0535ff754e2d7472ec8af54b907a06734576ecb2
     apply_evaluator_patch benchmark-contracts 40cbcb798a24b408fc551a769bada1df95264cb181f3dbad7106ce2e46c41e2a
     apply_evaluator_patch benchmark-staging e763a97c0ed3b48f014aa30f0e39181f89b0151324a739a738eecc4fec435c3e 1.2.1
     apply_evaluator_patch benchmark-recovery 3360099d6c936ba5e67fdb485fc53210db7c8477152099daf41e3c86fee78bb6 1.2.1
+    if [ "$kind" = native-benchmark-140-podman ]; then
+      apply_evaluator_patch podman-dependency-attribution 49411fb714c6b6a4ea54ffb0a2aa20f884a36851dcb181b42be21d837fb00d19
+    fi
     python_export=SKILL_NATIVE_BENCHMARK_PYTHON
   elif [ "$kind" = native-benchmark-1730 ]; then
     wheel_version=1.6.0
@@ -185,6 +188,8 @@ require_runtime()
 kind, version = sys.argv[1:]
 if kind == "native-benchmark-140":
     native.validate_runtime()
+elif kind == "native-benchmark-140-podman":
+    native.validate_runtime("podman")
 elif kind == "native-benchmark-1730":
     profiles.validate_install(native.native_profile(owner=native.CODEX_1730_PRODUCER))
 elif kind == "native-benchmark-121":

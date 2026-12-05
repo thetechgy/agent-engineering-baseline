@@ -209,7 +209,7 @@ class PagesTests(unittest.TestCase):
         self.assertIn('standard--podman', pages.load_state(self.site)['slots'])
 
     def test_released_standard_series_retains_legacy_and_confirmation_is_diagnostic(self):
-        from benchmark_native import NATIVE_PATCH_DIGEST, released_policy, score_series
+        from benchmark_native import current_producer, native_versions, released_policy, score_series
         import skill_history as history
 
         def fixture(mode):
@@ -219,7 +219,7 @@ class PagesTests(unittest.TestCase):
             record['source'].update(repository=pages.REPOSITORY, revision=self.revision)
             fields = {key: settings[key] for key in evidence.POLICY_FIELDS if key in settings}
             judge = {'model': settings['model'], 'provider': settings['provider'], 'enabled': True}
-            record['policy'] = evidence.make_policy(fields, 'sha256:' + NATIVE_PATCH_DIGEST,
+            record['policy'] = evidence.make_policy(fields, 'sha256:' + native_versions(owner=current_producer('podman'))['patch_sha256'],
                 'skill-evaluator-default-v2', judge,
                 {'mode': mode, 'maximum': maximum, 'stop_on_pass': False, 'pass_threshold': 0.5},
                 'runtime_recorded', score_series('podman', mode))

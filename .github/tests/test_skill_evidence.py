@@ -2536,7 +2536,7 @@ class EvidenceTests(unittest.TestCase):
                 rejects('Contradictory native rubric pass')
 
     def test_released_podman_public_rubric_checks(self):
-        from benchmark_native import NATIVE_PATCH_DIGEST, released_policy, score_series
+        from benchmark_native import current_producer, native_versions, released_policy, score_series
 
         data = self.data()
         self.synthetic_skill_references(data, 'podman')
@@ -2544,7 +2544,7 @@ class EvidenceTests(unittest.TestCase):
         released = released_policy('podman')
         data['policy'] = evidence.make_policy(
             {key: released[key] for key in evidence.POLICY_FIELDS if key in released},
-            'sha256:' + NATIVE_PATCH_DIGEST, 'skill-evaluator-default-v2',
+            'sha256:' + native_versions(owner=current_producer('podman'))['patch_sha256'], 'skill-evaluator-default-v2',
             {'model': released['model'], 'provider': released['provider'], 'enabled': True},
             {'mode': 'standard', 'maximum': 1, 'stop_on_pass': False, 'pass_threshold': 0.5},
             'runtime_recorded', score_series('podman', 'standard'))

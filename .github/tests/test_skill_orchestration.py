@@ -123,7 +123,8 @@ class OrchestrationTests(unittest.TestCase):
         cls.base = Path(cls.base_temp.name)
         prefixes = ('.apm/', '.agents/skills/', '.github/evals/', '.github/scripts/', '.github/patches/', '.github/workflows/', '.github/evaluator-backends/')
         members = git(ROOT, 'ls-files').splitlines()
-        members += [orchestration.POLICY_FILE, orchestration.WORKFLOW, '.github/scripts/skill_orchestration.py']
+        members += [orchestration.POLICY_FILE, orchestration.WORKFLOW, '.github/scripts/skill_orchestration.py',
+                    *orchestration.PODMAN_RUNTIME_FILES]
         for name in sorted(set(members)):
             if name.startswith(prefixes) or name in ('apm.lock.yaml', 'apm.yml'):
                 source, target = ROOT / name, cls.base / name
@@ -193,9 +194,13 @@ class OrchestrationTests(unittest.TestCase):
         files = orchestration.manifest(self.workspace, run['head_sha'])
         if orchestration.NATIVE_BENCHMARK_POLICY in files:
             from benchmark_native import NATIVE_PRODUCER, score_series
-            from benchmark_podman import DIRECT_EVIDENCE_POLICY
 
-            owner = NATIVE_PRODUCER if DIRECT_EVIDENCE_POLICY not in files else None
+            owner = NATIVE_PRODUCER
+            if name == 'podman':
+                if orchestration.PODMAN_DEPENDENCY_POLICY in files:
+                    owner = orchestration.PODMAN_DEPENDENCY_PRODUCER
+                elif orchestration.DIRECT_EVIDENCE_POLICY in files:
+                    owner = orchestration.DIRECT_EVIDENCE_PRODUCER
             policy = score_series(name, 'standard', owner=owner)
         else:
             patch_digest = hashlib.sha256((self.workspace / reports.PATCH).read_bytes()).hexdigest()
@@ -881,7 +886,10 @@ class WorkflowAndUsageTests(unittest.TestCase):
         self.assertEqual(benchmark['concurrency'], {'group': 'benchmark-skills', 'queue': 'max', 'cancel-in-progress': False})
         self.assertIn("needs.evaluate.outputs.execution_success == 'true'", benchmark['jobs']['publish-history']['if'])
         self.assertEqual(set(benchmark['jobs']), {'context', 'evaluate', 'publish-history'})
-        self.assertEqual(sum(step.get('run', '').endswith(' native-benchmark-140') for step in steps), 1)
+        setup, = (step['run'] for step in steps if 'native-benchmark-140-podman' in step.get('run', ''))
+        self.assertIn('if [ "$BENCHMARK_SKILL" = podman ]; then', setup)
+        self.assertIn('native-benchmark-140-podman\n', setup)
+        self.assertIn('else\n  bash .github/scripts/setup-static-evaluator.sh native-benchmark-140\n', setup)
         self.assertNotIn('OPENAI_API_KEY', steps[guard]['env'])
         self.assertIn('"$SKILL_NATIVE_BENCHMARK_PYTHON"', steps[guard + 1]['run'])
         publisher = yaml.safe_load((ROOT / '.github/workflows/publish-skill-report.yml').read_text())
@@ -899,7 +907,9 @@ class WorkflowAndUsageTests(unittest.TestCase):
         for name in ('cohorts', 'native-gh', 'report', 'startup', 'benchmark-121'):
             self.assertIn('!inputs.benchmark-121-launcher', jobs[name]['if'])
         steps = [step.get('run', '') for step in harness['steps']]
-        setup = steps.index('bash .github/scripts/setup-static-evaluator.sh native-benchmark-140')
+        setup = next(index for index, step in enumerate(steps) if 'native-benchmark-140-podman' in step)
+        self.assertIn('if [ "$QUALIFICATION_SKILL" = podman ]; then', steps[setup])
+        self.assertIn('else\n  bash .github/scripts/setup-static-evaluator.sh native-benchmark-140\n', steps[setup])
         qualify = next(index for index, step in enumerate(steps) if 'qualify_native_benchmark.py' in step)
         self.assertLess(setup, qualify)
         self.assertIn('"$SKILL_NATIVE_BENCHMARK_PYTHON"', steps[qualify])
