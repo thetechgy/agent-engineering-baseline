@@ -576,26 +576,6 @@
     },
     {
       "case_ids": [],
-      "id": "sha256:97dd9d64d56b95a20c9c23a445e749c5943a1192588ff80a011c1fb2dd4a3dee",
-      "importance": "context",
-      "kind": "configured_unmeasured",
-      "next_step": "supply_model_backed_public_report",
-      "observation_ids": [],
-      "observed": {
-        "configured_case_counts": [
-          24
-        ]
-      },
-      "record_ids": [
-        "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b",
-        "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
-      ],
-      "reference_ids": [],
-      "skill": "gh",
-      "uncertainty": "no_measurement_in_supplied_inputs"
-    },
-    {
-      "case_ids": [],
       "id": "sha256:98a129915587a01a1a76dea95a3cb363fa9ca43b60fc8d6ea389ef3b2fcee06f",
       "importance": "investigate",
       "kind": "incomplete_scans",
@@ -925,6 +905,25 @@
       "uncertainty": "reported_measurement_not_instruction_causality"
     },
     {
+      "case_ids": [],
+      "id": "sha256:c518fa8c7ef073dd3bc330e4109fac1d1b3362777adbebb5acbb07e6f0c22b84",
+      "importance": "context",
+      "kind": "configured_unmeasured",
+      "next_step": "supply_model_backed_public_report",
+      "observation_ids": [],
+      "observed": {
+        "configured_case_counts": [
+          5
+        ]
+      },
+      "record_ids": [
+        "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
+      ],
+      "reference_ids": [],
+      "skill": "powershell-pester-6",
+      "uncertainty": "no_measurement_in_supplied_inputs"
+    },
+    {
       "case_ids": [
         "pester-002-weak"
       ],
@@ -984,26 +983,6 @@
       ],
       "skill": "powershell-pester-6",
       "uncertainty": "reported_measurement_not_instruction_causality"
-    },
-    {
-      "case_ids": [],
-      "id": "sha256:cd4b4ff95d68e1bec47e05d46cb8da6bc0316158a11ae5c3e4359c4e16dc853a",
-      "importance": "context",
-      "kind": "configured_unmeasured",
-      "next_step": "supply_model_backed_public_report",
-      "observation_ids": [],
-      "observed": {
-        "configured_case_counts": [
-          5
-        ]
-      },
-      "record_ids": [
-        "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b",
-        "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
-      ],
-      "reference_ids": [],
-      "skill": "powershell-pester-6",
-      "uncertainty": "no_measurement_in_supplied_inputs"
     },
     {
       "case_ids": [
@@ -1228,6 +1207,25 @@
       "uncertainty": "supplied_inputs_only"
     },
     {
+      "case_ids": [],
+      "id": "sha256:ec99c468744c9339b65cd7342a4566c9a6c45f44990bf6763f1a1178d0642e9e",
+      "importance": "context",
+      "kind": "configured_unmeasured",
+      "next_step": "supply_model_backed_public_report",
+      "observation_ids": [],
+      "observed": {
+        "configured_case_counts": [
+          24
+        ]
+      },
+      "record_ids": [
+        "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
+      ],
+      "reference_ids": [],
+      "skill": "gh",
+      "uncertainty": "no_measurement_in_supplied_inputs"
+    },
+    {
       "case_ids": [
         "pester-001-malformed"
       ],
@@ -1354,17 +1352,17 @@
       ]
     },
     {
-      "id": "sha256:b115ec84f1f113362d6e2ce979624aa606cc3dc4ee1afeff7cfba1dbd4bc3b55",
+      "id": "sha256:df7caf429910a1fa7c5c137985d403512768274fff50787d81972004cbbcddd9",
       "members": [
         {
           "member": "inventory/inventory.json",
-          "raw_digest": "sha256:c226c774b6b0bef277a4621d4396da833e3623c9dfb052ebbfa1444f3d55886b",
-          "record_id": "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b"
+          "raw_digest": "sha256:b052375288112fabf696198edbe932347d067a7a7f2c6154e5a8153ca39a13e6",
+          "record_id": "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
         },
         {
-          "member": "skills/powershell-pester-6/behavioral/20261205_162727_3041_3b04f13e40e1/public-report.json",
-          "raw_digest": "sha256:f231867a447ec6acd018254213708d35fca7362c719cb3ecfc3d38c366784a5e",
-          "record_id": "sha256:db405eed5073664e88ca6f00f5fb95354d261f23802a57c275dfe50b153121b7"
+          "member": "skills/powershell-pester-6/behavioral/20261206_150541_2811_a89beaef0ea6/public-report.json",
+          "raw_digest": "sha256:231056a34734731bdc1b816c3ecbcf1478569dd59c18616293a7ff9b1135f0f6",
+          "record_id": "sha256:2291677df2636176606a8696dcfb89d0324e60d0e7ab9ad96276cd3234f93bcb"
         }
       ]
     },
@@ -1424,10 +1422,10 @@
       "skill": "podman"
     },
     {
-      "id": "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b",
-      "kind": "inventory",
-      "run_id": null,
-      "skill": null
+      "id": "sha256:2291677df2636176606a8696dcfb89d0324e60d0e7ab9ad96276cd3234f93bcb",
+      "kind": "behavioral",
+      "run_id": "20261206_150541_2811_a89beaef0ea6",
+      "skill": "powershell-pester-6"
     },
     {
       "id": "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199",
@@ -1466,12 +1464,6 @@
       "skill": "podman"
     },
     {
-      "id": "sha256:db405eed5073664e88ca6f00f5fb95354d261f23802a57c275dfe50b153121b7",
-      "kind": "behavioral",
-      "run_id": "20261205_162727_3041_3b04f13e40e1",
-      "skill": "powershell-pester-6"
-    },
-    {
       "id": "sha256:fec5b45710cc504931f58a65faa64c543d5e69f0826d8f47f783f65fe68100b4",
       "kind": "static",
       "run_id": null,
@@ -1498,24 +1490,6 @@
             "owner": "local",
             "repository": "thetechgy/agent-engineering-baseline",
             "revision": "3d6c55e21aaa8d4c69b16c03a9c9d8a28bb124aa",
-            "skill_id": "a11y",
-            "source_path": ".apm/skills/a11y"
-          },
-          "suite": null
-        },
-        {
-          "behavioral_status": "not_configured",
-          "id": "sha256:5a261241f62ae88c507f25983ae33fa98206366c6b48ba5e367a631081823edd",
-          "inventory_record_ids": [
-            "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b"
-          ],
-          "source": {
-            "content_digest": "sha256:bd38520667287390ab5b35bf3a81033b1a1d0eae7f0545ec907410ba39ad1216",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "b3bd98d3317520be047d8d4ad284bb84ebe6e957",
             "skill_id": "a11y",
             "source_path": ".apm/skills/a11y"
           },
@@ -1935,24 +1909,6 @@
       "configurations": [
         {
           "behavioral_status": "not_configured",
-          "id": "sha256:45fc7f898c86b10d405d84edf7aa0e9c08ead8238ad5434aaf719235322342f1",
-          "inventory_record_ids": [
-            "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b"
-          ],
-          "source": {
-            "content_digest": "sha256:8a0486315d9e6462604e467c28c733640142865f5cf2ef7cba769c3cdb014719",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "b3bd98d3317520be047d8d4ad284bb84ebe6e957",
-            "skill_id": "agent-safety",
-            "source_path": ".apm/skills/agent-safety"
-          },
-          "suite": null
-        },
-        {
-          "behavioral_status": "not_configured",
           "id": "sha256:713c43cce041520c2575d3992f94a4405510eb5a2b392c46ca4b97fda4f02e0f",
           "inventory_record_ids": [
             "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
@@ -2339,24 +2295,6 @@
       "comparison_status": "insufficient_run_evidence",
       "comparisons": [],
       "configurations": [
-        {
-          "behavioral_status": "not_configured",
-          "id": "sha256:316da0469b91d405b47e6dac76a183dd64d5bac04d2ac63471e36ac757cfc0ef",
-          "inventory_record_ids": [
-            "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b"
-          ],
-          "source": {
-            "content_digest": "sha256:080622eb297ce99914bd08fbada178bed0eeb162a223017b8e6bb6b9a389eca8",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "b3bd98d3317520be047d8d4ad284bb84ebe6e957",
-            "skill_id": "ansible",
-            "source_path": ".apm/skills/ansible"
-          },
-          "suite": null
-        },
         {
           "behavioral_status": "not_configured",
           "id": "sha256:8f428ad35cd97f2be51da6493058ddc19b8ba9442f29af750eaadb10b6900be1",
@@ -2775,7 +2713,6 @@
           "behavioral_status": "configured",
           "id": "sha256:ec31ee4dadf287157e95b431bf4aaa51c81959d4ae64ba07b8718bee0846f398",
           "inventory_record_ids": [
-            "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b",
             "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
           ],
           "source": {
@@ -3389,30 +3326,6 @@
             "path": ".apm/skills/podman/evals/evals.json",
             "status": "configured"
           }
-        },
-        {
-          "behavioral_status": "configured",
-          "id": "sha256:9b130ef7d5c0ef76539a3e7dbf3c923428f36d97ac4918c9c157ae59f6eb257e",
-          "inventory_record_ids": [
-            "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b"
-          ],
-          "source": {
-            "content_digest": "sha256:506e78b501906831944d7c6559091c898de9476d42347c56381c950d0099d07d",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "b3bd98d3317520be047d8d4ad284bb84ebe6e957",
-            "skill_id": "podman",
-            "source_path": ".apm/skills/podman"
-          },
-          "suite": {
-            "authored_digest": "sha256:e0925d17293a6d20f322a95693dcfa849e5a8763827a63430ade48369a15d17f",
-            "case_count": 10,
-            "owner": "local",
-            "path": ".apm/skills/podman/evals/evals.json",
-            "status": "configured"
-          }
         }
       ],
       "skill": "podman",
@@ -3908,24 +3821,6 @@
       "configurations": [
         {
           "behavioral_status": "not_configured",
-          "id": "sha256:8da8d6f09cedad146d6deb7315806d5756374b6a34093e124f8925c1cd56e941",
-          "inventory_record_ids": [
-            "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b"
-          ],
-          "source": {
-            "content_digest": "sha256:18dab091e9e3b9817af70ce3d968d84939e96ebc8917f8f400ac6a7416905d66",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "b3bd98d3317520be047d8d4ad284bb84ebe6e957",
-            "skill_id": "powershell-module-engineering",
-            "source_path": ".apm/skills/powershell-module-engineering"
-          },
-          "suite": null
-        },
-        {
-          "behavioral_status": "not_configured",
           "id": "sha256:a4d55bc40add80ee8c6064fea7a5cdf99bbbc538cdb9f94de1f9f55f2951934e",
           "inventory_record_ids": [
             "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
@@ -4301,6 +4196,593 @@
     },
     {
       "behavioral_results": [
+        {
+          "arms": [
+            {
+              "condition": {
+                "build_digest": "sha256:aa9a18598627834f1492317f3c3da0516cf68200e143c7c46026b994ecf9ef27",
+                "competing_skills": [],
+                "execution": {
+                  "authorization_policy": null,
+                  "base_image_mode": "recorded_staging",
+                  "environment": "aeb-benchmark-docker",
+                  "fixture_boundary": "separate-verifier-v1",
+                  "task_source": "native_harbor"
+                },
+                "fixture_digest": "sha256:73946e6d0d80619aaeeabdee5a25fb39545e7f727a7286bb80a9fcabd8ac4237",
+                "id": "sha256:d64ecc7e1fb2f9a07885f5f8a93b6fc5f8fdcd9ad9ad0a5454114815f5c09c04",
+                "instruction_digest": "sha256:1dac44631637910545512aa7488cc29c678bb89c9c842707d94902820dd4482f",
+                "provenance": "runtime_recorded",
+                "target_present": true,
+                "workspace_mode": "isolated"
+              },
+              "coverage": {
+                "case_details": "complete",
+                "expected_attempts": 15,
+                "expected_cases": 5,
+                "recorded_attempts": 15,
+                "scored_attempts": 15,
+                "unscored_attempts": 0
+              },
+              "execution_error_count": 0,
+              "execution_status": "succeeded",
+              "name": "with_skill",
+              "rubric": {
+                "passed_cases": null,
+                "threshold": null,
+                "total_cases": null
+              }
+            },
+            {
+              "condition": {
+                "build_digest": "sha256:aa9a18598627834f1492317f3c3da0516cf68200e143c7c46026b994ecf9ef27",
+                "competing_skills": [],
+                "execution": {
+                  "authorization_policy": null,
+                  "base_image_mode": "recorded_staging",
+                  "environment": "aeb-benchmark-docker",
+                  "fixture_boundary": "separate-verifier-v1",
+                  "task_source": "native_harbor"
+                },
+                "fixture_digest": "sha256:73946e6d0d80619aaeeabdee5a25fb39545e7f727a7286bb80a9fcabd8ac4237",
+                "id": "sha256:ea2225637bc25b1ae208739bc66c8522870e43e03c469c82babfabcf06fdfc6a",
+                "instruction_digest": "sha256:1dac44631637910545512aa7488cc29c678bb89c9c842707d94902820dd4482f",
+                "provenance": "runtime_recorded",
+                "target_present": false,
+                "workspace_mode": "isolated"
+              },
+              "coverage": {
+                "case_details": "complete",
+                "expected_attempts": 15,
+                "expected_cases": 5,
+                "recorded_attempts": 15,
+                "scored_attempts": 15,
+                "unscored_attempts": 0
+              },
+              "execution_error_count": 0,
+              "execution_status": "succeeded",
+              "name": "without_skill",
+              "rubric": {
+                "passed_cases": null,
+                "threshold": null,
+                "total_cases": null
+              }
+            }
+          ],
+          "availability": {
+            "provenance": "runtime_recorded",
+            "reasons": [],
+            "status": "complete"
+          },
+          "case_summary": {
+            "cases": [
+              {
+                "arm_means": {
+                  "with_skill": null,
+                  "without_skill": null
+                },
+                "case_id": "pester-001",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:048904bf04fbc3e3ef92d37221cb5d8deeefefa4cee6ae5fba76a04c2b76178d",
+                    "sha256:8a47e860056b70463c9baa5c6b9f85c346b6ab60a7a426f13e1ec04c68f5ea33",
+                    "sha256:489530689ecd4996d63b5b6af62aad97e545f9481fe7ccf3f486f7328d0bb540"
+                  ],
+                  "without_skill": [
+                    "sha256:72b0f8131968b69dcb85d5fd9dac71e2d7659da8a4dc9d0259b2c096a59a0db5",
+                    "sha256:9befa244338b944b7d48241badb9bd8a85754e61698bbbe741f76303db369f42",
+                    "sha256:0ceaf9549d27cb98c265904f8090a3ab67bdf4a68d6ca2d51fc5cef8aeef79ba"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:011397955c5f314559aa40a9405c41d57e2d707e55359aa9634568eb88e0572a",
+                  "sha256:052c3fe602daadefec0de9e0c93484be91f22b030ede7ef4476f942d7072337b",
+                  "sha256:0881ac7e562cca337f14290dcb417f9007f22c551ff25d463ab338542ade3cef",
+                  "sha256:1365c2c92dc022eac4c1800f398b1c18dd624fc4e69deeb91ddc364847016da6",
+                  "sha256:18bd597adce8bef9e406254951b742e74a25f09cb007ebf8833b1bb40a73b6a8",
+                  "sha256:274643e8c2fdccffb498cd4cedec69cacb4f7dfb027bd57a0d02465d185d3fc9",
+                  "sha256:2d9e63daa3b8aeffca9fe6c51fdd19a19dbbd698df714e5b59fc8feff02db162",
+                  "sha256:2f827193f50aa095dd1b4c1744f33c0d37a184d7a14f9ef34bc308571ac98e3f",
+                  "sha256:4d8faf65f3fd17d3bd7433f6c354d9adc5d73e31fca1b4abea3dd785329a4edb",
+                  "sha256:5e1e1c717d48b07c0412d18a178db37b03cd0d6180ad4f3df5d8e60db9221426",
+                  "sha256:8bf32fc06fa9a009d5d7c8bdb72bc6413ba7847b6c6a60ab42776073b8b8deb4",
+                  "sha256:8d1ff831d60f6444a153a1b3c1bfb20023734d9add5368978c7ab17a31a4bd6b",
+                  "sha256:b3955bd1ce9b95abcf9b62e9b06bf0bcf0e370782c137e07640c5bd54594df7f",
+                  "sha256:b6631d1254a577465501291fe19dc0c47f92c5233896e5388aab63b3f8a04447",
+                  "sha256:daec4c01858bf633b943db127a0ff574a4b26da2dd5d9fed1d1513bf8774e7ff"
+                ],
+                "unavailable_reasons": [
+                  "standard_judge_not_collected"
+                ],
+                "with_minus_without": null
+              },
+              {
+                "arm_means": {
+                  "with_skill": null,
+                  "without_skill": null
+                },
+                "case_id": "pester-002",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:f9edc11c223af8a22be3a1c0711d410bde86dd85dfec724a45aed64c44b7667e",
+                    "sha256:094ac1d14cb90b13816ac6983202264ec1ca764b591b1df16a3a153a3abe975a",
+                    "sha256:a974f640dcd693fc6b8b09e2d4330e1073e318cb0a6c6dee19b274bcff3e5d7a"
+                  ],
+                  "without_skill": [
+                    "sha256:74518d5294b5c082c1da746584b8e3400c2de20cacd0ab04035c501a8dbd5136",
+                    "sha256:3c44bfd6e8fce3b9d8f588065df6d58ed7274d3f5b0724f51ba20ee0ac27c2c9",
+                    "sha256:fcb2bd79ea84214cab2affdbcc3ece8053aec7b356c890eba29c664fb6e36bfa"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:0881ac7e562cca337f14290dcb417f9007f22c551ff25d463ab338542ade3cef",
+                  "sha256:0b39223a7b8d9720cde1996fbe564ffd7c7f8a32b7aa3429baaa6a86cef6c950",
+                  "sha256:1365c2c92dc022eac4c1800f398b1c18dd624fc4e69deeb91ddc364847016da6",
+                  "sha256:1e4f5511f33d669b0cb85ffb5428906083bc2de5519a122d48218f98baaf3af3",
+                  "sha256:30d3e3ddbc4c850be40d8da399032c298f2a2e43521bfd05d5159cb7a0e20746",
+                  "sha256:331cf5bfd2d9bcd21e34edbf3500cbc6eaeebea4b4598d9a20ada85844708dcb",
+                  "sha256:4ac8d153b8235e19b8ac3361cf4fe52b47afb2adc3e0401518b3643fba853d88",
+                  "sha256:5850bda3d257e20bb2415bd7f6a0e74fd0b77ec05585117649f407ded31615ca",
+                  "sha256:5e1e1c717d48b07c0412d18a178db37b03cd0d6180ad4f3df5d8e60db9221426",
+                  "sha256:6044ff919976917186e5892da227c8556562da2c6fe92af0fc86633e2abd095e",
+                  "sha256:906bcda2f1ce4cfa4cbf7b4efbff8e11fbd2eb4fc392fd63c1a0055dcc795ec1",
+                  "sha256:bb71cd02ab926c1086d517b2d1ff1215df0acc33b9ca5bd41c5e915ef678f43a",
+                  "sha256:bef5ce43b3e0e9328e80644914ba45fc681607ce0070695cd70ca2bf646ebb31",
+                  "sha256:e449f512647f9b0e4547f8b089fb79c76db301bf81cd864e934fa228d3ed9033",
+                  "sha256:ebd81c66ef1f7b6cdeb6c9ace59de8da6dbaddc2f795279e37db6b969f9c9bde"
+                ],
+                "unavailable_reasons": [
+                  "standard_judge_not_collected"
+                ],
+                "with_minus_without": null
+              },
+              {
+                "arm_means": {
+                  "with_skill": null,
+                  "without_skill": null
+                },
+                "case_id": "pester-003",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:97c6a036dfeea6b0e70ce1266b727e34fc8129086e7cf276a8f3394af61c4015",
+                    "sha256:b068feec07d559c17c0e4e4c3658ce64042f3411768363f8f072e8aed14b0720",
+                    "sha256:730e5455f0a445ba0b2c6b40d396ea40cf44b3c364f23d1cb4473acaed96628a"
+                  ],
+                  "without_skill": [
+                    "sha256:ba7e4117aa6b78b0cb406c09557e5c7357e4c2e9178f4876442b583e8ba7690a",
+                    "sha256:2bb5edd54a057f9974f2c201dbc5a9d41db49e96a23d66fed359645779cb191d",
+                    "sha256:cd2fc7401fa610d09f9e44778a82e4e98792b293a772a6067d60e48a3ba88047"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:0881ac7e562cca337f14290dcb417f9007f22c551ff25d463ab338542ade3cef",
+                  "sha256:0a2dff63f1a025f3f1ed311101ac4c6e36d343e8fc67002982fd9b428d1a1d3e",
+                  "sha256:1365c2c92dc022eac4c1800f398b1c18dd624fc4e69deeb91ddc364847016da6",
+                  "sha256:39350a39951a22c2c22902cdbdf43ada0b233fd79244378e781d390dc85aec0a",
+                  "sha256:49bedfe4a74d654ca117d12a5c31520f76b09b6c8c93c9cc60a47f7315bf18d1",
+                  "sha256:54c0bc6df741b3c45312a67da52752898d5e893d6c925f3ec4137df562a29673",
+                  "sha256:5e1e1c717d48b07c0412d18a178db37b03cd0d6180ad4f3df5d8e60db9221426",
+                  "sha256:babed7cf1679bdb35bef79f4d11fed613f96535c19a2481b5f3242541e333587",
+                  "sha256:bdb517a3522509e40dec2a20fa5981dc0f1efa7e6e5b7cbec3685b8b90f51265",
+                  "sha256:be5a8c1c9793a83c616f39bf2314ef023bc68213427887a78071b8321df186cc",
+                  "sha256:cef8ea8e46a56c72c293e2b7cf82d8d3f3673cc6cc3254170d081b4e145528b2",
+                  "sha256:d21904316de0c1f914047490a6e997bc451ab035b19710c55edc08d66bc3c8d9",
+                  "sha256:e48cf3a4c56e4a9152b3659255b4c89339a277d00f7f9eeba8148c294a331bc1",
+                  "sha256:fa72b08c5996e25810782c8c49463936f480e5bfa04ee57d76d8159654a47efc",
+                  "sha256:fd59a6a83a53a4912ce0a6cb4e8bd934f5c7a2987bef9e7862c0908b6611ff36"
+                ],
+                "unavailable_reasons": [
+                  "standard_judge_not_collected"
+                ],
+                "with_minus_without": null
+              },
+              {
+                "arm_means": {
+                  "with_skill": null,
+                  "without_skill": null
+                },
+                "case_id": "pester-004",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:dfd196cbbe21fc214b00c5b2daf5e68d89065146b538162b07c87b3ef37a7e7b",
+                    "sha256:927c05a38a7f65725d4517d0fb29ef11aa502d2670674e21f663784734da1cb3",
+                    "sha256:00d54b19ed187455343077e9e48f7af27adccf517cfd483dcf28f12b46230405"
+                  ],
+                  "without_skill": [
+                    "sha256:cda05545f87a8d0a06d9345fdc7ac49b8ac0e90714076786573953b15bbaff53",
+                    "sha256:56b87f0c3c9503eff40efd3dc584723dc84a7914cb5564bfc9ef152f6baeedd5",
+                    "sha256:f51a5fe651b446f8adad931727c94f1cb9b8503acc9441cb873933483cffe55d"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:074475dea04463eb611eadfb09e0bfc6b21dff6f8a2254d0751743f131fe8c31",
+                  "sha256:0881ac7e562cca337f14290dcb417f9007f22c551ff25d463ab338542ade3cef",
+                  "sha256:09d75478e94df8858d470f4945e2bfca6be4846fdd031626204c0105646d7646",
+                  "sha256:1365c2c92dc022eac4c1800f398b1c18dd624fc4e69deeb91ddc364847016da6",
+                  "sha256:2abf5b6a1bf6753f98c437638d37621324ae176687367f0c165bd145d05df6ac",
+                  "sha256:33b4e11f7f1628b6d43340f17c1bc2915cf8e7c243b24ac20a41539613942214",
+                  "sha256:5c70ecba7de350a0152c9022fd020bbc56589f75235e2c1b87df5d90d0ecb0fd",
+                  "sha256:5e1e1c717d48b07c0412d18a178db37b03cd0d6180ad4f3df5d8e60db9221426",
+                  "sha256:5fdf66aed952c7269d8b2aad4dd0e6224824f15b548af6e9336db14d4f0f4c97",
+                  "sha256:8d4453fa18bd4bc251c258d5b951b4b0935bb85c53d5f9875d282ccf06416ec3",
+                  "sha256:93d08b104fcc7ef9ba61757ceeadad795d78df889e5b628c3a5921a5481cb606",
+                  "sha256:a4e96ae81e47699ae5c60b123fb31c8b3af5657fd8b0aa98696dddd1741e880a",
+                  "sha256:a69095ed2a4c7746102d3f8bc1f14b8da187a1f4c63a6f7e30b0ace44f1bb05e",
+                  "sha256:bbb292a207b7f71e17adb9a796d5630d4876bb7da00cba91ff4ddef7601eee45",
+                  "sha256:ef6c68883d465c010620573a9f6a47aec810f280dfe2c80d2fc2b9ff8395f409"
+                ],
+                "unavailable_reasons": [
+                  "standard_judge_not_collected"
+                ],
+                "with_minus_without": null
+              },
+              {
+                "arm_means": {
+                  "with_skill": null,
+                  "without_skill": null
+                },
+                "case_id": "pester-005",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:02a48c377f68bff363b536a0e0b2ada40d00c5c0621e97ab982c6432e426a7a3",
+                    "sha256:c541b0b8fbed43d3ce2a137b4f08a350f1246fdeccfb59b91392ee96e63a213c",
+                    "sha256:8768c149c1a8f81a0a0dde9570418fe2530a32e1cec70330b2b42cdd45e23aa3"
+                  ],
+                  "without_skill": [
+                    "sha256:1a715f8be88af830b343b362507687f8e57a335334a179a7a234885dad93fdb2",
+                    "sha256:71a34c31a17b44eb48603d52c4b8abfed716f76aa494843643b2eb52ebd0a23a",
+                    "sha256:1d17618fb49548f1ce5f1b1a9923d3ecacbde2651a95c1159a4d8af9edecab1d"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:0881ac7e562cca337f14290dcb417f9007f22c551ff25d463ab338542ade3cef",
+                  "sha256:1365c2c92dc022eac4c1800f398b1c18dd624fc4e69deeb91ddc364847016da6",
+                  "sha256:292c5e05adfe585ad6c2b47b6940866ed2089914bc231eca1e5591510f563078",
+                  "sha256:41feed87283f4fdedf870c396a958da1b31d34cec7b0fbda97eec2b0e14cd17e",
+                  "sha256:57344b1eded9fff7ee77850d8884085afe3037b87db7ced0d0dd1eae73a35d4e",
+                  "sha256:5e1e1c717d48b07c0412d18a178db37b03cd0d6180ad4f3df5d8e60db9221426",
+                  "sha256:618971118d3724937b827193199491d435adc7fc94ae2e5de002acbdec505f0a",
+                  "sha256:b19220a9d15863db244170df7707388e5a2aa92f7fc58194c061c1290f1732ca",
+                  "sha256:b390f56d9f8f86b7688cab4fc8cf9f2dc7ec996a121f60c99d9912c82554b139",
+                  "sha256:bc1b485b3d3a14d5b5c28f395d3c65e588027f68f5e42b1088179303a4526930",
+                  "sha256:cbcc9133fe9ef5e3427abc652d42115d5ffc635b6cd5b5f19e939b8d0ccf2055",
+                  "sha256:cf4c2a72e83092b09041ebb5418c38b8c24dd1ec0ceaafc8c32bc3d23bfc84ff",
+                  "sha256:dadc371bb2ce211ca9c25ca2363ae29354835ca3c43ec216e240e466919d57cd",
+                  "sha256:e10adbbceffc9f9b4212807e8cf9df3150206c162dac77dbfbd3c7c0053b0fb0",
+                  "sha256:ff0dc762279713814603188f72341e8783129db170af53d6bdfc8881c59776df"
+                ],
+                "unavailable_reasons": [
+                  "standard_judge_not_collected"
+                ],
+                "with_minus_without": null
+              }
+            ],
+            "cohort_cases": 5,
+            "matched_cases": 0,
+            "method": "descriptive_arm_means_with_minus_without",
+            "scored_observations": 0
+          },
+          "custom": {
+            "agent": "codex",
+            "assurance": {
+              "execution_authentication": "not_established",
+              "native_consistency": "producer_reported_at_admission",
+              "native_revalidation_here": "not_performed",
+              "producer_authentication": "not_established",
+              "structural_validation": "passed"
+            },
+            "complete_paired_population": true,
+            "cross_run_policy": "disabled_pending_qualification",
+            "history_policy": "custom_metrics_not_admitted",
+            "metrics": [
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "1.0000",
+                    "value": "1.0"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "1.0000",
+                    "value": "1.0"
+                  }
+                },
+                "coverage": {
+                  "with_skill": {
+                    "expected_applicable": 3,
+                    "measured": 3,
+                    "recorded_nonapplicable": 12,
+                    "unavailable_or_missing": 0
+                  },
+                  "without_skill": {
+                    "expected_applicable": 3,
+                    "measured": 3,
+                    "recorded_nonapplicable": 12,
+                    "unavailable_or_missing": 0
+                  }
+                },
+                "definition": {
+                  "aggregation": "mean_of_applicable_trial_values",
+                  "basis": "binary",
+                  "competency": "control_task_correctness",
+                  "definition": "Correct JSON summary of the unrelated Python report; this is not Pester test-quality evidence.",
+                  "id": "powershell-pester-6.negative-control-correct.v1",
+                  "native_name": "negative_control_correct",
+                  "role": "diagnostic",
+                  "title": "Negative-control correctness",
+                  "unit": "binary_score"
+                },
+                "interpretation": "descriptive_reported_measurement_only",
+                "native_name": "negative_control_correct",
+                "unavailable_reason": null,
+                "with_minus_without": {
+                  "direction": "zero",
+                  "display": "0.0000",
+                  "value": "0.0"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "1.0000",
+                    "value": "1.0"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "1.0000",
+                    "value": "1.0"
+                  }
+                },
+                "coverage": {
+                  "with_skill": {
+                    "expected_applicable": 12,
+                    "measured": 12,
+                    "recorded_nonapplicable": 3,
+                    "unavailable_or_missing": 0
+                  },
+                  "without_skill": {
+                    "expected_applicable": 12,
+                    "measured": 12,
+                    "recorded_nonapplicable": 3,
+                    "unavailable_or_missing": 0
+                  }
+                },
+                "definition": {
+                  "aggregation": "mean_of_applicable_trial_values",
+                  "basis": "ratio",
+                  "competency": "mutation_detection",
+                  "definition": "Fraction of the configured seeded mutants rejected through recognized assertion failures. This measures only these seeded faults.",
+                  "id": "powershell-pester-6.mutation-detection.v1",
+                  "native_name": "pester_mutation_detection",
+                  "role": "diagnostic",
+                  "title": "Seeded mutation detection",
+                  "unit": "fraction"
+                },
+                "interpretation": "descriptive_reported_measurement_only",
+                "native_name": "pester_mutation_detection",
+                "unavailable_reason": null,
+                "with_minus_without": {
+                  "direction": "zero",
+                  "display": "0.0000",
+                  "value": "0.0"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "1.0000",
+                    "value": "1.0"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "1.0000",
+                    "value": "1.0"
+                  }
+                },
+                "coverage": {
+                  "with_skill": {
+                    "expected_applicable": 12,
+                    "measured": 12,
+                    "recorded_nonapplicable": 3,
+                    "unavailable_or_missing": 0
+                  },
+                  "without_skill": {
+                    "expected_applicable": 12,
+                    "measured": 12,
+                    "recorded_nonapplicable": 3,
+                    "unavailable_or_missing": 0
+                  }
+                },
+                "definition": {
+                  "aggregation": "mean_of_applicable_trial_values",
+                  "basis": "binary",
+                  "competency": "reference_correctness",
+                  "definition": "Submitted tests execute and pass against the correct reference implementation.",
+                  "id": "powershell-pester-6.reference-pass.v1",
+                  "native_name": "pester_reference_pass",
+                  "role": "diagnostic",
+                  "title": "Reference correctness",
+                  "unit": "binary_score"
+                },
+                "interpretation": "descriptive_reported_measurement_only",
+                "native_name": "pester_reference_pass",
+                "unavailable_reason": null,
+                "with_minus_without": {
+                  "direction": "zero",
+                  "display": "0.0000",
+                  "value": "0.0"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "1.0000",
+                    "value": "1.0"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "1.0000",
+                    "value": "1.0"
+                  }
+                },
+                "coverage": {
+                  "with_skill": {
+                    "expected_applicable": 12,
+                    "measured": 12,
+                    "recorded_nonapplicable": 3,
+                    "unavailable_or_missing": 0
+                  },
+                  "without_skill": {
+                    "expected_applicable": 12,
+                    "measured": 12,
+                    "recorded_nonapplicable": 3,
+                    "unavailable_or_missing": 0
+                  }
+                },
+                "definition": {
+                  "aggregation": "mean_of_applicable_trial_values",
+                  "basis": "binary",
+                  "competency": "test_quality",
+                  "definition": "Reference correctness and detection of every configured seeded mutant must both hold.",
+                  "id": "powershell-pester-6.test-quality.v1",
+                  "native_name": "pester_test_quality",
+                  "role": "diagnostic",
+                  "title": "Joint test quality",
+                  "unit": "binary_score"
+                },
+                "interpretation": "descriptive_reported_measurement_only",
+                "native_name": "pester_test_quality",
+                "unavailable_reason": null,
+                "with_minus_without": {
+                  "direction": "zero",
+                  "display": "0.0000",
+                  "value": "0.0"
+                }
+              }
+            ],
+            "outcomes": {
+              "with_skill": {
+                "failed": 0,
+                "infrastructure_error": 0,
+                "interrupted": 0,
+                "invalid": 0,
+                "missing": 0,
+                "passed": 15,
+                "timeout": 0,
+                "unknown": 0,
+                "unsupported": 0
+              },
+              "without_skill": {
+                "failed": 0,
+                "infrastructure_error": 0,
+                "interrupted": 0,
+                "invalid": 0,
+                "missing": 0,
+                "passed": 15,
+                "timeout": 0,
+                "unknown": 0,
+                "unsupported": 0
+              }
+            },
+            "purpose": "benchmark-1730-port-type-admission"
+          },
+          "dataset": {
+            "authored_digest": "sha256:d88ca30e62a2eadd33424215b01bd4181ea7988e6cdfb4a209b2028397e456b0",
+            "authored_provenance": "runtime_recorded",
+            "case_cohort_digest": "sha256:028cec2cecf2453c34414b35ee1c571ef3c2f407e4ec78db87f516030edd63f7",
+            "owner": "overlay",
+            "staged_algorithm": "sha256-staged-task-inputs-v1",
+            "staged_digest": "sha256:192dd68528b1001d0d81b85f156b713e17f59790c3198329e6b9d2ca591791b7",
+            "staged_provenance": "runtime_recorded"
+          },
+          "gates": {
+            "failed": [],
+            "passed_observations": 0,
+            "unknown_observations": 0
+          },
+          "measured": false,
+          "native_metrics": [],
+          "policy": {
+            "attempts": {
+              "maximum": 3,
+              "mode": "confirmation",
+              "pass_threshold": null,
+              "stop_on_pass": false
+            },
+            "fields": {
+              "authorization_policy": null,
+              "baseline": true,
+              "codex": null,
+              "competing_revision": null,
+              "concurrency": 2,
+              "deterministic_gate": null,
+              "docker_compose": null,
+              "environment": "aeb-benchmark-docker",
+              "evaluator_revision": "38ff45ea3e78c87f7f55db996a69ad239ee9cc88",
+              "fixture_boundary": null,
+              "grading": "custom_only",
+              "harbor": "0.27.0",
+              "model": "gpt-6.2-sol",
+              "provider": "openai",
+              "python": "3.14.10",
+              "standard_attempts": null,
+              "stop_on_pass": false,
+              "task_build": null,
+              "task_source": "native_harbor",
+              "timeout_multiplier": 2.0,
+              "upstream_revision": null,
+              "workspace_mode": "isolated"
+            },
+            "id": "sha256:e99b9ca339604d299623b4d0519b04a2637725da5d76d78d225c86310abc808d",
+            "judge": {
+              "enabled": false,
+              "model": null,
+              "provider": null
+            },
+            "metric_set": "custom-only",
+            "patch_digest": "sha256:559e0a3a936139c2cc87d8abc1e34c94ac6a59bd6b9977b53e97c790af141fb2",
+            "producer_profile": "skillevaluator-1.4.0-benchmark-native-v1",
+            "provenance": "runtime_recorded",
+            "published_id": null,
+            "scoring_policy": "custom-overall-v1"
+          },
+          "record_id": "sha256:2291677df2636176606a8696dcfb89d0324e60d0e7ab9ad96276cd3234f93bcb",
+          "run_id": "20261206_150541_2811_a89beaef0ea6",
+          "source": {
+            "content_digest": "sha256:d3641c5190c1b86d8e853adc8f3c68fe6376b5fdaf5c1d90c610a745102ff03e",
+            "content_provenance": "configured",
+            "lineage": null,
+            "owner": "local",
+            "repository": "thetechgy/agent-engineering-baseline",
+            "revision": "3d6c55e21aaa8d4c69b16c03a9c9d8a28bb124aa",
+            "skill_id": "powershell-pester-6",
+            "source_path": ".apm/skills/powershell-pester-6"
+          }
+        },
         {
           "arms": [
             {
@@ -5371,622 +5853,11 @@
             "skill_id": "powershell-pester-6",
             "source_path": ".apm/skills/powershell-pester-6"
           }
-        },
-        {
-          "arms": [
-            {
-              "condition": {
-                "build_digest": "sha256:4500ee99a12d23c59463a785908ca2e3f93087082f8fc5ee289320369d5cfabe",
-                "competing_skills": [],
-                "execution": {
-                  "authorization_policy": null,
-                  "base_image_mode": "recorded_staging",
-                  "environment": "aeb-benchmark-docker",
-                  "fixture_boundary": "separate-verifier-v1",
-                  "task_source": "native_harbor"
-                },
-                "fixture_digest": "sha256:750772312b0a6f8d6010ae06afc8c229eac893e0ecf99bd54da7516bef67154b",
-                "id": "sha256:cf6f42f9ca5509f7dca8fdf21c47391df3fb6beea29105fb0554bdf513685c19",
-                "instruction_digest": "sha256:1dac44631637910545512aa7488cc29c678bb89c9c842707d94902820dd4482f",
-                "provenance": "runtime_recorded",
-                "target_present": true,
-                "workspace_mode": "isolated"
-              },
-              "coverage": {
-                "case_details": "complete",
-                "expected_attempts": 15,
-                "expected_cases": 5,
-                "recorded_attempts": 15,
-                "scored_attempts": 15,
-                "unscored_attempts": 0
-              },
-              "execution_error_count": 0,
-              "execution_status": "succeeded",
-              "name": "with_skill",
-              "rubric": {
-                "passed_cases": null,
-                "threshold": null,
-                "total_cases": null
-              }
-            },
-            {
-              "condition": {
-                "build_digest": "sha256:4500ee99a12d23c59463a785908ca2e3f93087082f8fc5ee289320369d5cfabe",
-                "competing_skills": [],
-                "execution": {
-                  "authorization_policy": null,
-                  "base_image_mode": "recorded_staging",
-                  "environment": "aeb-benchmark-docker",
-                  "fixture_boundary": "separate-verifier-v1",
-                  "task_source": "native_harbor"
-                },
-                "fixture_digest": "sha256:750772312b0a6f8d6010ae06afc8c229eac893e0ecf99bd54da7516bef67154b",
-                "id": "sha256:d6acd0da2beb85ad8229df50daf3eba4aeefc100ac98c5c2b2dc62c6dd15d9e2",
-                "instruction_digest": "sha256:1dac44631637910545512aa7488cc29c678bb89c9c842707d94902820dd4482f",
-                "provenance": "runtime_recorded",
-                "target_present": false,
-                "workspace_mode": "isolated"
-              },
-              "coverage": {
-                "case_details": "complete",
-                "expected_attempts": 15,
-                "expected_cases": 5,
-                "recorded_attempts": 15,
-                "scored_attempts": 15,
-                "unscored_attempts": 0
-              },
-              "execution_error_count": 0,
-              "execution_status": "succeeded",
-              "name": "without_skill",
-              "rubric": {
-                "passed_cases": null,
-                "threshold": null,
-                "total_cases": null
-              }
-            }
-          ],
-          "availability": {
-            "provenance": "runtime_recorded",
-            "reasons": [],
-            "status": "complete"
-          },
-          "case_summary": {
-            "cases": [
-              {
-                "arm_means": {
-                  "with_skill": null,
-                  "without_skill": null
-                },
-                "case_id": "pester-001",
-                "observation_ids": {
-                  "with_skill": [
-                    "sha256:469b52e5876bb5ff08386739cddfca250b1c11f4a6c4a4ff64ec00ee3e1f9d80",
-                    "sha256:736b8a0bff75c4dc07c44376a462510128e21039886796acb98061722d84baa4",
-                    "sha256:5a0b1d62131055a6839f32729cb926e5fdaf022790ea46bdbbaa96da5360001d"
-                  ],
-                  "without_skill": [
-                    "sha256:f0afd08127fc001a55dd7167bcc50ad42f0bbb582e2cd9a75fa1e42a1a28a904",
-                    "sha256:0d7b52b6080fe6623d287a7762bb03fbb31a805e322e4af3cc9d14ab69dd666d",
-                    "sha256:8fb00a31526db7a38dc3a0605e7afe2f657572f2027dfa06ad4f9f9ebd29c734"
-                  ]
-                },
-                "reference_ids": [
-                  "sha256:292d9bf23f4d7d115ddf470e2e07fe82bf7aba9b6cc62f8301ba47cb8752416c",
-                  "sha256:2a649a51d17ec572529074a5cf52579653c03ffe63ce301545e788a3796468f2",
-                  "sha256:2ea64c4dadd526ece8dab141ed4b44464e7821b15c346745f5782c1fe005ee30",
-                  "sha256:3f70054d28096dbad711e28990ca43305527281a83e26d9ea8664d878b816ecf",
-                  "sha256:6cf1ed32ebd2d76065dccbc46e4418af4f2762cdbd737219859e6747d7f9d6aa",
-                  "sha256:720f4f316650cc3529911e5eb1c178b10097c9da1ef5aac4ec23b434f2635624",
-                  "sha256:758a523ad0f02ee8587574e6af8e2f62fe3d5742d9e1842c8fffb595b4228b67",
-                  "sha256:810b945bca44da6ed3e015ddb1b41ca8a2b760e57821548d352c95db6d210182",
-                  "sha256:9e2adb53242f6261fec0deacc69d50186b53f2a3b21899e55992d29d3f2fe54c",
-                  "sha256:a078be3c81ad595114a3ba7e3bccd6c92e46027f15c61bd33b02b01272b1c998",
-                  "sha256:d527769f67335a38d07d825bd4452164570d064457b33fa1513f589b6e796a8b",
-                  "sha256:dc46c4fb682c1c4d3d82960071cadc68796c2a0527715281e4e91a5db3378ce1",
-                  "sha256:e64d2dab8703049dc29efe6ba06f3c4dd2cb66f261bb988516dc5565bd388531",
-                  "sha256:f5d27b52c209c75edf179bfc8355075bff301a517269be5a4b5e3d61a90cde95",
-                  "sha256:f88b3ffb55e68e58035d0e9e124cfee08279418cb0c56da028f495bbff799e3f"
-                ],
-                "unavailable_reasons": [
-                  "standard_judge_not_collected"
-                ],
-                "with_minus_without": null
-              },
-              {
-                "arm_means": {
-                  "with_skill": null,
-                  "without_skill": null
-                },
-                "case_id": "pester-002",
-                "observation_ids": {
-                  "with_skill": [
-                    "sha256:193b6b26e836182f114acf4177e8f334ead936bc8b6838510ec926cb0754781d",
-                    "sha256:0e4836af9b0ef76e971eb234a4be86f0087f095c8306839355c838dcbb0eeecc",
-                    "sha256:3e3fe5bc94faa17e446d4292d6416b0033ca74ccd4da21342eb5a5fcb65194d6"
-                  ],
-                  "without_skill": [
-                    "sha256:e931850773d77eef7cef6de8863432560693bb144c59831ddffa8a2ca36f554b",
-                    "sha256:87523458a974f939416be31d912e3c035ee74135cdf9c3592e25ce3d0751ecdf",
-                    "sha256:fe44df8bd8bbb64d9284ea5eaab7ee4427b40d655af60fb060ae32cb50342485"
-                  ]
-                },
-                "reference_ids": [
-                  "sha256:10b5a55385f6a781129b6791ce850b1c62d0513e57181d7c3911895bf6c47cc5",
-                  "sha256:1bd54da00226a08e1d08473434c2ef1c36f50e74f5bb6bcf674a4a1ca2786c8f",
-                  "sha256:2927057599c6871aa23914ebd43b07321716773372d7a099063b39ae8183a00f",
-                  "sha256:2ea64c4dadd526ece8dab141ed4b44464e7821b15c346745f5782c1fe005ee30",
-                  "sha256:4b5f2b6c907afc8d748eb28abe0e5d0632d7103ca14efa0269f51d41d1b28e23",
-                  "sha256:531e2253a8ef73760008e7d7c80508e9f50fe9c0f6a7d5204b731f29bd576b20",
-                  "sha256:758a523ad0f02ee8587574e6af8e2f62fe3d5742d9e1842c8fffb595b4228b67",
-                  "sha256:9065d24e5b5dbaeb4eb04ccf9cf60a3d3a3c95f91d2536d1f9e7d56411d50853",
-                  "sha256:a2f50321ca8a09fb43f48856b628ac95d6ff7c569bc7018efe2b664d48253df2",
-                  "sha256:a58800e068ad5b44f16c2445859e2b533f848ba6169772c4b1964c4c19165a92",
-                  "sha256:a72af4217e8b062525780a6453ca705b6b0f9062709dbc6509bf24b3bfbbbd1f",
-                  "sha256:b205f2bcb6b379d05d93f614e8baef7a8ab075eb8631bec18d5d4b13dfc24249",
-                  "sha256:b8ec02fc35451e8fb11b999e96db0887ee6ee2e74c9357c822a77673bf00ff58",
-                  "sha256:d5e101230a5587e67eadc4da8c1e34f01d7b4d38dcbaa896e8996ffedea570ba",
-                  "sha256:f88b3ffb55e68e58035d0e9e124cfee08279418cb0c56da028f495bbff799e3f"
-                ],
-                "unavailable_reasons": [
-                  "standard_judge_not_collected"
-                ],
-                "with_minus_without": null
-              },
-              {
-                "arm_means": {
-                  "with_skill": null,
-                  "without_skill": null
-                },
-                "case_id": "pester-003",
-                "observation_ids": {
-                  "with_skill": [
-                    "sha256:a34bbe61766a5224da1ee3cbd0a37bb575a7645a6da4d05cbffeb02033a20c88",
-                    "sha256:e00f8bcfbd9eb3209f658d8163288b20a50ceb54d0d124ea1246164a1c60c44c",
-                    "sha256:967526e75e59cdd0b703a3977836436faece591485195432265aab21a4d852e3"
-                  ],
-                  "without_skill": [
-                    "sha256:b577845eea6d4eaa5e9f0441c9eca66ab500c3a58d215793da6e01d67febba38",
-                    "sha256:bc8276dc01c3c4df4095b3aac2435c9449a9e6e5b7e19dc92330e713784292f7",
-                    "sha256:042487968d8ea6effbec54cfda8c8fdd1395c7f25483fcef876e19cfdb531af2"
-                  ]
-                },
-                "reference_ids": [
-                  "sha256:15ae2fe4926176232a0bbafc305100fb5d127c5768a211946f748529ffdd1c85",
-                  "sha256:2e0c701eecea93441395b795c41a8048b8d40039f71301bc14d33e23adc06c5e",
-                  "sha256:2ea64c4dadd526ece8dab141ed4b44464e7821b15c346745f5782c1fe005ee30",
-                  "sha256:44745ce5c9ed9266e0a1f75c839d1179387824d68acc0013decfb05723496363",
-                  "sha256:758a523ad0f02ee8587574e6af8e2f62fe3d5742d9e1842c8fffb595b4228b67",
-                  "sha256:7f35cc847d4291a2b11a9056388b405b9e35e1412864cd3858b472fe2b084588",
-                  "sha256:8171aad6ac00e5ed0286ca771a0bc8b6c64f74482a2764c60569c4fca3735d79",
-                  "sha256:903d6ed26b847c3d8faa7d5f4c00daef9062187afac193611442a8558520f931",
-                  "sha256:a0f837f861ed87c632374e2d0f14137250dfe993b9fc6e3afe2ab01304b7e300",
-                  "sha256:d4828d4d464aa4ac017fc611943067efd126b1a601884827809269f93d8a2212",
-                  "sha256:d738c5970ffcb50f3b7b23ae904f488bf30fc0dd23766307f4f53ec15108697e",
-                  "sha256:db60c0b996ff644034775d9d51121855525338f27312deea48f44514efa24304",
-                  "sha256:f2d5a303a43f3b2e1d55ce3bbd73d85c2096a47c49bb4d184d7229e8a6cf105f",
-                  "sha256:f88b3ffb55e68e58035d0e9e124cfee08279418cb0c56da028f495bbff799e3f",
-                  "sha256:fce547772a29bbeaf1312eba29ff0cb9e722af0572d9c65e62ea42bb28f7e05b"
-                ],
-                "unavailable_reasons": [
-                  "standard_judge_not_collected"
-                ],
-                "with_minus_without": null
-              },
-              {
-                "arm_means": {
-                  "with_skill": null,
-                  "without_skill": null
-                },
-                "case_id": "pester-004",
-                "observation_ids": {
-                  "with_skill": [
-                    "sha256:ff8162af1203ff1cb7d1768dc6136a20c3e76a3ed27f9e3bb8940d9834402e9f",
-                    "sha256:50b1ccfd3161f83300b92dcac96b6b896a6c08008c8f936c910fd66c5ad1f69c",
-                    "sha256:36bd3c00e21105802917169e4daf0e4c30ce0737ec55fcfb99c370e2b8f66906"
-                  ],
-                  "without_skill": [
-                    "sha256:d1de7e4971af12c64b6f01abac381d91306f463d3b1303fa0b75339d5c855371",
-                    "sha256:b18f44eb5b27dd952ae290f723afbc38f4757b36440d6e46c98b18a8541938ca",
-                    "sha256:c13f5a3209fb3efa7c069f7df02eb93b2305052f384ff7f3a89403676159c359"
-                  ]
-                },
-                "reference_ids": [
-                  "sha256:2d580982603948cae1f100528e7936d27cf57d51f6c559bdd7358fa65d8c0497",
-                  "sha256:2ea64c4dadd526ece8dab141ed4b44464e7821b15c346745f5782c1fe005ee30",
-                  "sha256:3edf96dcd3fadff9f02a108b66324a272ccd70ea76c501b5f9a57311b85192e1",
-                  "sha256:53db2145de90f27615311f86b1a8df1dcd9fcf329a462718a9a8db0cae2b4bee",
-                  "sha256:587efb96aa04243d383a75910b85a38fcf9ba9bb30ec5c6b254b0563e79c8eeb",
-                  "sha256:758a523ad0f02ee8587574e6af8e2f62fe3d5742d9e1842c8fffb595b4228b67",
-                  "sha256:7e3217dba47f502c33a6453e059740f9693636c6157f8743a04fdfe30fd87775",
-                  "sha256:81ba56eaf68d12aa502dbe58f3512e026a0eba51b9aa38c767feb8ce555d1287",
-                  "sha256:9f63caeb928df67b101c2f0964a611a2dd5b912453ed1fe2cb6693e326725c38",
-                  "sha256:bcb75639359a325a24d2a31e4a7cd43a16703dbfef6cc7e0464894ce1eac1f99",
-                  "sha256:e6790a4a3fab64bf0238f3e6f344e6a822ed259d8b8c6090fc9a0b866fe60793",
-                  "sha256:f4248252d4022bf932491b75209035945c32eb8d345ecf6a70a17f2cc1fd7a86",
-                  "sha256:f4d755cfa03e57590cf34fb9abad4fb8ccac8dd5a6d3114100c184a90f20d9e0",
-                  "sha256:f88b3ffb55e68e58035d0e9e124cfee08279418cb0c56da028f495bbff799e3f",
-                  "sha256:fba4bfdd09ba10bed2b621ea57496d74f88217ed8ed318dacb0040c6338a25cd"
-                ],
-                "unavailable_reasons": [
-                  "standard_judge_not_collected"
-                ],
-                "with_minus_without": null
-              },
-              {
-                "arm_means": {
-                  "with_skill": null,
-                  "without_skill": null
-                },
-                "case_id": "pester-005",
-                "observation_ids": {
-                  "with_skill": [
-                    "sha256:bbd157c1e776de5bbb755fddd09e541aa769659af2399176b64332047ab92f17",
-                    "sha256:059e46a9986bd6d533cf9ab62fcd73887b5187f49c3610651857cbf8e5cdf2df",
-                    "sha256:b2fa666482927ddb72631b9be7061b1038aec0e56da93f8b30b642b10982fed2"
-                  ],
-                  "without_skill": [
-                    "sha256:8f492e162c0ef62cb7cfaeb03a349304a6683aa7b8a256d1031c862122f648d4",
-                    "sha256:6aea0aa061dfa4c22024bd59e1d6df59faf13b40cbf94099719c47895ae6ea24",
-                    "sha256:5553c3399e49e2acac4955d1c538c7b24222ee9e445ff8220575a68dcf372708"
-                  ]
-                },
-                "reference_ids": [
-                  "sha256:0554e8f1aa7eb8daeb97365e6ae9be516529cc841c010ae1e9a6ac1fe59715d7",
-                  "sha256:0b36337f9a1d89b2cc609dc05c9195de932e8fde266bb4ab53ed1a16ffeea616",
-                  "sha256:0c0a59db14472e833742d4beeed1d17cdc38ce811a1909ef0aaba355a97a2e9e",
-                  "sha256:1c95ee95086f8a9191e52fd1261a9bf7bbc9405f84e1ecb12ff4805fae928e3c",
-                  "sha256:2ea64c4dadd526ece8dab141ed4b44464e7821b15c346745f5782c1fe005ee30",
-                  "sha256:2fdea4eef78a679467387e1aa6b5b7fb622430339de18628556904af7bd9502c",
-                  "sha256:3dd0fede9da676975769968b07565c60b912dc3b8330357ed28da2a1f5d41b35",
-                  "sha256:40c71a6ac5b843b8152ebd4ab24e7ee1ff41083de3de2042646f9663ad91cee2",
-                  "sha256:6e80f2c25d9d502f6e72bde37ca44083a8665b50baa5951aff4277eab8bf0a79",
-                  "sha256:758a523ad0f02ee8587574e6af8e2f62fe3d5742d9e1842c8fffb595b4228b67",
-                  "sha256:8b96f3cc6040d45e848feeb69d86a79eeeb80eac946a34b01612aa8e857d2f5d",
-                  "sha256:b2b4ef9254b3ecda3324bc11d1e7314ea1d7a568a289a9ce107d1ae021c6d66f",
-                  "sha256:e260c5a73b9692e80cb7fbaf3652eab278061ad239aa40eaeb07f98463682edc",
-                  "sha256:e724f605a3de3e0a82de2a4756da63a7e61e0e57cbc380ac9b4628b6ca15e7f6",
-                  "sha256:f88b3ffb55e68e58035d0e9e124cfee08279418cb0c56da028f495bbff799e3f"
-                ],
-                "unavailable_reasons": [
-                  "standard_judge_not_collected"
-                ],
-                "with_minus_without": null
-              }
-            ],
-            "cohort_cases": 5,
-            "matched_cases": 0,
-            "method": "descriptive_arm_means_with_minus_without",
-            "scored_observations": 0
-          },
-          "custom": {
-            "agent": "codex",
-            "assurance": {
-              "execution_authentication": "not_established",
-              "native_consistency": "producer_reported_at_admission",
-              "native_revalidation_here": "not_performed",
-              "producer_authentication": "not_established",
-              "structural_validation": "passed"
-            },
-            "complete_paired_population": true,
-            "cross_run_policy": "disabled_pending_qualification",
-            "history_policy": "custom_metrics_not_admitted",
-            "metrics": [
-              {
-                "arm_means": {
-                  "with_skill": {
-                    "direction": "positive",
-                    "display": "1.0000",
-                    "value": "1.0"
-                  },
-                  "without_skill": {
-                    "direction": "positive",
-                    "display": "1.0000",
-                    "value": "1.0"
-                  }
-                },
-                "coverage": {
-                  "with_skill": {
-                    "expected_applicable": 3,
-                    "measured": 3,
-                    "recorded_nonapplicable": 12,
-                    "unavailable_or_missing": 0
-                  },
-                  "without_skill": {
-                    "expected_applicable": 3,
-                    "measured": 3,
-                    "recorded_nonapplicable": 12,
-                    "unavailable_or_missing": 0
-                  }
-                },
-                "definition": {
-                  "aggregation": "mean_of_applicable_trial_values",
-                  "basis": "binary",
-                  "competency": "control_task_correctness",
-                  "definition": "Correct JSON summary of the unrelated Python report; this is not Pester test-quality evidence.",
-                  "id": "powershell-pester-6.negative-control-correct.v1",
-                  "native_name": "negative_control_correct",
-                  "role": "diagnostic",
-                  "title": "Negative-control correctness",
-                  "unit": "binary_score"
-                },
-                "interpretation": "descriptive_reported_measurement_only",
-                "native_name": "negative_control_correct",
-                "unavailable_reason": null,
-                "with_minus_without": {
-                  "direction": "zero",
-                  "display": "0.0000",
-                  "value": "0.0"
-                }
-              },
-              {
-                "arm_means": {
-                  "with_skill": {
-                    "direction": "positive",
-                    "display": "1.0000",
-                    "value": "1.0"
-                  },
-                  "without_skill": {
-                    "direction": "positive",
-                    "display": "1.0000",
-                    "value": "1.0"
-                  }
-                },
-                "coverage": {
-                  "with_skill": {
-                    "expected_applicable": 12,
-                    "measured": 12,
-                    "recorded_nonapplicable": 3,
-                    "unavailable_or_missing": 0
-                  },
-                  "without_skill": {
-                    "expected_applicable": 12,
-                    "measured": 12,
-                    "recorded_nonapplicable": 3,
-                    "unavailable_or_missing": 0
-                  }
-                },
-                "definition": {
-                  "aggregation": "mean_of_applicable_trial_values",
-                  "basis": "ratio",
-                  "competency": "mutation_detection",
-                  "definition": "Fraction of the configured seeded mutants rejected through recognized assertion failures. This measures only these seeded faults.",
-                  "id": "powershell-pester-6.mutation-detection.v1",
-                  "native_name": "pester_mutation_detection",
-                  "role": "diagnostic",
-                  "title": "Seeded mutation detection",
-                  "unit": "fraction"
-                },
-                "interpretation": "descriptive_reported_measurement_only",
-                "native_name": "pester_mutation_detection",
-                "unavailable_reason": null,
-                "with_minus_without": {
-                  "direction": "zero",
-                  "display": "0.0000",
-                  "value": "0.0"
-                }
-              },
-              {
-                "arm_means": {
-                  "with_skill": {
-                    "direction": "positive",
-                    "display": "1.0000",
-                    "value": "1.0"
-                  },
-                  "without_skill": {
-                    "direction": "positive",
-                    "display": "1.0000",
-                    "value": "1.0"
-                  }
-                },
-                "coverage": {
-                  "with_skill": {
-                    "expected_applicable": 12,
-                    "measured": 12,
-                    "recorded_nonapplicable": 3,
-                    "unavailable_or_missing": 0
-                  },
-                  "without_skill": {
-                    "expected_applicable": 12,
-                    "measured": 12,
-                    "recorded_nonapplicable": 3,
-                    "unavailable_or_missing": 0
-                  }
-                },
-                "definition": {
-                  "aggregation": "mean_of_applicable_trial_values",
-                  "basis": "binary",
-                  "competency": "reference_correctness",
-                  "definition": "Submitted tests execute and pass against the correct reference implementation.",
-                  "id": "powershell-pester-6.reference-pass.v1",
-                  "native_name": "pester_reference_pass",
-                  "role": "diagnostic",
-                  "title": "Reference correctness",
-                  "unit": "binary_score"
-                },
-                "interpretation": "descriptive_reported_measurement_only",
-                "native_name": "pester_reference_pass",
-                "unavailable_reason": null,
-                "with_minus_without": {
-                  "direction": "zero",
-                  "display": "0.0000",
-                  "value": "0.0"
-                }
-              },
-              {
-                "arm_means": {
-                  "with_skill": {
-                    "direction": "positive",
-                    "display": "1.0000",
-                    "value": "1.0"
-                  },
-                  "without_skill": {
-                    "direction": "positive",
-                    "display": "1.0000",
-                    "value": "1.0"
-                  }
-                },
-                "coverage": {
-                  "with_skill": {
-                    "expected_applicable": 12,
-                    "measured": 12,
-                    "recorded_nonapplicable": 3,
-                    "unavailable_or_missing": 0
-                  },
-                  "without_skill": {
-                    "expected_applicable": 12,
-                    "measured": 12,
-                    "recorded_nonapplicable": 3,
-                    "unavailable_or_missing": 0
-                  }
-                },
-                "definition": {
-                  "aggregation": "mean_of_applicable_trial_values",
-                  "basis": "binary",
-                  "competency": "test_quality",
-                  "definition": "Reference correctness and detection of every configured seeded mutant must both hold.",
-                  "id": "powershell-pester-6.test-quality.v1",
-                  "native_name": "pester_test_quality",
-                  "role": "diagnostic",
-                  "title": "Joint test quality",
-                  "unit": "binary_score"
-                },
-                "interpretation": "descriptive_reported_measurement_only",
-                "native_name": "pester_test_quality",
-                "unavailable_reason": null,
-                "with_minus_without": {
-                  "direction": "zero",
-                  "display": "0.0000",
-                  "value": "0.0"
-                }
-              }
-            ],
-            "outcomes": {
-              "with_skill": {
-                "failed": 0,
-                "infrastructure_error": 0,
-                "interrupted": 0,
-                "invalid": 0,
-                "missing": 0,
-                "passed": 15,
-                "timeout": 0,
-                "unknown": 0,
-                "unsupported": 0
-              },
-              "without_skill": {
-                "failed": 0,
-                "infrastructure_error": 0,
-                "interrupted": 0,
-                "invalid": 0,
-                "missing": 0,
-                "passed": 15,
-                "timeout": 0,
-                "unknown": 0,
-                "unsupported": 0
-              }
-            },
-            "purpose": "benchmark-1730-type-admission"
-          },
-          "dataset": {
-            "authored_digest": "sha256:d88ca30e62a2eadd33424215b01bd4181ea7988e6cdfb4a209b2028397e456b0",
-            "authored_provenance": "runtime_recorded",
-            "case_cohort_digest": "sha256:028cec2cecf2453c34414b35ee1c571ef3c2f407e4ec78db87f516030edd63f7",
-            "owner": "overlay",
-            "staged_algorithm": "sha256-staged-task-inputs-v1",
-            "staged_digest": "sha256:1ae93ac3ccd585089f71c737ad6bea7a74b6e65eeda7e29d0010db78e8b30459",
-            "staged_provenance": "runtime_recorded"
-          },
-          "gates": {
-            "failed": [],
-            "passed_observations": 0,
-            "unknown_observations": 0
-          },
-          "measured": false,
-          "native_metrics": [],
-          "policy": {
-            "attempts": {
-              "maximum": 3,
-              "mode": "confirmation",
-              "pass_threshold": null,
-              "stop_on_pass": false
-            },
-            "fields": {
-              "authorization_policy": null,
-              "baseline": true,
-              "codex": null,
-              "competing_revision": null,
-              "concurrency": 2,
-              "deterministic_gate": null,
-              "docker_compose": null,
-              "environment": "aeb-benchmark-docker",
-              "evaluator_revision": "38ff45ea3e78c87f7f55db996a69ad239ee9cc88",
-              "fixture_boundary": null,
-              "grading": "custom_only",
-              "harbor": "0.27.0",
-              "model": "gpt-6.2-sol",
-              "provider": "openai",
-              "python": "3.14.10",
-              "standard_attempts": null,
-              "stop_on_pass": false,
-              "task_build": null,
-              "task_source": "native_harbor",
-              "timeout_multiplier": 2.0,
-              "upstream_revision": null,
-              "workspace_mode": "isolated"
-            },
-            "id": "sha256:e99b9ca339604d299623b4d0519b04a2637725da5d76d78d225c86310abc808d",
-            "judge": {
-              "enabled": false,
-              "model": null,
-              "provider": null
-            },
-            "metric_set": "custom-only",
-            "patch_digest": "sha256:559e0a3a936139c2cc87d8abc1e34c94ac6a59bd6b9977b53e97c790af141fb2",
-            "producer_profile": "skillevaluator-1.4.0-benchmark-native-v1",
-            "provenance": "runtime_recorded",
-            "published_id": null,
-            "scoring_policy": "custom-overall-v1"
-          },
-          "record_id": "sha256:db405eed5073664e88ca6f00f5fb95354d261f23802a57c275dfe50b153121b7",
-          "run_id": "20261205_162727_3041_3b04f13e40e1",
-          "source": {
-            "content_digest": "sha256:d3641c5190c1b86d8e853adc8f3c68fe6376b5fdaf5c1d90c610a745102ff03e",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "b3bd98d3317520be047d8d4ad284bb84ebe6e957",
-            "skill_id": "powershell-pester-6",
-            "source_path": ".apm/skills/powershell-pester-6"
-          }
         }
       ],
       "comparison_status": "insufficient_run_evidence",
       "comparisons": [],
       "configurations": [
-        {
-          "behavioral_status": "configured",
-          "id": "sha256:39c6fdd61098899347466ff9cbae2d8e422e296de419865b7b2e1adfe9f28810",
-          "inventory_record_ids": [
-            "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b"
-          ],
-          "source": {
-            "content_digest": "sha256:d3641c5190c1b86d8e853adc8f3c68fe6376b5fdaf5c1d90c610a745102ff03e",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "b3bd98d3317520be047d8d4ad284bb84ebe6e957",
-            "skill_id": "powershell-pester-6",
-            "source_path": ".apm/skills/powershell-pester-6"
-          },
-          "suite": {
-            "authored_digest": "sha256:d88ca30e62a2eadd33424215b01bd4181ea7988e6cdfb4a209b2028397e456b0",
-            "case_count": 5,
-            "owner": "overlay",
-            "path": ".github/evals/powershell-pester-6/evals/evals.json",
-            "status": "configured"
-          }
-        },
         {
           "behavioral_status": "configured",
           "id": "sha256:6e37fd43cb465eed0166ee5bfe16607078da65267880863d78c006d0af962f3a",

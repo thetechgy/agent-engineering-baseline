@@ -41,22 +41,22 @@
       "model": "GPT-6.2 Sol"
     }
   ],
-  "history_digest": "fa93052869101ef95c2ea2be0f8383ec7b44d9dd97e577a1ddf211cbcbac562a",
+  "history_digest": "052e4af71deecabdf8088af718ec73be7b165b6f3ea8187184fd45e8f402d10f",
   "schema_version": 3,
   "slots": {
     "confirmation--powershell-pester-6": {
       "members": {
-        "inventory/inventory.json": "c226c774b6b0bef277a4621d4396da833e3623c9dfb052ebbfa1444f3d55886b",
-        "skills/powershell-pester-6/behavioral/20261205_162727_3041_3b04f13e40e1/public-report.json": "f231867a447ec6acd018254213708d35fca7362c719cb3ecfc3d38c366784a5e"
+        "inventory/inventory.json": "b052375288112fabf696198edbe932347d067a7a7f2c6154e5a8153ca39a13e6",
+        "skills/powershell-pester-6/behavioral/20261206_150541_2811_a89beaef0ea6/public-report.json": "231056a34734731bdc1b816c3ecbcf1478569dd59c18616293a7ff9b1135f0f6"
       },
       "provenance": {
-        "archive_digest": "sha256:56be6deb03f57fad7396473bf03307d4c7f9804d202d3425451d3c6d425bbe18",
-        "artifact_id": 15942748227,
+        "archive_digest": "sha256:525c2927be8b39503754ff5622d3cade9188a4146da6cc483eaa03c9a8ba1e91",
+        "artifact_id": 15994933609,
         "attempt": 1,
         "event": "workflow_dispatch",
         "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "b3bd98d3317520be047d8d4ad284bb84ebe6e957",
-        "run_id": 47541958282,
+        "revision": "3d6c55e21aaa8d4c69b16c03a9c9d8a28bb124aa",
+        "run_id": 47633928618,
         "workflow_id": 361827575,
         "workflow_path": ".github/workflows/benchmark-skills.yml"
       }
