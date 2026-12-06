@@ -31,6 +31,24 @@ def grader():
 
 
 class SelectionTests(unittest.TestCase):
+    def test_released_pester_capture_routes_frozen_v8_and_current_v9(self):
+        import benchmark_native as native
+        import skill_evidence as evidence
+
+        self.assertEqual(native.dataset_profile(pilot.NAME), 'pester-pilot-v9')
+        self.assertEqual(native.pester_capture_purpose(native.NATIVE_PRODUCER), reports.PESTER_PORT_TYPE_PURPOSE)
+        for profile_id, purpose in (
+            ('pester-pilot-v8', 'benchmark-1730-type-admission'),
+            ('pester-pilot-v9', 'benchmark-1730-port-type-admission'),
+        ):
+            with self.subTest(profile=profile_id):
+                self.assertEqual(native.pester_capture_purpose(native.NATIVE_PRODUCER, profile_id), purpose)
+                profile, _, _ = evidence.custom_contract(pilot.NAME, ROOT, purpose=purpose)
+                self.assertEqual(profile['id'], profile_id)
+                manifest = evidence.custom_source_manifest(ROOT, pilot.NAME, purpose=purpose)
+                identities = evidence.custom_input_identities(ROOT, pilot.NAME, manifest, purpose=purpose)
+                self.assertEqual({name: profile[name] for name in identities}, identities)
+
     def test_shared_selection_preparation_preserves_other_suites(self):
         self.assertEqual(reports.benchmark_options('podman')['grading_mode'], 'default')
         self.assertEqual(reports.benchmark_options('gh')['grading_mode'], 'default_plus_custom')
@@ -215,6 +233,31 @@ class BenchmarkAdmissionTests(unittest.TestCase):
             ('003', "Mock -ModuleName Probe Wrong-Command { $true }", 'unsupported'),
         ])
 
+    @unittest.skipUnless(shutil.which('pwsh'), 'Requires the PowerShell parser')
+    def test_port_successor_admits_literal_integer_types_in_only_port_and_retry(self):
+        from pester_port_type_admission import staged_bytes
+
+        forms = (
+            'Should -BeOfType -ExpectedType ([int]) -ActualValue $ports[$index]',
+            '$ports[$index] | Should -BeOfType -ExpectedType ([int])',
+        )
+        self.assert_admission_controls(lambda raw: staged_bytes('Runner.ps1', raw), [
+            *[(case, form, 'admitted' if case in ('001', '002') else 'unsupported')
+              for case in ('001', '002', '003', '004', '005') for form in forms],
+            ('001', '$ports[$index] | Should-HaveType -Expected ([int])', 'admitted'),
+            ('003', "'value' | Should -BeOfType -ExpectedType [string]", 'admitted'),
+            ('003', '$true | Should -BeOfType -ExpectedType [bool]', 'admitted'),
+            ('001', '1 | Should -BeOfType -ExpectedType $type', 'unsupported'),
+            ('001', '1 | Should -BeOfType -ExpectedType ($type)', 'unsupported'),
+            ('001', '1 | Should -BeOfType -ExpectedType ([int] 1)', 'unsupported'),
+            ('001', '1 | Should -BeOfType -ExpectedType $(1; [int])', 'unsupported'),
+            ('001', '1 | Should -BeOfType -ExpectedType [int]', 'unsupported'),
+            ('001', '1 | Should -BeOfType -ExpectedType ([long])', 'unsupported'),
+            ('001', '1 | Should -Be -ExpectedType ([int])', 'unsupported'),
+            ('001', '1 | Should -BeOfType -ExpectedType ([int]) -ActualValue (Get-Content /tests/entry.json)',
+             'unsupported'),
+        ])
+
     def assert_admission_controls(self, runner_bytes, controls):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -360,7 +403,8 @@ class NativeStagingTests(unittest.TestCase):
             path, = (root / 'public' / 'skills' / pilot.NAME / 'behavioral').glob('*/public-report.json')
             public = reports.read_json(path)
             self.assertEqual(public['availability']['status'], 'complete')
-            self.assertEqual(public['custom']['profile_id'], reports.PESTER_TYPE_PROFILE)
+            self.assertEqual(public['custom']['profile_id'], reports.PESTER_PORT_TYPE_PROFILE)
+            self.assertEqual(public['custom']['purpose'], reports.PESTER_PORT_TYPE_PURPOSE)
             self.assertEqual(public['custom']['agent_version'], '0.173.0')
             self.assertEqual(public['custom']['runtime']['powershell'], '7.7.0')
             self.assertIsNone(public['policy']['published_id'])
