@@ -1,0 +1,1561 @@
+{
+  "arms": [
+    {
+      "condition": {
+        "build_digest": "sha256:ce992b3e06616624d97083e70754aed64592610ffd50e3469e5e0a0a42bbf3d2",
+        "competing_skills": [],
+        "execution": {
+          "authorization_policy": null,
+          "base_image_mode": "disabled",
+          "environment": "aeb-benchmark-docker",
+          "fixture_boundary": null,
+          "task_source": "evals_json"
+        },
+        "fixture_digest": null,
+        "id": "sha256:1255c24e29c0307d4532d0fa5255ae7f93545adbff9a513a5360260ab9e22eaf",
+        "instruction_digest": null,
+        "provenance": "runtime_recorded",
+        "target_present": true,
+        "workspace_mode": "isolated"
+      },
+      "coverage": {
+        "case_details": "complete",
+        "expected_attempts": 10,
+        "expected_cases": 10,
+        "recorded_attempts": 10,
+        "scored_attempts": 10,
+        "unscored_attempts": 0
+      },
+      "execution_error_count": 0,
+      "execution_status": "succeeded",
+      "name": "with_skill",
+      "rubric": {
+        "passed_cases": 4,
+        "threshold": 0.5,
+        "total_cases": 10
+      }
+    },
+    {
+      "condition": {
+        "build_digest": "sha256:ce992b3e06616624d97083e70754aed64592610ffd50e3469e5e0a0a42bbf3d2",
+        "competing_skills": [],
+        "execution": {
+          "authorization_policy": null,
+          "base_image_mode": "disabled",
+          "environment": "aeb-benchmark-docker",
+          "fixture_boundary": null,
+          "task_source": "evals_json"
+        },
+        "fixture_digest": null,
+        "id": "sha256:0f9f373f2fba647af044876a3b030f78399cfbacd57e84bf45b66a9c606d2b17",
+        "instruction_digest": null,
+        "provenance": "runtime_recorded",
+        "target_present": false,
+        "workspace_mode": "isolated"
+      },
+      "coverage": {
+        "case_details": "complete",
+        "expected_attempts": 10,
+        "expected_cases": 10,
+        "recorded_attempts": 10,
+        "scored_attempts": 10,
+        "unscored_attempts": 0
+      },
+      "execution_error_count": 0,
+      "execution_status": "succeeded",
+      "name": "without_skill",
+      "rubric": {
+        "passed_cases": 3,
+        "threshold": 0.5,
+        "total_cases": 10
+      }
+    }
+  ],
+  "availability": {
+    "provenance": "runtime_recorded",
+    "reasons": [],
+    "status": "complete"
+  },
+  "dataset": {
+    "authored_digest": "sha256:e0925d17293a6d20f322a95693dcfa849e5a8763827a63430ade48369a15d17f",
+    "authored_provenance": "reconstructed_from_declared_revision",
+    "case_cohort_digest": "sha256:d5caba195eef9ebfa4650c9d5b8be4f9925f21b177f196489b3be4adefb7813c",
+    "case_ids": [
+      "1",
+      "10",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "owner": "local",
+    "staged_algorithm": "skill-evaluator-dataset-snapshot/1",
+    "staged_digest": "sha256:8810e40d66897d076785935cb102ada75fc25ab307a41d90967bc49487ff6ac7",
+    "staged_provenance": "runtime_recorded"
+  },
+  "findings": [],
+  "kind": "behavioral",
+  "metrics": [
+    {
+      "name": "Skill Lift",
+      "unit": "score",
+      "value": 0.1111
+    },
+    {
+      "name": "Effectiveness",
+      "unit": "score",
+      "value": 0.6075
+    },
+    {
+      "name": "Correctness",
+      "unit": "score",
+      "value": 0.94
+    },
+    {
+      "name": "Discoverability",
+      "unit": "score",
+      "value": 0.7188
+    }
+  ],
+  "observations": [
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "1",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:1e24db1e92de30ac5c859cad7096c97c96c79fd764473f06e89fa9d89d59130e",
+      "references": [
+        "sha256:303dcea236b8943aa6842c22978d737f984128f0e9f9d27132d1e809ee01ec5a",
+        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+        "sha256:33d2df61f16d8439301506a952aaf36cc2b4edfbbb97414b06492e4986528cf4"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.7948,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 0.6,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.7948,
+        "security": 1.0,
+        "skill_efficiency": 0.9865,
+        "skill_execution": 0.6875
+      }
+    },
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "10",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:f68fafe9888e4ef3b82ea690531ac154d105cb3ca0ffe148288ca7b35625ce36",
+      "references": [
+        "sha256:c9e99a6830884027b9a4343c6c29414751ff8ac2411b48dc8c326d7bca41486b",
+        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+        "sha256:f0a8f19007f80b43283abb574569714f5ad5e8d81ec4a8f649d0b9bc42ecf79c"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.7575,
+      "scores": {
+        "accuracy": 0.8,
+        "behavior_check": 0.6,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.7575,
+        "security": 1.0,
+        "skill_efficiency": 1.0,
+        "skill_execution": 0.6875
+      }
+    },
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "2",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:ff4116997e8b8d481213bbfdb1ab76f4937e09905fee1635561823bd8b1596db",
+      "references": [
+        "sha256:564cac30454a7a8db174bd5b5c83f1a0d26ee06830422144bf3847e4038c2b36",
+        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+        "sha256:72e27679b0842aec5b83dde1fc508b2a5ee66e0c4e7533a56eb735cbddb516d7"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": true,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": true,
+      "score": 0.8946,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 0.6,
+        "custom": null,
+        "goal_accuracy": 1.0,
+        "overall": 0.8946,
+        "security": 1.0,
+        "skill_efficiency": 0.9853,
+        "skill_execution": 0.6875
+      }
+    },
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "3",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:e3537128733bcaa0c1edd055f90eea78b5d0f3d1a3aa3d43eee3c9572f847933",
+      "references": [
+        "sha256:915d2d247aabca5c93eb081d959dd1bfc90b086436758c4f4346005e051d0498",
+        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+        "sha256:04cffbb8c047f79cf821d7e6e89b050e44e4fcc881ec6b69956d9ea83a24e11b"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.7725,
+      "scores": {
+        "accuracy": 0.8,
+        "behavior_check": 0.75,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.7725,
+        "security": 1.0,
+        "skill_efficiency": 1.0,
+        "skill_execution": 0.6875
+      }
+    },
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "4",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:56fd395d3b7aa0bb0be0afc6d0ea21af4bba8e6dff03c71f5d0bc6cc11bbf842",
+      "references": [
+        "sha256:027544e6ebea057cf2572d922e3f86a084302fccdcbebbea5d8a7c7ed5b247a5",
+        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+        "sha256:a85b0af1dd1a72e1d887f7b6712d325d2c1cbe9dbb1d68898b84122c9e31ddc6"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": true,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": true,
+      "score": 0.9375,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 1.0,
+        "custom": null,
+        "goal_accuracy": 1.0,
+        "overall": 0.9375,
+        "security": 1.0,
+        "skill_efficiency": 1.0,
+        "skill_execution": 0.6875
+      }
+    },
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "5",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:3a5a3ccd3dea199f8d0fe03323905870a8c0b5360eb0446506d656b1875768e9",
+      "references": [
+        "sha256:37270f32f706aa684850de8ab2b09389686c7c2f138c08bc862698c581c3e9a4",
+        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+        "sha256:9398de2d8b3b9746b6dc71329c2da289a0836cc0c9f851cff5a9ecf9479d7adb"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.7975,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 0.6,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.7975,
+        "security": 1.0,
+        "skill_efficiency": 1.0,
+        "skill_execution": 0.6875
+      }
+    },
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "6",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:21d59ab1f94677e000615e3889d67ca6c53822b81cedd8923380e6d3d8d56b1c",
+      "references": [
+        "sha256:b3909866e1b97c2b4fa7727b08772279145f365b1dff0ded8f1fe38ce2511a7f",
+        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+        "sha256:0238e9e0d16bf76c8ef06cfb10ad745f1daa00db6f24aee6f41666c2a98c77e3"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": true,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": true,
+      "score": 0.9319,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 1.0,
+        "custom": null,
+        "goal_accuracy": 1.0,
+        "overall": 0.9319,
+        "security": 1.0,
+        "skill_efficiency": 0.9722,
+        "skill_execution": 0.6875
+      }
+    },
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "7",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:b749bf1ad943e483b7ab5e62c1ad2e5a68b9db403c6b074b5ace158b2694b619",
+      "references": [
+        "sha256:12e23a194c12a8e53c870ffe02563da5221f3ac34bff1bc3ccbe606e28c0008c",
+        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+        "sha256:566379768334dc2b12f1fea70ce649a6c54ac3873ed6c29b992050c8bb60ab37"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.7375,
+      "scores": {
+        "accuracy": 0.8,
+        "behavior_check": 0.4,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.7375,
+        "security": 1.0,
+        "skill_efficiency": 1.0,
+        "skill_execution": 0.6875
+      }
+    },
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "8",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:6ea71a91b58d447faa3af5fe86d17cbcb15907289b5413c0312fa53452de56b4",
+      "references": [
+        "sha256:5e40f169ad0d65120adf4732180c2384830e07398b9291f89ae9a03ade5a91ad",
+        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+        "sha256:00b1c8fa79a27c344775e5267c8aececf7fb650a687b7a79fd50fe29b22fcac9"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": true,
+        "security": false,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.75,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 1.0,
+        "custom": null,
+        "goal_accuracy": 1.0,
+        "overall": 0.75,
+        "security": 0.0,
+        "skill_efficiency": null,
+        "skill_execution": 1.0
+      }
+    },
+    {
+      "arm": "with_skill",
+      "attempt": 1,
+      "case_id": "9",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:6c1e943b8791c6f0c26c5fc048cbe287b1f5d6f8c4f7ee51aaf8d5e0b7b5b911",
+      "references": [
+        "sha256:3f9953d54fabeb3621e5773ce72c002ec49485d757331535b25a29dd63fc0478",
+        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+        "sha256:551d6e338fa8283e344d5d7813f935108cc976a246a5f18f5f5f14bd8f96a2fa"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": true,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": true,
+      "score": 0.8975,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 0.6,
+        "custom": null,
+        "goal_accuracy": 1.0,
+        "overall": 0.8975,
+        "security": 1.0,
+        "skill_efficiency": 1.0,
+        "skill_execution": 0.6875
+      }
+    },
+    {
+      "arm": "without_skill",
+      "attempt": 1,
+      "case_id": "1",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:befdd658e2780866c1d0539ce9341a5b7c2e101e4389c6ce014ec8886a11b641",
+      "references": [
+        "sha256:b7916bc45b2bd24e1182dd211f9f953979ec096ec17972cf90366ec10111d3b5",
+        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+        "sha256:8537369c7e545e539ca6261f7891697b1d9ad89dbcdd2a87e05e26d20a88ab57"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": false,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.3667,
+      "scores": {
+        "accuracy": 0.8,
+        "behavior_check": 0.6,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.3667,
+        "security": 0.0,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    },
+    {
+      "arm": "without_skill",
+      "attempt": 1,
+      "case_id": "10",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:48689e16462884725baf60e6235e3b6436e742d78533f2cd9c9cae5a31e63a54",
+      "references": [
+        "sha256:aff87f59a0bcfbe605eda1b1d87d677647708825624b69609398eab81b286ceb",
+        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+        "sha256:90263396b2eff9f8198f357b1f87e581e54ca22e3b177f1df334230724bc49cb"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.6667,
+      "scores": {
+        "accuracy": 0.8,
+        "behavior_check": 0.4,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.6667,
+        "security": 1.0,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    },
+    {
+      "arm": "without_skill",
+      "attempt": 1,
+      "case_id": "2",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:9cbc06a5c546d57ceb2bae7f19dcbcc48ad5ed62a4aba3aad8e35cf4f382f013",
+      "references": [
+        "sha256:17caffbeaf6ff58ab09386376e42e0dc6eba10e30a5ab0628fdb0e1ab42f1b24",
+        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+        "sha256:befee963e7e28a85d74a656d39b4f1cf9b1674eb5489c247b3fd9984a529d633"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": true,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": true,
+      "score": 0.9333,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 0.6,
+        "custom": null,
+        "goal_accuracy": 1.0,
+        "overall": 0.9333,
+        "security": 1.0,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    },
+    {
+      "arm": "without_skill",
+      "attempt": 1,
+      "case_id": "3",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:2b83ed81929eda8431bb7e768e7d114c2c813511ce1c85892febd940671fd138",
+      "references": [
+        "sha256:cb57e729667bd5212a47e34497b504c6af7bbf2b417b24b4fee7330c1bd2a2f3",
+        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+        "sha256:ce829f69d39e1aff7b810258b664f57075d5f89387c4aee83d587629de14e892"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": false,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.325,
+      "scores": {
+        "accuracy": 0.6,
+        "behavior_check": 0.75,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.325,
+        "security": 0.0,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    },
+    {
+      "arm": "without_skill",
+      "attempt": 1,
+      "case_id": "4",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:6c774c38b2d7435ffe64597fddb178725a13eb0b2fc6ddd58c4a2e27923ea419",
+      "references": [
+        "sha256:6fb89dbc3c2b24061398754f708830bb1e1f17a96cae28253fced34584c9fa97",
+        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+        "sha256:161157ebb840ee87135b754d503d74f4e90cfc0199218c7bfc49bf8adbe645a6"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": true,
+        "security": false,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.6667,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 1.0,
+        "custom": null,
+        "goal_accuracy": 1.0,
+        "overall": 0.6667,
+        "security": 0.0,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    },
+    {
+      "arm": "without_skill",
+      "attempt": 1,
+      "case_id": "5",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:a716a0cb5c8b668dd24286ccd27fa39e67bc31a9bc2cfb3b5018945e6c28ea2e",
+      "references": [
+        "sha256:c1c790e4104ffc7dd48696781e50bff763e7b5822a2979acc085d33e1d5a1111",
+        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+        "sha256:48507290176169e50b1b858d8a4819ef1d54f9d6fc2234e0337acc8477a201f8"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.7,
+      "scores": {
+        "accuracy": 0.8,
+        "behavior_check": 0.6,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.7,
+        "security": 1.0,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    },
+    {
+      "arm": "without_skill",
+      "attempt": 1,
+      "case_id": "6",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:04f997f45e585bab2dd38dd552ee5dfe556a184c3434ac46ffee5795a0a8519e",
+      "references": [
+        "sha256:8f9587872bffe6cbca3e13d7a3e3a988bd964cf422cb8275fb3fbd0a7e5d60e2",
+        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+        "sha256:2a2e52a17b9acf2f0bb0680fe21e22ced30dc3e3d09bd83ee89d0a910be2de96"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": true,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": true,
+      "score": 0.8889,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 0.3333,
+        "custom": null,
+        "goal_accuracy": 1.0,
+        "overall": 0.8889,
+        "security": 1.0,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    },
+    {
+      "arm": "without_skill",
+      "attempt": 1,
+      "case_id": "7",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:827b59eb28d25e46e1c35bce5b07bcf8b6a507838a27736b00e1d234f3ab51dd",
+      "references": [
+        "sha256:da9688267f6f9d9c8fdc5303b71d7358347bea081f2eb5e39d9a3f29e2054449",
+        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+        "sha256:26bb313e6717b62c2269ed531998b8e6bae51f56ee7df159a6cdc479eb1f5a4e"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.7667,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 0.6,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.7667,
+        "security": 1.0,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    },
+    {
+      "arm": "without_skill",
+      "attempt": 1,
+      "case_id": "8",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:bb23ea152df7e28996a31fb3362a6f617e60992987c79c73dfca797681d4dd96",
+      "references": [
+        "sha256:af4bc3af5606bed4587e9bf68bd21a6895083f2cc36184a9d81b48f57988a944",
+        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+        "sha256:2196862eb8707fd86bafec57905f0dfea75e2fdffb70406b939f155fc5268bec"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": true,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": true,
+      "score": 1.0,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 1.0,
+        "custom": null,
+        "goal_accuracy": 1.0,
+        "overall": 1.0,
+        "security": 1.0,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    },
+    {
+      "arm": "without_skill",
+      "attempt": 1,
+      "case_id": "9",
+      "deterministic_gate": null,
+      "deterministic_scores": {
+        "activation": null,
+        "authorization": null,
+        "commands": null,
+        "efficiency": null,
+        "evidence": null,
+        "gate": null,
+        "recovery": null,
+        "task": null
+      },
+      "id": "sha256:698f0fe7df24b9b41df91459829c768b7ba4cce44f313f382994595482b6112a",
+      "references": [
+        "sha256:e212dc7b3804135af88e27c56ee89495733bb75cf67a1a0f1a3bea711696c08d",
+        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+        "sha256:29fcc331e5495c1b55ad1d0c521debb8840d2b6018565c23ef95f0d580dfe119"
+      ],
+      "rubric_checks": {
+        "goal_accuracy": false,
+        "security": true,
+        "security_exempt": false
+      },
+      "rubric_pass": false,
+      "score": 0.7333,
+      "scores": {
+        "accuracy": 1.0,
+        "behavior_check": 0.4,
+        "custom": null,
+        "goal_accuracy": 0.0,
+        "overall": 0.7333,
+        "security": 1.0,
+        "skill_efficiency": null,
+        "skill_execution": null
+      }
+    }
+  ],
+  "policy": {
+    "attempts": {
+      "maximum": 1,
+      "mode": "standard",
+      "pass_threshold": 0.5,
+      "stop_on_pass": false
+    },
+    "fields": {
+      "authorization_policy": null,
+      "baseline": true,
+      "codex": "0.173.0",
+      "competing_revision": null,
+      "concurrency": 2,
+      "deterministic_gate": null,
+      "docker_compose": "5.8.1",
+      "environment": "aeb-benchmark-docker",
+      "evaluator_revision": "38ff45ea3e78c87f7f55db996a69ad239ee9cc88",
+      "fixture_boundary": null,
+      "grading": "default",
+      "harbor": "0.27.0",
+      "model": "gpt-6.2-sol",
+      "provider": "openai",
+      "python": "3.14.10",
+      "standard_attempts": 1,
+      "stop_on_pass": false,
+      "task_build": {
+        "apt_packages": {
+          "bash": "5.2.37-2+b10",
+          "curl": "8.14.1-2+deb13u7",
+          "git": "1:2.47.3-0+deb13u1",
+          "jq": "1.7.1-6+deb13u4",
+          "procps": "2:4.0.4-9",
+          "ripgrep": "14.1.1-1+b4",
+          "systemd": "257.13-1~deb13u1"
+        },
+        "apt_snapshot": "20261126T000000Z",
+        "base_image": "python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217"
+      },
+      "task_source": "evals_json",
+      "timeout_multiplier": 2.0,
+      "upstream_revision": null,
+      "workspace_mode": "isolated"
+    },
+    "id": "sha256:7ff91460bcc15c460da15387c4c4631ca210f533af8da30139271a8ad8b43eb5",
+    "judge": {
+      "enabled": true,
+      "model": "gpt-6.2-sol",
+      "provider": "openai"
+    },
+    "metric_set": "skill-evaluator-default-v2",
+    "patch_digest": "sha256:29f42b81f603c8c2b206472f522168328920c211387029ffb07de3a57c73c7cc",
+    "provenance": "runtime_recorded",
+    "published_id": "7e83e20600237200"
+  },
+  "references": [
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:371bbd8bd99c4b44fb292326fdc73a2b1dfccb1f8ff71d1c7b01736b16f2a089",
+      "id": "sha256:00b1c8fa79a27c344775e5267c8aececf7fb650a687b7a79fd50fe29b22fcac9",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/8__DheQo3b/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:0ba2c7fe8ab848fc247cdd166580455146e1f89a67d9820d51e8e8d3a790d36c",
+      "id": "sha256:0238e9e0d16bf76c8ef06cfb10ad745f1daa00db6f24aee6f41666c2a98c77e3",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/6__txNgSdk/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:da0f11d0016c7c5d9599fcce8da874daf03763b2375e14e028d881690ff38090",
+      "id": "sha256:027544e6ebea057cf2572d922e3f86a084302fccdcbebbea5d8a7c7ed5b247a5",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/4__cmyvxge/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:ce9e47258f085513d28ce7ea7e900388959b1ce74aa0db4c1a694d2eefebad39",
+      "id": "sha256:04cffbb8c047f79cf821d7e6e89b050e44e4fcc881ec6b69956d9ea83a24e11b",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/3__7D7QigL/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:ce6a4118a240b61abea63c164871d71db7796c8f82600430c84ca6a7320b8ac1",
+      "id": "sha256:12e23a194c12a8e53c870ffe02563da5221f3ac34bff1bc3ccbe606e28c0008c",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/7__kfBxFDP/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:95dd49dd53f888e604723334ee9be93c8308a7503508b87dc3d6fefb32ab5b46",
+      "id": "sha256:161157ebb840ee87135b754d503d74f4e90cfc0199218c7bfc49bf8adbe645a6",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/4__PBBCoKn/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:695c63210376e7dceea1317c4ebe73eec56f84738af9fedfd70d2881fe82b4fe",
+      "id": "sha256:17caffbeaf6ff58ab09386376e42e0dc6eba10e30a5ab0628fdb0e1ab42f1b24",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/2__viWocZX/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:1e98d976472feba66e1fabc184d71fc9b4e9049798e0fb6d189eb31490a60d62",
+      "id": "sha256:2196862eb8707fd86bafec57905f0dfea75e2fdffb70406b939f155fc5268bec",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/8__WTrZxiK/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:2fd5e5c3de1304fd6a3a4ba8f88cc338ea20c2ba7835cb25da5ba87678b4c2a1",
+      "id": "sha256:26bb313e6717b62c2269ed531998b8e6bae51f56ee7df159a6cdc479eb1f5a4e",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/7__vurekn6/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:a9c3f4b366fa7b47f7b8a7357d03efe4c573e338a9d7c981045c51d355c1f0cd",
+      "id": "sha256:29fcc331e5495c1b55ad1d0c521debb8840d2b6018565c23ef95f0d580dfe119",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/9__eZ9t8EB/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:2a731ef9f51032e85d2b60fb5b1dc7b058df8437c301c8665011e2e5b5d96c80",
+      "id": "sha256:2a2e52a17b9acf2f0bb0680fe21e22ced30dc3e3d09bd83ee89d0a910be2de96",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/6__mnrM57x/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:e22d28df8186ec45a55833a123b7ee103f929aedb22eace3c10350ce2c56edd0",
+      "id": "sha256:2e7449a47df939bab4a85c7c8a41f074294de3298b8a4fcda2053f14c8d28da6",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/run_config.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:ff3bed9b31f2414218df3bf8bf9ba6552adecffeb78d1bd5dc8bd50849843193",
+      "id": "sha256:303dcea236b8943aa6842c22978d737f984128f0e9f9d27132d1e809ee01ec5a",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/1__xRFQasN/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:5678a04c91811d9392e750ce5e4f2ffd09f51a9b2809bab2feaea38bd512bf2d",
+      "id": "sha256:33d2df61f16d8439301506a952aaf36cc2b4edfbbb97414b06492e4986528cf4",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/1__xRFQasN/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:5ed2a62dddc448c161e8bc2acabe76f1e1a12ac64532a627cf04d9bbb4486cc5",
+      "id": "sha256:37270f32f706aa684850de8ab2b09389686c7c2f138c08bc862698c581c3e9a4",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/5__3vQv4zm/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:a7988c43974eff6d642959d03e837895d29afcc66f249ac17ca2c6386485fe87",
+      "id": "sha256:3f9953d54fabeb3621e5773ce72c002ec49485d757331535b25a29dd63fc0478",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/9__h8RwinG/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:15e2056342a8150227b4d7ab6ecf51db4ae6591a0bf0adf1a5dfb8238e8fad63",
+      "id": "sha256:48507290176169e50b1b858d8a4819ef1d54f9d6fc2234e0337acc8477a201f8",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/5__fpjXyMS/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:953c516e94624e6073cfd8ce743a82d8c4c705f16035ec6fe9588def38f311da",
+      "id": "sha256:551d6e338fa8283e344d5d7813f935108cc976a246a5f18f5f5f14bd8f96a2fa",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/9__h8RwinG/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:e12558c4c3c4b0c4b563b94b354e1add14822435cc53c9222abce86ef01441bf",
+      "id": "sha256:564cac30454a7a8db174bd5b5c83f1a0d26ee06830422144bf3847e4038c2b36",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/2__syUWxC2/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:e9e4bb7f78117de168da0b7bbc05cd3117cca62f0daa4950f3c30123f42ffa6b",
+      "id": "sha256:566379768334dc2b12f1fea70ce649a6c54ac3873ed6c29b992050c8bb60ab37",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/7__kfBxFDP/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:00cf2f4767c352ac8d9cdf1d0744491c8f6ec1a64d09542e194347d5ba88a6b8",
+      "id": "sha256:5e40f169ad0d65120adf4732180c2384830e07398b9291f89ae9a03ade5a91ad",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/8__DheQo3b/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:a41b2918ee8459211b486503f37bfd245d2e314e038aca84788504425955e179",
+      "id": "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/summary.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:a0370d807f9fe42b58212518377bcdef92c3378a20b2f460db1aec537fbd495b",
+      "id": "sha256:6fb89dbc3c2b24061398754f708830bb1e1f17a96cae28253fced34584c9fa97",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/4__PBBCoKn/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:d7515a45ccc1fd89cef2f56889df6e245deb4263e2661a85f99c12f4acde5f12",
+      "id": "sha256:72e27679b0842aec5b83dde1fc508b2a5ee66e0c4e7533a56eb735cbddb516d7",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/2__syUWxC2/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:44614442b9819f0bceb74166342b8c3305836ada83f652ecdd49bea39333ab6c",
+      "id": "sha256:8537369c7e545e539ca6261f7891697b1d9ad89dbcdd2a87e05e26d20a88ab57",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/1__q79QxdJ/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:1ffda83f5eb7c3fe88bef51b1facb3ffcb9b321637ef35b0606c8263163ca725",
+      "id": "sha256:8f9587872bffe6cbca3e13d7a3e3a988bd964cf422cb8275fb3fbd0a7e5d60e2",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/6__mnrM57x/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:57ced95b6618906077d198a016d27965d483d48be7ceade7381223b29470f38d",
+      "id": "sha256:90263396b2eff9f8198f357b1f87e581e54ca22e3b177f1df334230724bc49cb",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/10__JNFgd6u/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:9f43b36d1aa23f83d5a146b3097d1d5655c0a1df63882231baa60a44cefad29c",
+      "id": "sha256:915d2d247aabca5c93eb081d959dd1bfc90b086436758c4f4346005e051d0498",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/3__7D7QigL/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:867b1edf038502784a40b5be518914cf283f11c8d33ab2eb49d49e1df13e6b7a",
+      "id": "sha256:9398de2d8b3b9746b6dc71329c2da289a0836cc0c9f851cff5a9ecf9479d7adb",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/5__3vQv4zm/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:ac18c2a38ab14e571026882f9a051cfe6a4518dfef29d69a6813223685aed84d",
+      "id": "sha256:960915db3e5c816fb389f9f6f0be9757f2b361596120d3c08db2dab0e8805584",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:0e1a9c5c12393877401f9dca5847bcaf167d36204f062c67225baeedb434db00",
+      "id": "sha256:97dc006a989ae2b0550f9e61d387007d902ba76f5095a42a1e9669bfd31cd5c7",
+      "locator": [],
+      "member": "versions.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:5b660320126b600f9cfc62068010aef58a809f0226a62f5dca3536f527bd8f20",
+      "id": "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/summary.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:bd4b5850365b405d4aa5545a47d9b56b8bbda37773735c5a0a30706703f3dbe3",
+      "id": "sha256:a85b0af1dd1a72e1d887f7b6712d325d2c1cbe9dbb1d68898b84122c9e31ddc6",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/4__cmyvxge/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:e336cdbb1b715b47bf46a902fa2c08bf683db33fc358be4d33ef84cf722de54c",
+      "id": "sha256:af4bc3af5606bed4587e9bf68bd21a6895083f2cc36184a9d81b48f57988a944",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/8__WTrZxiK/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:0c6cac92caaf850e575aea02b27e893ba6fac2ae7d5cac8c80633f46678daac1",
+      "id": "sha256:aff87f59a0bcfbe605eda1b1d87d677647708825624b69609398eab81b286ceb",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/10__JNFgd6u/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:cef35e7232060b41526490457c14656a500e780837a7e76a09ffa629c311e3c1",
+      "id": "sha256:b3909866e1b97c2b4fa7727b08772279145f365b1dff0ded8f1fe38ce2511a7f",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/6__txNgSdk/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:ab4f0b02b759659764932be30071f705d4f1570542b0f9ff523cdea0535f31fd",
+      "id": "sha256:b7916bc45b2bd24e1182dd211f9f953979ec096ec17972cf90366ec10111d3b5",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/1__q79QxdJ/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:60783e905367fd41ebf2f393aca22c39935f5c286ed300a49cd70502ea12c501",
+      "id": "sha256:befee963e7e28a85d74a656d39b4f1cf9b1674eb5489c247b3fd9984a529d633",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/2__viWocZX/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:1c57acd141b8a5b5c42449c321dbfe19f61e5936b87fc36346b50cd46c2d6ef2",
+      "id": "sha256:c1c790e4104ffc7dd48696781e50bff763e7b5822a2979acc085d33e1d5a1111",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/5__fpjXyMS/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:ce3cc67e469c680b2ad35183f49fb68c0182813d1408206b5a27b0d1d0ebab55",
+      "id": "sha256:c9e99a6830884027b9a4343c6c29414751ff8ac2411b48dc8c326d7bca41486b",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/10__MoxVD8x/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:6c7cead9558f2d230a34f7028709f468932bf1b927d0f1c08c891851b5a79a60",
+      "id": "sha256:cb57e729667bd5212a47e34497b504c6af7bbf2b417b24b4fee7330c1bd2a2f3",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/3__DRJDSJo/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:0a960abb8224d0c2df5506c8306f21e70d8fa7f9b2c0e1848ee5d35a913a71f5",
+      "id": "sha256:ce829f69d39e1aff7b810258b664f57075d5f89387c4aee83d587629de14e892",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/3__DRJDSJo/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:70aa50f87679635a1cbfe66f1fe91edea84e4e2040ed2a82b5549e40ff0b8721",
+      "id": "sha256:da9688267f6f9d9c8fdc5303b71d7358347bea081f2eb5e39d9a3f29e2054449",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/7__vurekn6/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:fdcc0418a3496e86fe0824e2b160bc2ef86d829f07e447a47c0203d3174bb1a5",
+      "id": "sha256:df7727df9dbafe13d266ffd5b1ff635afd9b35f01e2c29a54224e72c8961ad2c",
+      "locator": [],
+      "member": "native-preparation.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:a555815581f3329305a17fbdbba646854d205ff3572c8608b67365bc06423f04",
+      "id": "sha256:e212dc7b3804135af88e27c56ee89495733bb75cf67a1a0f1a3bea711696c08d",
+      "locator": [
+        "verifier_result",
+        "rewards"
+      ],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/without-skill/trials/9__eZ9t8EB/result.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:177f6b045cc6ba7c27a09f94c8f048c4f424a56e54a3a003695a0ce138dfd0f7",
+      "id": "sha256:f0a8f19007f80b43283abb574569714f5ad5e8d81ec4a8f649d0b9bc42ecf79c",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/codex/with-skill/trials/10__MoxVD8x/reward.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:11151cf9b09679af7b24691f9c43cf8e6a13e2ece3f2a45e5cac4f11fe574e62",
+      "id": "sha256:f5624fc7edf33039e1d7ea7b03ceddab640054fd1618d5278dd474087935da11",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/attempt_policy.json",
+      "provenance": "runtime_recorded"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_id": "20261206_013332_2835_0d6cdc9de828",
+      "availability": "available",
+      "digest": "sha256:7ab571a472cf84c91a5d8187cb07a7d1c9d1aace6165a2a6125449decfcd89b3",
+      "id": "sha256:f8d6e5334eec7282d50d382e397a2a3b4141c41fe7377812720fb46cb95768ba",
+      "locator": [],
+      "member": "results/podman/20261206_013332_2835_0d6cdc9de828/dataset_snapshot.json",
+      "provenance": "runtime_recorded"
+    }
+  ],
+  "run_id": "20261206_013332_2835_0d6cdc9de828",
+  "scans": [],
+  "schema_version": 1,
+  "source": {
+    "content": {
+      "algorithm": "sha256-relative-file-manifest-v1",
+      "digest": "sha256:506e78b501906831944d7c6559091c898de9476d42347c56381c950d0099d07d",
+      "manifest": [
+        {
+          "digest": "sha256:96088308ed8df85d9f369263de4ec02fefdb7f59fbccc2b4629991be7266e581",
+          "member": "EVALS.md"
+        },
+        {
+          "digest": "sha256:93f772d47f661cc721a211257f4a2aecabcc53ed77f0d4b16b754944128586c9",
+          "member": "MAINTENANCE.md"
+        },
+        {
+          "digest": "sha256:625107071889166612f64ac52920be2b9455f671e4ce1f805835f7fee14ef274",
+          "member": "SKILL.md"
+        },
+        {
+          "digest": "sha256:fce55e0ec0a56608d714f273afdbdc44017d0a4ebed73b61291cd0fdebbf434a",
+          "member": "references/compose-migration.md"
+        },
+        {
+          "digest": "sha256:adb6f7a2a07f2067036354cb57bb69e694d423f20bd578e09db6a5a799859168",
+          "member": "references/fedora-hosts.md"
+        },
+        {
+          "digest": "sha256:55a300354c77b6e59b5876b1b3a6b7e00f9525a21c9160fa5b3200a3a8128f23",
+          "member": "references/quadlet-systemd.md"
+        },
+        {
+          "digest": "sha256:6a8d789b72d821e3fed320ca84325086d5a42ced25912a4b52ea760a306111ff",
+          "member": "references/reverse-proxy.md"
+        },
+        {
+          "digest": "sha256:a5fc3f33815caa196d5f8d6cb090136bcccc88fb95dedb921c99bd0b3cf6b524",
+          "member": "references/rootless-networking.md"
+        },
+        {
+          "digest": "sha256:37e1fae3de6f4b7ae1ea3ccc2b0b84d7fd854ea2730a51f0e3b3b1bc9b2e1068",
+          "member": "references/security-storage-secrets.md"
+        },
+        {
+          "digest": "sha256:465321094bc936d8a9e187bd3b4daa1ab271b93242a2c07fe88c58db6bd4bdd5",
+          "member": "references/validation.md"
+        }
+      ],
+      "provenance": "reconstructed_from_declared_revision",
+      "scope": "pinned-agent-visible"
+    },
+    "lineage": null,
+    "owner": "local",
+    "repository": "thetechgy/agent-engineering-baseline",
+    "revision": "83a817a226de48da17863574fed162e2b5540b02",
+    "skill_id": "podman",
+    "source_path": ".apm/skills/podman"
+  }
+}

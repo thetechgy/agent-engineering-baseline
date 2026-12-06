@@ -27,7 +27,7 @@
         "lineage": null,
         "owner": "local",
         "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "f4bff2658c2843fbe46d6836e0d2c31d61bb6c70",
+        "revision": "83a817a226de48da17863574fed162e2b5540b02",
         "skill_id": "a11y",
         "source_path": ".apm/skills/a11y"
       },
@@ -58,7 +58,7 @@
         "lineage": null,
         "owner": "local",
         "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "f4bff2658c2843fbe46d6836e0d2c31d61bb6c70",
+        "revision": "83a817a226de48da17863574fed162e2b5540b02",
         "skill_id": "agent-safety",
         "source_path": ".apm/skills/agent-safety"
       },
@@ -89,7 +89,7 @@
         "lineage": null,
         "owner": "local",
         "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "f4bff2658c2843fbe46d6836e0d2c31d61bb6c70",
+        "revision": "83a817a226de48da17863574fed162e2b5540b02",
         "skill_id": "ansible",
         "source_path": ".apm/skills/ansible"
       },
@@ -107,10 +107,14 @@
       "source": {
         "content": {
           "algorithm": "sha256-relative-file-manifest-v1",
-          "digest": "sha256:cda652c90fc4fd16ea450214bfeeb202936ff16a836b5a181528e3506854c17d",
+          "digest": "sha256:1e473442bf5e30c2decf2e5c77a822b3764a96fc958f9b197c54f993e2c3c367",
           "manifest": [
             {
-              "digest": "sha256:789a8bfa1605ae1ed6f6cb0eeeacea218a9671684638ab59f7e9a63cf64ccba7",
+              "digest": "sha256:6da4adc42392c8485e40b4251c7e332fc3352df1947c9ffade71dd60b14a7a4f",
+              "member": "LICENSE"
+            },
+            {
+              "digest": "sha256:fd37ad603ee43eb03adb44985e57c5fef023b618704841314d942c05d043286b",
               "member": "SKILL.md"
             }
           ],
@@ -120,7 +124,7 @@
         "lineage": null,
         "owner": "upstream",
         "repository": "cli/cli",
-        "revision": "89d7dcec017194af1d6f8853176b2dae9c1da762",
+        "revision": "529111a21612ff1e29dc45e567a157df24e0e243",
         "skill_id": "gh",
         "source_path": "skills/gh"
       },
@@ -218,12 +222,12 @@
         "lineage": null,
         "owner": "local",
         "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "f4bff2658c2843fbe46d6836e0d2c31d61bb6c70",
+        "revision": "83a817a226de48da17863574fed162e2b5540b02",
         "skill_id": "podman",
         "source_path": ".apm/skills/podman"
       },
       "suite": {
-        "authored_digest": "sha256:34d52913ea5cfa00df7803598282cd468d24f5f75552e859cf8ba1a72e5b9aee",
+        "authored_digest": "sha256:e0925d17293a6d20f322a95693dcfa849e5a8763827a63430ade48369a15d17f",
         "case_ids": [
           "1",
           "10",
@@ -266,7 +270,7 @@
         "lineage": null,
         "owner": "local",
         "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "f4bff2658c2843fbe46d6836e0d2c31d61bb6c70",
+        "revision": "83a817a226de48da17863574fed162e2b5540b02",
         "skill_id": "powershell-module-engineering",
         "source_path": ".apm/skills/powershell-module-engineering"
       },
@@ -305,7 +309,7 @@
         "lineage": null,
         "owner": "local",
         "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "f4bff2658c2843fbe46d6836e0d2c31d61bb6c70",
+        "revision": "83a817a226de48da17863574fed162e2b5540b02",
         "skill_id": "powershell-pester-6",
         "source_path": ".apm/skills/powershell-pester-6"
       },

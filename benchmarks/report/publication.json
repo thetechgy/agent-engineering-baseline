@@ -41,7 +41,7 @@
       "model": "GPT-6.2 Sol"
     }
   ],
-  "history_digest": "a6fc045104e205d7744bdaad75864aaab5f67a281f2c76ce048fa5629191b399",
+  "history_digest": "a578aa61a49902d6cc40d5847f5e64c1c4fc24a52f15832cae828bd121136474",
   "schema_version": 3,
   "slots": {
     "confirmation--powershell-pester-6": {
@@ -102,17 +102,17 @@
     },
     "standard--podman": {
       "members": {
-        "inventory/inventory.json": "8b21caf44ba018a1c2d8e1b7b1d9d12706ce0440020539ba94c77effce168344",
-        "skills/podman/behavioral/20261027_235356_2698_dd1e50c5781f/public-report.json": "f77dfe2f04528c45ebb8b67e7f93e8ef4b12cc5256d5a4d8af16d9100b94130a"
+        "inventory/inventory.json": "1597734dfd359f66cff19dbaab318798af026dfd4513d666b52191cc465257c0",
+        "skills/podman/behavioral/20261206_013332_2835_0d6cdc9de828/public-report.json": "99d9dc47df0646bb1fab1e81a31f439708794ff4a3157a565f55e32453e646ce"
       },
       "provenance": {
-        "archive_digest": "sha256:ba401cd5e1b1ed490bba1c0737ed77eec3c13308533696a351cb7b0ed45c9f63",
-        "artifact_id": 12782515488,
+        "archive_digest": "sha256:5c495ed0e54675a45a5e6a824f9f623c7ff88463ff6d60912388f69edd113ea1",
+        "artifact_id": 15964867320,
         "attempt": 1,
         "event": "workflow_dispatch",
         "repository": "thetechgy/agent-engineering-baseline",
-        "revision": "f4bff2658c2843fbe46d6836e0d2c31d61bb6c70",
-        "run_id": 40605108248,
+        "revision": "83a817a226de48da17863574fed162e2b5540b02",
+        "run_id": 47593039081,
         "workflow_id": 361827575,
         "workflow_path": ".github/workflows/benchmark-skills.yml"
       }
