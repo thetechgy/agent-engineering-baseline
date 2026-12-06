@@ -279,9 +279,14 @@ def inspect_trial(result_path, *, preflight, suite):
     if suite == pester.NAME:
         raw = read_json(verifier / "custom_reward.json")
         sidecar = read_json(verifier / "skill_evaluator_reward.json")
+        outcome = raw["details"]["outcome"]
         require(not (verifier / "judge-requests.json").exists() and sidecar["evaluation_status"] == "complete"
                 and raw["entry_id"] == sidecar["entry_id"]
-                and raw["details"]["outcome"]["classification"] == "passed", "Pester fixture grading differs")
+                and outcome["classification"] == "passed", "Pester fixture grading differs")
+        if raw["entry_id"] == "pester-001":
+            require(outcome["reference_pass"] == 1 and outcome["mutants_detected"] == outcome["mutants_executed"] == 2
+                    and outcome["powershell_version"] == "7.7.0" and outcome["pester_version"] == "6.2.0",
+                    "Port fixture reference, mutants, or runtime differ")
         return {"codex_requests": len(requests), "judge_requests": 0,
                 "custom": raw["custom_metrics"], "teardown_complete": teardown}
     judge = read_json(verifier / "judge-requests.json")
@@ -545,8 +550,13 @@ def qualify_pester_publication(workspace, output, root, mode, revision, fixture_
         public = read_json(next(members))
         require(public["availability"]["status"] == "complete"
                 and public["policy"]["producer_profile"] == native.NATIVE_PRODUCER
+                and public["custom"]["profile_id"] == native.dataset_profile(pester.NAME)
+                and public["custom"]["purpose"] == native.pester_capture_purpose(native.NATIVE_PRODUCER)
                 and public["policy"]["judge"]["enabled"] is False
                 and public["policy"]["published_id"] is None, "Pester replay changed diagnostic status")
+        scored = sum(row["custom"]["outcome"] in evidence.CUSTOM_MEASURED for row in public["observations"])
+        require(scored == len(public["observations"]) == 2 * len(PESTER_SOLUTIONS) * MODES[mode],
+                "Pester diagnostic projection lost scored fixture trials")
     try:
         evidence.normalize_behavioral(retained, pester.NAME, workspace=workspace)
     except ValueError as error:
@@ -557,6 +567,7 @@ def qualify_pester_publication(workspace, output, root, mode, revision, fixture_
             "Pester fixture left Compose resources")
     write_json(output / "qualification.json", {"schema_version": 1, "revision": revision, "suite": pester.NAME,
         "producer": native.NATIVE_PRODUCER, "cases": sorted(PESTER_SOLUTIONS), "observed": observed, "mode": mode,
+        "dataset_profile": public["custom"]["profile_id"], "scored_attempts": scored,
         "provider_requests": 0, "history_eligible": False, "redacted_replay_verified": True,
         "fixture_agent_rejected_in_production": True, "origin": "non_forwarding_fixture"})
 

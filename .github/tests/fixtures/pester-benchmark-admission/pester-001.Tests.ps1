@@ -13,7 +13,7 @@ Describe 'Get-ActivePort' {
         Should-BeCollection -Actual $actual -Count $expected.Count
         Should-ContainCollection -Actual $actual -Expected $expected
         for ($index = 0; $index -lt $expected.Count; $index++) {
-            Should-HaveType -Actual $actual[$index] -Expected ([int])
+            Should -BeOfType -ExpectedType ([int]) -ActualValue $actual[$index]
         }
     }
 }

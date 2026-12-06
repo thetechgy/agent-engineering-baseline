@@ -3776,6 +3776,7 @@ PESTER_BENCHMARK_PROFILES = {
     reports.PESTER_ADMISSION_PURPOSE: reports.PESTER_ADMISSION_PROFILE,
     reports.PESTER_PROBE_PURPOSE: reports.PESTER_PROBE_PROFILE,
     reports.PESTER_TYPE_PURPOSE: reports.PESTER_TYPE_PROFILE,
+    reports.PESTER_PORT_TYPE_PURPOSE: reports.PESTER_PORT_TYPE_PROFILE,
 }
 CUSTOM_OUTCOMES = ('passed', 'failed', 'invalid', 'unsupported', 'timeout',
                    'infrastructure_error', 'interrupted', 'unknown')
@@ -4092,7 +4093,7 @@ def custom_contract(name, workspace=ROOT, *, profile_id=None, purpose=None):
         if profile_id not in registry['profiles']:
             registry = custom_registry(workspace)
         if profile_id in ('pester-pilot-v5', reports.PESTER_ADMISSION_PROFILE, reports.PESTER_PROBE_PROFILE,
-                          reports.PESTER_TYPE_PROFILE):
+                          reports.PESTER_TYPE_PROFILE, reports.PESTER_PORT_TYPE_PROFILE):
             previous = registry['profiles'].get(PESTER_BENCHMARK_PROFILES['benchmark-1720'])
             require(previous is not None and profile_id not in registry['profiles'], 'Invalid Pester benchmark successor')
             registered = dict(previous, id=profile_id, runtime=dict(previous['runtime'], codex='0.173.0'))
@@ -4113,6 +4114,12 @@ def custom_contract(name, workspace=ROOT, *, profile_id=None, purpose=None):
                     grader_digest='sha256:4f0a950771069e90e72c9a455d106388e5757b5cccf1516b449b41ce5579123e',
                     fixture_digest='sha256:750772312b0a6f8d6010ae06afc8c229eac893e0ecf99bd54da7516bef67154b',
                     runtime_digest='sha256:4500ee99a12d23c59463a785908ca2e3f93087082f8fc5ee289320369d5cfabe',
+                )
+            elif profile_id == reports.PESTER_PORT_TYPE_PROFILE:
+                registered.update(
+                    grader_digest='sha256:4ad46f17c4f17a2f59bac6f5744d75ddb5ceacab17143cadb6a56f71f8fed754',
+                    fixture_digest='sha256:73946e6d0d80619aaeeabdee5a25fb39545e7f727a7286bb80a9fcabd8ac4237',
+                    runtime_digest='sha256:aa9a18598627834f1492317f3c3da0516cf68200e143c7c46026b994ecf9ef27',
                 )
         else:
             require(profile_id in registry['profiles'], 'Unknown custom metric namespace or profile')
@@ -4138,6 +4145,8 @@ def pester_admission_adapter(purpose):
         import pester_probe_admission as adapter
     elif purpose == reports.PESTER_TYPE_PURPOSE:
         import pester_type_admission as adapter
+    elif purpose == reports.PESTER_PORT_TYPE_PURPOSE:
+        import pester_port_type_admission as adapter
     else:
         return None
     return adapter
