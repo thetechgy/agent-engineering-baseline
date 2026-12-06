@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-02T23:08:40.913948+00:00'
+generated_at: '2026-12-06T17:55:35.685822+00:00'
 apm_version: 0.39.4
 manifest_targets:
 - codex
@@ -783,7 +783,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:625107071889166612f64ac52920be2b9455f671e4ce1f805835f7fee14ef274
+  content_hash: sha256:c434568823412332d042772863caef6bcb1b0819d4e50ef2a5ec86cb6cba6711
 - kind: project-relative
   target: codex
   value: .agents/skills/podman/evals/evals.json
@@ -882,7 +882,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:465321094bc936d8a9e187bd3b4daa1ab271b93242a2c07fe88c58db6bd4bdd5
+  content_hash: sha256:7ccf2404ff8b88fd1cc29aff5c9df7c2d0e1a580e98ba7c29c99f4ba5fb742eb
 - kind: project-relative
   target: codex
   value: .agents/skills/powershell-module-engineering
@@ -1011,7 +1011,7 @@ local_deployed_file_hashes:
   .agents/skills/ansible/SKILL.md: sha256:a79531195a9bdf942b301edf1588c8814ceb976557f4f0cb79bd9aa79e59d52e
   .agents/skills/podman/EVALS.md: sha256:96088308ed8df85d9f369263de4ec02fefdb7f59fbccc2b4629991be7266e581
   .agents/skills/podman/MAINTENANCE.md: sha256:93f772d47f661cc721a211257f4a2aecabcc53ed77f0d4b16b754944128586c9
-  .agents/skills/podman/SKILL.md: sha256:625107071889166612f64ac52920be2b9455f671e4ce1f805835f7fee14ef274
+  .agents/skills/podman/SKILL.md: sha256:c434568823412332d042772863caef6bcb1b0819d4e50ef2a5ec86cb6cba6711
   .agents/skills/podman/evals/evals.json: sha256:e0925d17293a6d20f322a95693dcfa849e5a8763827a63430ade48369a15d17f
   .agents/skills/podman/evals/files/postgres.container: sha256:9da8bb708c14453616a43d2a9527484f6fa4ddc1d06c2339ddecadeeb9f54b5f
   .agents/skills/podman/evals/files/vendor-compose.yaml: sha256:1f36c57615a4efa9bc6c1de9e7088d2dd82040cb14ec74b00c910c75f5ea26f7
@@ -1022,7 +1022,7 @@ local_deployed_file_hashes:
   .agents/skills/podman/references/reverse-proxy.md: sha256:6a8d789b72d821e3fed320ca84325086d5a42ced25912a4b52ea760a306111ff
   .agents/skills/podman/references/rootless-networking.md: sha256:a5fc3f33815caa196d5f8d6cb090136bcccc88fb95dedb921c99bd0b3cf6b524
   .agents/skills/podman/references/security-storage-secrets.md: sha256:37e1fae3de6f4b7ae1ea3ccc2b0b84d7fd854ea2730a51f0e3b3b1bc9b2e1068
-  .agents/skills/podman/references/validation.md: sha256:465321094bc936d8a9e187bd3b4daa1ab271b93242a2c07fe88c58db6bd4bdd5
+  .agents/skills/podman/references/validation.md: sha256:7ccf2404ff8b88fd1cc29aff5c9df7c2d0e1a580e98ba7c29c99f4ba5fb742eb
   .agents/skills/powershell-module-engineering/SKILL.md: sha256:801cecfd42aeb32f3fd6083d9af08f44c8a5ca48202761533c072a10c06060c9
   .agents/skills/powershell-pester-6/SKILL.md: sha256:b57df2ff4072b2e25744ae2bd530b02bbb6ab83a22a0d374c73d48de4dc70887
   .agents/skills/powershell-pester-6/references/compatibility-and-migration.md: sha256:6d05a890eb1c53c59755f9e560c05d65467a614d36af7c812f4a32c89b47f4e9

@@ -12,13 +12,9 @@ architecture is correct.
 
 ### 1. Confirm target runtime
 
-```bash
-podman version
-podman info
-```
-
-Record rootless/rootful mode, cgroup version, network backend, storage driver,
-and the target user's identity when those affect the design.
+For the target identified during discovery, record the Podman version,
+rootless/rootful mode, cgroup version, network backend, storage driver, and
+user identity when they affect the design. Mark unavailable facts as unverified.
 
 If a requested key or behavior is uncertain, verify it against the Podman source
 and tests matching this version before changing the design.
