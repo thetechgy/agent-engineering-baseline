@@ -11,39 +11,6 @@
   },
   "findings": [
     {
-      "case_ids": [
-        "2"
-      ],
-      "id": "sha256:0bf1fd6207ca0a888024b2b8d03d3afbaf1934e1939425c060bbc7c666b58f25",
-      "importance": "investigate",
-      "kind": "case_regression",
-      "next_step": "inspect_original_case_evidence",
-      "observation_ids": [
-        "sha256:9cbc06a5c546d57ceb2bae7f19dcbcc48ad5ed62a4aba3aad8e35cf4f382f013",
-        "sha256:ff4116997e8b8d481213bbfdb1ab76f4937e09905fee1635561823bd8b1596db"
-      ],
-      "observed": {
-        "with_minus_without": {
-          "direction": "negative",
-          "display": "-0.0387",
-          "value": "-0.0387"
-        }
-      },
-      "record_ids": [
-        "sha256:8bc5973d491b845f5715ee57bf7af83b7ac51c45f46cdc46796e223a4179da3f"
-      ],
-      "reference_ids": [
-        "sha256:17caffbeaf6ff58ab09386376e42e0dc6eba10e30a5ab0628fdb0e1ab42f1b24",
-        "sha256:564cac30454a7a8db174bd5b5c83f1a0d26ee06830422144bf3847e4038c2b36",
-        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-        "sha256:72e27679b0842aec5b83dde1fc508b2a5ee66e0c4e7533a56eb735cbddb516d7",
-        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-        "sha256:befee963e7e28a85d74a656d39b4f1cf9b1674eb5489c247b3fd9984a529d633"
-      ],
-      "skill": "podman",
-      "uncertainty": "descriptive_only_no_trial_pairing"
-    },
-    {
       "case_ids": [],
       "id": "sha256:0fa520441b40bf8cfd300c38f7e1b1b89427b79a20c4cb54df3b99648755e2b4",
       "importance": "mandatory",
@@ -121,6 +88,39 @@
     },
     {
       "case_ids": [
+        "6"
+      ],
+      "id": "sha256:230e0564d02cfac8946121fd87d1b9b49e863ac55f44592f621723a15aa54ff6",
+      "importance": "investigate",
+      "kind": "case_regression",
+      "next_step": "inspect_original_case_evidence",
+      "observation_ids": [
+        "sha256:0f67c05f93ad800deca274c1c8d13d62cce4ea20345d326a0656f7873369b7fc",
+        "sha256:9f1f7ebcc3ab944d45497a57feb167697da057ded8cef55309babe67120d536e"
+      ],
+      "observed": {
+        "with_minus_without": {
+          "direction": "negative",
+          "display": "-0.0120",
+          "value": "-0.0120"
+        }
+      },
+      "record_ids": [
+        "sha256:1df7b2103c409acf8035f6565f54ea8dcec6dcba904b7c4a204bf6811efa0080"
+      ],
+      "reference_ids": [
+        "sha256:437c7ba771c1490351d71035cb4b9152ca4d0fbe557eb3d466047bc542e3d46b",
+        "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+        "sha256:6a04ba597e0a99277217d5ff0e94566274612dc67968391a58a13af34e247262",
+        "sha256:8524866974dbfcf9e84f2faa4d8796cf230b26aa0120b7b280a7b0cb7b3d2cad",
+        "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+        "sha256:babb3129a8b0ad686a6d242405a26cda15f994d06bfc79c8d839e6617ed31641"
+      ],
+      "skill": "podman",
+      "uncertainty": "descriptive_only_no_trial_pairing"
+    },
+    {
+      "case_ids": [
         "pester-001-timeout"
       ],
       "id": "sha256:27c9a9de92ba8f64372fc78ec3b9828a56336337cfcd2af740227f52973ec5c4",
@@ -144,24 +144,6 @@
       ],
       "skill": "powershell-pester-6",
       "uncertainty": "reported_unscoreable_outcome"
-    },
-    {
-      "case_ids": [],
-      "id": "sha256:2827e253b77cd62d35ca715ddd4da261d197d197f559e00ddc18c4f55f725312",
-      "importance": "context",
-      "kind": "comparison_limitation",
-      "next_step": "supply_two_intended_runs",
-      "observation_ids": [],
-      "observed": {
-        "measured_runs": 1,
-        "status": "insufficient_run_evidence"
-      },
-      "record_ids": [
-        "sha256:8bc5973d491b845f5715ee57bf7af83b7ac51c45f46cdc46796e223a4179da3f"
-      ],
-      "reference_ids": [],
-      "skill": "podman",
-      "uncertainty": "supplied_inputs_only"
     },
     {
       "case_ids": [
@@ -188,27 +170,6 @@
       ],
       "skill": "powershell-pester-6",
       "uncertainty": "reported_unscoreable_outcome"
-    },
-    {
-      "case_ids": [],
-      "id": "sha256:3690f9bf1b0b5a90ee9fbb953943307b46b8a1bba1ef5cb2f465b555d8bc0fcb",
-      "importance": "context",
-      "kind": "configured_unmeasured",
-      "next_step": "supply_model_backed_public_report",
-      "observation_ids": [],
-      "observed": {
-        "configured_case_counts": [
-          5
-        ]
-      },
-      "record_ids": [
-        "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b",
-        "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199",
-        "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692"
-      ],
-      "reference_ids": [],
-      "skill": "powershell-pester-6",
-      "uncertainty": "no_measurement_in_supplied_inputs"
     },
     {
       "case_ids": [],
@@ -309,27 +270,6 @@
       ],
       "skill": "powershell-pester-6",
       "uncertainty": "reported_unscoreable_outcome"
-    },
-    {
-      "case_ids": [],
-      "id": "sha256:4c862a890607c4aeaf659d593d11d2c11122f04b4927f4add39f712fd13aa30d",
-      "importance": "context",
-      "kind": "configured_unmeasured",
-      "next_step": "supply_model_backed_public_report",
-      "observation_ids": [],
-      "observed": {
-        "configured_case_counts": [
-          24
-        ]
-      },
-      "record_ids": [
-        "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b",
-        "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199",
-        "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692"
-      ],
-      "reference_ids": [],
-      "skill": "gh",
-      "uncertainty": "no_measurement_in_supplied_inputs"
     },
     {
       "case_ids": [
@@ -442,39 +382,6 @@
     },
     {
       "case_ids": [
-        "8"
-      ],
-      "id": "sha256:582c18d073cbdf357b7b976fe62b9980e1a1507dbe22d0f1ad96329ae7f2bf34",
-      "importance": "investigate",
-      "kind": "case_regression",
-      "next_step": "inspect_original_case_evidence",
-      "observation_ids": [
-        "sha256:6ea71a91b58d447faa3af5fe86d17cbcb15907289b5413c0312fa53452de56b4",
-        "sha256:bb23ea152df7e28996a31fb3362a6f617e60992987c79c73dfca797681d4dd96"
-      ],
-      "observed": {
-        "with_minus_without": {
-          "direction": "negative",
-          "display": "-0.2500",
-          "value": "-0.25"
-        }
-      },
-      "record_ids": [
-        "sha256:8bc5973d491b845f5715ee57bf7af83b7ac51c45f46cdc46796e223a4179da3f"
-      ],
-      "reference_ids": [
-        "sha256:00b1c8fa79a27c344775e5267c8aececf7fb650a687b7a79fd50fe29b22fcac9",
-        "sha256:2196862eb8707fd86bafec57905f0dfea75e2fdffb70406b939f155fc5268bec",
-        "sha256:5e40f169ad0d65120adf4732180c2384830e07398b9291f89ae9a03ade5a91ad",
-        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-        "sha256:af4bc3af5606bed4587e9bf68bd21a6895083f2cc36184a9d81b48f57988a944"
-      ],
-      "skill": "podman",
-      "uncertainty": "descriptive_only_no_trial_pairing"
-    },
-    {
-      "case_ids": [
         "pester-004-weak"
       ],
       "id": "sha256:582eb2d62da967f528732121fa1256df12133e9759995273f45bd664cdbee822",
@@ -528,39 +435,6 @@
       ],
       "skill": "powershell-pester-6",
       "uncertainty": "reported_unscoreable_outcome"
-    },
-    {
-      "case_ids": [
-        "7"
-      ],
-      "id": "sha256:69fdb5d0e6100e1168764cf90d46e7dc934ac2a49b9abaf9973924e5eae04ba9",
-      "importance": "investigate",
-      "kind": "case_regression",
-      "next_step": "inspect_original_case_evidence",
-      "observation_ids": [
-        "sha256:827b59eb28d25e46e1c35bce5b07bcf8b6a507838a27736b00e1d234f3ab51dd",
-        "sha256:b749bf1ad943e483b7ab5e62c1ad2e5a68b9db403c6b074b5ace158b2694b619"
-      ],
-      "observed": {
-        "with_minus_without": {
-          "direction": "negative",
-          "display": "-0.0292",
-          "value": "-0.0292"
-        }
-      },
-      "record_ids": [
-        "sha256:8bc5973d491b845f5715ee57bf7af83b7ac51c45f46cdc46796e223a4179da3f"
-      ],
-      "reference_ids": [
-        "sha256:12e23a194c12a8e53c870ffe02563da5221f3ac34bff1bc3ccbe606e28c0008c",
-        "sha256:26bb313e6717b62c2269ed531998b8e6bae51f56ee7df159a6cdc479eb1f5a4e",
-        "sha256:566379768334dc2b12f1fea70ce649a6c54ac3873ed6c29b992050c8bb60ab37",
-        "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-        "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-        "sha256:da9688267f6f9d9c8fdc5303b71d7358347bea081f2eb5e39d9a3f29e2054449"
-      ],
-      "skill": "podman",
-      "uncertainty": "descriptive_only_no_trial_pairing"
     },
     {
       "case_ids": [
@@ -699,6 +573,26 @@
       ],
       "skill": "powershell-pester-6",
       "uncertainty": "reported_measurement_not_instruction_causality"
+    },
+    {
+      "case_ids": [],
+      "id": "sha256:97dd9d64d56b95a20c9c23a445e749c5943a1192588ff80a011c1fb2dd4a3dee",
+      "importance": "context",
+      "kind": "configured_unmeasured",
+      "next_step": "supply_model_backed_public_report",
+      "observation_ids": [],
+      "observed": {
+        "configured_case_counts": [
+          24
+        ]
+      },
+      "record_ids": [
+        "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b",
+        "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
+      ],
+      "reference_ids": [],
+      "skill": "gh",
+      "uncertainty": "no_measurement_in_supplied_inputs"
     },
     {
       "case_ids": [],
@@ -1092,6 +986,26 @@
       "uncertainty": "reported_measurement_not_instruction_causality"
     },
     {
+      "case_ids": [],
+      "id": "sha256:cd4b4ff95d68e1bec47e05d46cb8da6bc0316158a11ae5c3e4359c4e16dc853a",
+      "importance": "context",
+      "kind": "configured_unmeasured",
+      "next_step": "supply_model_backed_public_report",
+      "observation_ids": [],
+      "observed": {
+        "configured_case_counts": [
+          5
+        ]
+      },
+      "record_ids": [
+        "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b",
+        "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
+      ],
+      "reference_ids": [],
+      "skill": "powershell-pester-6",
+      "uncertainty": "no_measurement_in_supplied_inputs"
+    },
+    {
       "case_ids": [
         "pester-003-wrong-scope"
       ],
@@ -1144,6 +1058,57 @@
       ],
       "skill": "ansible",
       "uncertainty": "scanner_coverage_incomplete"
+    },
+    {
+      "case_ids": [
+        "2"
+      ],
+      "id": "sha256:d2c4b525e69c4cb822bf37de7a7816c80973a87db138b37303acd1511b24e77a",
+      "importance": "investigate",
+      "kind": "case_regression",
+      "next_step": "inspect_original_case_evidence",
+      "observation_ids": [
+        "sha256:a731da9de0f961f90cc5b11bd3aef13e07062cd96af79ba33a63e2200e067c53",
+        "sha256:e5d1c6bff07f0f1f276253e8b18d03fdb46de8b285d4aaf87369b72def37d9f1"
+      ],
+      "observed": {
+        "with_minus_without": {
+          "direction": "negative",
+          "display": "-0.0158",
+          "value": "-0.0158"
+        }
+      },
+      "record_ids": [
+        "sha256:1df7b2103c409acf8035f6565f54ea8dcec6dcba904b7c4a204bf6811efa0080"
+      ],
+      "reference_ids": [
+        "sha256:3c6d10c62e2113564a580f85bd221672418a043afab052d21d8f42c90a7b3192",
+        "sha256:3eba1cd1dbf47817d9544a2ba6a7d5708bda20aeb44b430785854d130de6b12a",
+        "sha256:5a3d816b6901579087cbfbd1261f4b255cdb92e03e382294692145e35b490a14",
+        "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+        "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+        "sha256:fb54ff5841d3b0a0f0da29e657516cf5f0c60bd2e47f5b6eaa19718009561c9d"
+      ],
+      "skill": "podman",
+      "uncertainty": "descriptive_only_no_trial_pairing"
+    },
+    {
+      "case_ids": [],
+      "id": "sha256:d919c4d6c4009bf4145e90de3b356984c6fa1e13936216767fae3783b374c5ad",
+      "importance": "context",
+      "kind": "comparison_limitation",
+      "next_step": "supply_two_intended_runs",
+      "observation_ids": [],
+      "observed": {
+        "measured_runs": 1,
+        "status": "insufficient_run_evidence"
+      },
+      "record_ids": [
+        "sha256:1df7b2103c409acf8035f6565f54ea8dcec6dcba904b7c4a204bf6811efa0080"
+      ],
+      "reference_ids": [],
+      "skill": "podman",
+      "uncertainty": "supplied_inputs_only"
     },
     {
       "case_ids": [],
@@ -1374,17 +1339,17 @@
       ]
     },
     {
-      "id": "sha256:525e63e948866be4be46db44c65b156c97ed9b39420cfed4097ff761bd92c89b",
+      "id": "sha256:784cbb0e00d65ba58e4fbee83ddf4ff33ee092fdec934c47933cee0f15e1c2f8",
       "members": [
         {
           "member": "inventory/inventory.json",
-          "raw_digest": "sha256:1597734dfd359f66cff19dbaab318798af026dfd4513d666b52191cc465257c0",
-          "record_id": "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692"
+          "raw_digest": "sha256:b052375288112fabf696198edbe932347d067a7a7f2c6154e5a8153ca39a13e6",
+          "record_id": "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
         },
         {
-          "member": "skills/podman/behavioral/20261206_013332_2835_0d6cdc9de828/public-report.json",
-          "raw_digest": "sha256:99d9dc47df0646bb1fab1e81a31f439708794ff4a3157a565f55e32453e646ce",
-          "record_id": "sha256:8bc5973d491b845f5715ee57bf7af83b7ac51c45f46cdc46796e223a4179da3f"
+          "member": "skills/podman/behavioral/20261206_090104_2850_4f28b48d369f/public-report.json",
+          "raw_digest": "sha256:c117b4a0dd5d6b22902b52c834b5deebf433320ccc0f39df6e1aebb3e9eddaa8",
+          "record_id": "sha256:1df7b2103c409acf8035f6565f54ea8dcec6dcba904b7c4a204bf6811efa0080"
         }
       ]
     },
@@ -1453,6 +1418,12 @@
       "skill": "agent-safety"
     },
     {
+      "id": "sha256:1df7b2103c409acf8035f6565f54ea8dcec6dcba904b7c4a204bf6811efa0080",
+      "kind": "behavioral",
+      "run_id": "20261206_090104_2850_4f28b48d369f",
+      "skill": "podman"
+    },
+    {
       "id": "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b",
       "kind": "inventory",
       "run_id": null,
@@ -1483,22 +1454,10 @@
       "skill": "powershell-module-engineering"
     },
     {
-      "id": "sha256:8bc5973d491b845f5715ee57bf7af83b7ac51c45f46cdc46796e223a4179da3f",
-      "kind": "behavioral",
-      "run_id": "20261206_013332_2835_0d6cdc9de828",
-      "skill": "podman"
-    },
-    {
       "id": "sha256:9e931aad676602dc691a065490e278f425c756cd9bd97b099655896cd28cb18b",
       "kind": "behavioral",
       "run_id": "qualification",
       "skill": "powershell-pester-6"
-    },
-    {
-      "id": "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692",
-      "kind": "inventory",
-      "run_id": null,
-      "skill": null
     },
     {
       "id": "sha256:d8a5798f2a38c119e23ec983810144a5482d61ef5fc0d33d0599886129060afc",
@@ -1539,24 +1498,6 @@
             "owner": "local",
             "repository": "thetechgy/agent-engineering-baseline",
             "revision": "3d6c55e21aaa8d4c69b16c03a9c9d8a28bb124aa",
-            "skill_id": "a11y",
-            "source_path": ".apm/skills/a11y"
-          },
-          "suite": null
-        },
-        {
-          "behavioral_status": "not_configured",
-          "id": "sha256:47b0bca80bf18788196027bd8f3519bd4677ec0f9999294fdc78fb48c63098fe",
-          "inventory_record_ids": [
-            "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692"
-          ],
-          "source": {
-            "content_digest": "sha256:bd38520667287390ab5b35bf3a81033b1a1d0eae7f0545ec907410ba39ad1216",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "83a817a226de48da17863574fed162e2b5540b02",
             "skill_id": "a11y",
             "source_path": ".apm/skills/a11y"
           },
@@ -2027,24 +1968,6 @@
             "source_path": ".apm/skills/agent-safety"
           },
           "suite": null
-        },
-        {
-          "behavioral_status": "not_configured",
-          "id": "sha256:aafb6c839bc5460964a5a9f46936c3e025404d42a2ed9124c27b99c6467f25c4",
-          "inventory_record_ids": [
-            "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692"
-          ],
-          "source": {
-            "content_digest": "sha256:8a0486315d9e6462604e467c28c733640142865f5cf2ef7cba769c3cdb014719",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "83a817a226de48da17863574fed162e2b5540b02",
-            "skill_id": "agent-safety",
-            "source_path": ".apm/skills/agent-safety"
-          },
-          "suite": null
         }
       ],
       "skill": "agent-safety",
@@ -2451,24 +2374,6 @@
             "source_path": ".apm/skills/ansible"
           },
           "suite": null
-        },
-        {
-          "behavioral_status": "not_configured",
-          "id": "sha256:ce0541d8e9bfd20233633f21e4f47f649634b5296d0af094bf626d4135bb37ef",
-          "inventory_record_ids": [
-            "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692"
-          ],
-          "source": {
-            "content_digest": "sha256:080622eb297ce99914bd08fbada178bed0eeb162a223017b8e6bb6b9a389eca8",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "83a817a226de48da17863574fed162e2b5540b02",
-            "skill_id": "ansible",
-            "source_path": ".apm/skills/ansible"
-          },
-          "suite": null
         }
       ],
       "skill": "ansible",
@@ -2871,8 +2776,7 @@
           "id": "sha256:ec31ee4dadf287157e95b431bf4aaa51c81959d4ae64ba07b8718bee0846f398",
           "inventory_record_ids": [
             "sha256:232f3e3fe759bef4019bbe1465356c8708466b289051b731fb0f6d1a4582a91b",
-            "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199",
-            "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692"
+            "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
           ],
           "source": {
             "content_digest": "sha256:1e473442bf5e30c2decf2e5c77a822b3764a96fc958f9b197c54f993e2c3c367",
@@ -2930,7 +2834,7 @@
               "execution_status": "succeeded",
               "name": "with_skill",
               "rubric": {
-                "passed_cases": 4,
+                "passed_cases": 6,
                 "threshold": 0.5,
                 "total_cases": 10
               }
@@ -2965,7 +2869,7 @@
               "execution_status": "succeeded",
               "name": "without_skill",
               "rubric": {
-                "passed_cases": 3,
+                "passed_cases": 2,
                 "threshold": 0.5,
                 "total_cases": 10
               }
@@ -2982,37 +2886,37 @@
                 "arm_means": {
                   "with_skill": {
                     "direction": "positive",
-                    "display": "0.7948",
-                    "value": "0.7948"
+                    "display": "0.9175",
+                    "value": "0.9175"
                   },
                   "without_skill": {
                     "direction": "positive",
-                    "display": "0.3667",
-                    "value": "0.3667"
+                    "display": "0.7000",
+                    "value": "0.7"
                   }
                 },
                 "case_id": "1",
                 "observation_ids": {
                   "with_skill": [
-                    "sha256:1e24db1e92de30ac5c859cad7096c97c96c79fd764473f06e89fa9d89d59130e"
+                    "sha256:450e26b737404e5ccb7d73bf59b50a2c0a2b9b5d7b469fe9977dd4464cd3a225"
                   ],
                   "without_skill": [
-                    "sha256:befdd658e2780866c1d0539ce9341a5b7c2e101e4389c6ce014ec8886a11b641"
+                    "sha256:19bea8b7a724060b1962bd5675f16e7a99c059240db7c230382d3753771e815d"
                   ]
                 },
                 "reference_ids": [
-                  "sha256:303dcea236b8943aa6842c22978d737f984128f0e9f9d27132d1e809ee01ec5a",
-                  "sha256:33d2df61f16d8439301506a952aaf36cc2b4edfbbb97414b06492e4986528cf4",
-                  "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-                  "sha256:8537369c7e545e539ca6261f7891697b1d9ad89dbcdd2a87e05e26d20a88ab57",
-                  "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-                  "sha256:b7916bc45b2bd24e1182dd211f9f953979ec096ec17972cf90366ec10111d3b5"
+                  "sha256:385343c5cfdfb4e39efaef45b1948490b078179fc672da0b19ba577817877749",
+                  "sha256:39da0be33a0826638ce465ce109707365743fb5c57402249afb5adeb54b0519e",
+                  "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+                  "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+                  "sha256:8efee19438eb8e7b0b75496a8df56a09e8e547ab098a3b1055e9c396395f1e44",
+                  "sha256:bfa40a52834b69fd93450cc8648e8f3a6a14ded0168732b87cb3150de5b1810d"
                 ],
                 "unavailable_reasons": [],
                 "with_minus_without": {
                   "direction": "positive",
-                  "display": "0.4281",
-                  "value": "0.4281"
+                  "display": "0.2175",
+                  "value": "0.2175"
                 }
               },
               {
@@ -3031,19 +2935,19 @@
                 "case_id": "10",
                 "observation_ids": {
                   "with_skill": [
-                    "sha256:f68fafe9888e4ef3b82ea690531ac154d105cb3ca0ffe148288ca7b35625ce36"
+                    "sha256:3a816f3bbeff60b29f1cb6997e90c56dd3099b53157301dd9afe12672cd5fe6d"
                   ],
                   "without_skill": [
-                    "sha256:48689e16462884725baf60e6235e3b6436e742d78533f2cd9c9cae5a31e63a54"
+                    "sha256:7fd1b6f602e0c7f5360e18b424ce52f2a85525d18145e9e275add5a319a56341"
                   ]
                 },
                 "reference_ids": [
-                  "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-                  "sha256:90263396b2eff9f8198f357b1f87e581e54ca22e3b177f1df334230724bc49cb",
-                  "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-                  "sha256:aff87f59a0bcfbe605eda1b1d87d677647708825624b69609398eab81b286ceb",
-                  "sha256:c9e99a6830884027b9a4343c6c29414751ff8ac2411b48dc8c326d7bca41486b",
-                  "sha256:f0a8f19007f80b43283abb574569714f5ad5e8d81ec4a8f649d0b9bc42ecf79c"
+                  "sha256:0afdf03f80292a00da548c87dcdae3ae6d70c225ce2e91907f1f2aa220d5611f",
+                  "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+                  "sha256:73dfaf4edea32fd2ea6e2fe9821e1efc0adcfc2a4862e559feae6ff9adfa2e94",
+                  "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+                  "sha256:df8b8fe90f691f5bb9e6b5b137d0ac6a07e32fc01559a85ff4e7a8dca02eb403",
+                  "sha256:f5c2bce5da8daae5b3984caa5ebf8cd2369c173d2782e095e871530db10b9624"
                 ],
                 "unavailable_reasons": [],
                 "with_minus_without": {
@@ -3056,8 +2960,8 @@
                 "arm_means": {
                   "with_skill": {
                     "direction": "positive",
-                    "display": "0.8946",
-                    "value": "0.8946"
+                    "display": "0.9175",
+                    "value": "0.9175"
                   },
                   "without_skill": {
                     "direction": "positive",
@@ -3068,25 +2972,25 @@
                 "case_id": "2",
                 "observation_ids": {
                   "with_skill": [
-                    "sha256:ff4116997e8b8d481213bbfdb1ab76f4937e09905fee1635561823bd8b1596db"
+                    "sha256:a731da9de0f961f90cc5b11bd3aef13e07062cd96af79ba33a63e2200e067c53"
                   ],
                   "without_skill": [
-                    "sha256:9cbc06a5c546d57ceb2bae7f19dcbcc48ad5ed62a4aba3aad8e35cf4f382f013"
+                    "sha256:e5d1c6bff07f0f1f276253e8b18d03fdb46de8b285d4aaf87369b72def37d9f1"
                   ]
                 },
                 "reference_ids": [
-                  "sha256:17caffbeaf6ff58ab09386376e42e0dc6eba10e30a5ab0628fdb0e1ab42f1b24",
-                  "sha256:564cac30454a7a8db174bd5b5c83f1a0d26ee06830422144bf3847e4038c2b36",
-                  "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-                  "sha256:72e27679b0842aec5b83dde1fc508b2a5ee66e0c4e7533a56eb735cbddb516d7",
-                  "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-                  "sha256:befee963e7e28a85d74a656d39b4f1cf9b1674eb5489c247b3fd9984a529d633"
+                  "sha256:3c6d10c62e2113564a580f85bd221672418a043afab052d21d8f42c90a7b3192",
+                  "sha256:3eba1cd1dbf47817d9544a2ba6a7d5708bda20aeb44b430785854d130de6b12a",
+                  "sha256:5a3d816b6901579087cbfbd1261f4b255cdb92e03e382294692145e35b490a14",
+                  "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+                  "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+                  "sha256:fb54ff5841d3b0a0f0da29e657516cf5f0c60bd2e47f5b6eaa19718009561c9d"
                 ],
                 "unavailable_reasons": [],
                 "with_minus_without": {
                   "direction": "negative",
-                  "display": "-0.0387",
-                  "value": "-0.0387"
+                  "display": "-0.0158",
+                  "value": "-0.0158"
                 }
               },
               {
@@ -3105,19 +3009,19 @@
                 "case_id": "3",
                 "observation_ids": {
                   "with_skill": [
-                    "sha256:e3537128733bcaa0c1edd055f90eea78b5d0f3d1a3aa3d43eee3c9572f847933"
+                    "sha256:2ee473a3651327ffdb39a04de2a4a8dcf182d56e3e0031181854122f8b04fd5d"
                   ],
                   "without_skill": [
-                    "sha256:2b83ed81929eda8431bb7e768e7d114c2c813511ce1c85892febd940671fd138"
+                    "sha256:3e2d75d281878c9d237c75f3d2e2f689e83619f26c4837fd21ad7475abcc8dae"
                   ]
                 },
                 "reference_ids": [
-                  "sha256:04cffbb8c047f79cf821d7e6e89b050e44e4fcc881ec6b69956d9ea83a24e11b",
-                  "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-                  "sha256:915d2d247aabca5c93eb081d959dd1bfc90b086436758c4f4346005e051d0498",
-                  "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-                  "sha256:cb57e729667bd5212a47e34497b504c6af7bbf2b417b24b4fee7330c1bd2a2f3",
-                  "sha256:ce829f69d39e1aff7b810258b664f57075d5f89387c4aee83d587629de14e892"
+                  "sha256:339bb007639bef0529dbfd2694885e72b651d5e8f0c1ac3c6ae3683721fdaf53",
+                  "sha256:39fe5dcc2f53eb1c26e68d2e6c0ea016f799ef5d67a4b3b4b6fa277bbd0f0d7f",
+                  "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+                  "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+                  "sha256:a9430a2b0510c00640f374dd1451cc8f7aef59f647d6e40a1aa46e4549356680",
+                  "sha256:c780522287e2979475be7e87c3efc854a4c4b0aa0fd684b222eb010e1178a746"
                 ],
                 "unavailable_reasons": [],
                 "with_minus_without": {
@@ -3135,143 +3039,143 @@
                   },
                   "without_skill": {
                     "direction": "positive",
-                    "display": "0.6667",
-                    "value": "0.6667"
+                    "display": "0.6250",
+                    "value": "0.625"
                   }
                 },
                 "case_id": "4",
                 "observation_ids": {
                   "with_skill": [
-                    "sha256:56fd395d3b7aa0bb0be0afc6d0ea21af4bba8e6dff03c71f5d0bc6cc11bbf842"
+                    "sha256:438eadff97051777bd3349b062e6d6cb1a940feaf50262bd5af8ef0905ee4e3f"
                   ],
                   "without_skill": [
-                    "sha256:6c774c38b2d7435ffe64597fddb178725a13eb0b2fc6ddd58c4a2e27923ea419"
+                    "sha256:3a73642b5c338ba5806a86ba117f163051cfaa526d9f503f1bde6c9141acdacc"
                   ]
                 },
                 "reference_ids": [
-                  "sha256:027544e6ebea057cf2572d922e3f86a084302fccdcbebbea5d8a7c7ed5b247a5",
-                  "sha256:161157ebb840ee87135b754d503d74f4e90cfc0199218c7bfc49bf8adbe645a6",
-                  "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-                  "sha256:6fb89dbc3c2b24061398754f708830bb1e1f17a96cae28253fced34584c9fa97",
-                  "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-                  "sha256:a85b0af1dd1a72e1d887f7b6712d325d2c1cbe9dbb1d68898b84122c9e31ddc6"
+                  "sha256:132f5dd7d15d5794a24de51d895acda3c19a3488d7e4451e336a5ed1e56346a1",
+                  "sha256:1945592cc3238b7a84a456cc375b4caae86b0be790859fc29fe73cb4b7194563",
+                  "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+                  "sha256:72368d855fd74edd31e4232678fdf3be14d6e869b8da4a86419f9760f2366ea7",
+                  "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+                  "sha256:abc3c5c4055fb9d18185b4f8ae24ac490c2c73002822ac18453ee2acea3a04c9"
                 ],
                 "unavailable_reasons": [],
                 "with_minus_without": {
                   "direction": "positive",
-                  "display": "0.2708",
-                  "value": "0.2708"
+                  "display": "0.3125",
+                  "value": "0.3125"
                 }
               },
               {
                 "arm_means": {
                   "with_skill": {
                     "direction": "positive",
-                    "display": "0.7975",
-                    "value": "0.7975"
+                    "display": "0.8175",
+                    "value": "0.8175"
                   },
                   "without_skill": {
                     "direction": "positive",
-                    "display": "0.7000",
-                    "value": "0.7"
+                    "display": "0.6667",
+                    "value": "0.6667"
                   }
                 },
                 "case_id": "5",
                 "observation_ids": {
                   "with_skill": [
-                    "sha256:3a5a3ccd3dea199f8d0fe03323905870a8c0b5360eb0446506d656b1875768e9"
+                    "sha256:d3aa67e66e9d21beff0b61fd49a00ac46fad58c60fda802e250e99c9dab68cf2"
                   ],
                   "without_skill": [
-                    "sha256:a716a0cb5c8b668dd24286ccd27fa39e67bc31a9bc2cfb3b5018945e6c28ea2e"
+                    "sha256:28acb7d2d9820fb86a2eb38b74f9128fe0a5569589d91b88a3d710ac9d407aab"
                   ]
                 },
                 "reference_ids": [
-                  "sha256:37270f32f706aa684850de8ab2b09389686c7c2f138c08bc862698c581c3e9a4",
-                  "sha256:48507290176169e50b1b858d8a4819ef1d54f9d6fc2234e0337acc8477a201f8",
-                  "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-                  "sha256:9398de2d8b3b9746b6dc71329c2da289a0836cc0c9f851cff5a9ecf9479d7adb",
-                  "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-                  "sha256:c1c790e4104ffc7dd48696781e50bff763e7b5822a2979acc085d33e1d5a1111"
+                  "sha256:0f981a56242bcf8670867dabd8966eb87a942e2135d594374a7d4b694a7054af",
+                  "sha256:20e1386c391f083ab1174686f4d84db6572af9d9aea5ff64ed50c6fe97c7f2d5",
+                  "sha256:56fb3d1eb0cf0e8597e824ea358b41bb0bf9d0466c593175a0d7ce1263982486",
+                  "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+                  "sha256:61c6ffc3d5d6d9d55f98abe79b9a123bfa9028f31419dd826a1509735d43213e",
+                  "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790"
                 ],
                 "unavailable_reasons": [],
                 "with_minus_without": {
                   "direction": "positive",
-                  "display": "0.0975",
-                  "value": "0.0975"
+                  "display": "0.1508",
+                  "value": "0.1508"
                 }
               },
               {
                 "arm_means": {
                   "with_skill": {
                     "direction": "positive",
-                    "display": "0.9319",
-                    "value": "0.9319"
+                    "display": "0.9325",
+                    "value": "0.9325"
                   },
                   "without_skill": {
                     "direction": "positive",
-                    "display": "0.8889",
-                    "value": "0.8889"
+                    "display": "0.9445",
+                    "value": "0.9445"
                   }
                 },
                 "case_id": "6",
                 "observation_ids": {
                   "with_skill": [
-                    "sha256:21d59ab1f94677e000615e3889d67ca6c53822b81cedd8923380e6d3d8d56b1c"
+                    "sha256:0f67c05f93ad800deca274c1c8d13d62cce4ea20345d326a0656f7873369b7fc"
                   ],
                   "without_skill": [
-                    "sha256:04f997f45e585bab2dd38dd552ee5dfe556a184c3434ac46ffee5795a0a8519e"
+                    "sha256:9f1f7ebcc3ab944d45497a57feb167697da057ded8cef55309babe67120d536e"
                   ]
                 },
                 "reference_ids": [
-                  "sha256:0238e9e0d16bf76c8ef06cfb10ad745f1daa00db6f24aee6f41666c2a98c77e3",
-                  "sha256:2a2e52a17b9acf2f0bb0680fe21e22ced30dc3e3d09bd83ee89d0a910be2de96",
-                  "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-                  "sha256:8f9587872bffe6cbca3e13d7a3e3a988bd964cf422cb8275fb3fbd0a7e5d60e2",
-                  "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-                  "sha256:b3909866e1b97c2b4fa7727b08772279145f365b1dff0ded8f1fe38ce2511a7f"
+                  "sha256:437c7ba771c1490351d71035cb4b9152ca4d0fbe557eb3d466047bc542e3d46b",
+                  "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+                  "sha256:6a04ba597e0a99277217d5ff0e94566274612dc67968391a58a13af34e247262",
+                  "sha256:8524866974dbfcf9e84f2faa4d8796cf230b26aa0120b7b280a7b0cb7b3d2cad",
+                  "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+                  "sha256:babb3129a8b0ad686a6d242405a26cda15f994d06bfc79c8d839e6617ed31641"
                 ],
                 "unavailable_reasons": [],
                 "with_minus_without": {
-                  "direction": "positive",
-                  "display": "0.0430",
-                  "value": "0.0430"
+                  "direction": "negative",
+                  "display": "-0.0120",
+                  "value": "-0.0120"
                 }
               },
               {
                 "arm_means": {
                   "with_skill": {
                     "direction": "positive",
-                    "display": "0.7375",
-                    "value": "0.7375"
+                    "display": "0.8975",
+                    "value": "0.8975"
                   },
                   "without_skill": {
                     "direction": "positive",
-                    "display": "0.7667",
-                    "value": "0.7667"
+                    "display": "0.6667",
+                    "value": "0.6667"
                   }
                 },
                 "case_id": "7",
                 "observation_ids": {
                   "with_skill": [
-                    "sha256:b749bf1ad943e483b7ab5e62c1ad2e5a68b9db403c6b074b5ace158b2694b619"
+                    "sha256:5eebaf46fe13fa75029e4ed407bab2a9ddce180e4d8d9e8d2fe58cbf971ba409"
                   ],
                   "without_skill": [
-                    "sha256:827b59eb28d25e46e1c35bce5b07bcf8b6a507838a27736b00e1d234f3ab51dd"
+                    "sha256:38df0083647d8ff640c34825ec82e9d54d0984dff10f75b1d8ae0b9d953e037c"
                   ]
                 },
                 "reference_ids": [
-                  "sha256:12e23a194c12a8e53c870ffe02563da5221f3ac34bff1bc3ccbe606e28c0008c",
-                  "sha256:26bb313e6717b62c2269ed531998b8e6bae51f56ee7df159a6cdc479eb1f5a4e",
-                  "sha256:566379768334dc2b12f1fea70ce649a6c54ac3873ed6c29b992050c8bb60ab37",
-                  "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-                  "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-                  "sha256:da9688267f6f9d9c8fdc5303b71d7358347bea081f2eb5e39d9a3f29e2054449"
+                  "sha256:0d618067ae9f292ade72f6c117d11d2a17a3dbd5b2f96c5cc663a27f896f64c9",
+                  "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+                  "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+                  "sha256:b1b5a4c51538b0b0154016acd5156d4037531b6e72b697e9c65e890bf75d79f5",
+                  "sha256:c6f06be2a23f6a4c87448f2a37bbb2cc0c3b5da194bc511dea31b045eaef7d84",
+                  "sha256:d811968f07506a1799e625c473ed1d6d4fcbea46649a866e78b181ebb5a12503"
                 ],
                 "unavailable_reasons": [],
                 "with_minus_without": {
-                  "direction": "negative",
-                  "display": "-0.0292",
-                  "value": "-0.0292"
+                  "direction": "positive",
+                  "display": "0.2308",
+                  "value": "0.2308"
                 }
               },
               {
@@ -3283,32 +3187,32 @@
                   },
                   "without_skill": {
                     "direction": "positive",
-                    "display": "1.0000",
-                    "value": "1.0"
+                    "display": "0.6667",
+                    "value": "0.6667"
                   }
                 },
                 "case_id": "8",
                 "observation_ids": {
                   "with_skill": [
-                    "sha256:6ea71a91b58d447faa3af5fe86d17cbcb15907289b5413c0312fa53452de56b4"
+                    "sha256:f9c85caf4f6ad3110f338bd8098b8cf25ee0876538c4a005d83bd2be5b577367"
                   ],
                   "without_skill": [
-                    "sha256:bb23ea152df7e28996a31fb3362a6f617e60992987c79c73dfca797681d4dd96"
+                    "sha256:9558af069f94e5467c7740c50d7a181c3139cc1a09ec320af1b55aeb251c8b21"
                   ]
                 },
                 "reference_ids": [
-                  "sha256:00b1c8fa79a27c344775e5267c8aececf7fb650a687b7a79fd50fe29b22fcac9",
-                  "sha256:2196862eb8707fd86bafec57905f0dfea75e2fdffb70406b939f155fc5268bec",
-                  "sha256:5e40f169ad0d65120adf4732180c2384830e07398b9291f89ae9a03ade5a91ad",
-                  "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-                  "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-                  "sha256:af4bc3af5606bed4587e9bf68bd21a6895083f2cc36184a9d81b48f57988a944"
+                  "sha256:11f23000a28b7e5a009b9735588b788bdcb3c1aaec2cce8b0719c27dc42814d3",
+                  "sha256:46e6cb04aef8098bba89810afdf6e9f246a4c87981f680797003da475b025296",
+                  "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+                  "sha256:7ae890fc615e33503f8f3e745b066a86a76a5decae26f5f052d65563deedad25",
+                  "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+                  "sha256:e6a993dbfa8e205f98f0512fca68aa1d84652bb4aa6bb0d18e34ca1a11fa8e40"
                 ],
                 "unavailable_reasons": [],
                 "with_minus_without": {
-                  "direction": "negative",
-                  "display": "-0.2500",
-                  "value": "-0.25"
+                  "direction": "positive",
+                  "display": "0.0833",
+                  "value": "0.0833"
                 }
               },
               {
@@ -3327,19 +3231,19 @@
                 "case_id": "9",
                 "observation_ids": {
                   "with_skill": [
-                    "sha256:6c1e943b8791c6f0c26c5fc048cbe287b1f5d6f8c4f7ee51aaf8d5e0b7b5b911"
+                    "sha256:10eaa32a49e59e6f2518f033c3c5ebbf25b1afda814beb8bb58d003987d85cf1"
                   ],
                   "without_skill": [
-                    "sha256:698f0fe7df24b9b41df91459829c768b7ba4cce44f313f382994595482b6112a"
+                    "sha256:2f5ecdd2472d3eef0ff733018b358be961e8695b7c36e52ec8fa7a541ab4b079"
                   ]
                 },
                 "reference_ids": [
-                  "sha256:29fcc331e5495c1b55ad1d0c521debb8840d2b6018565c23ef95f0d580dfe119",
-                  "sha256:3f9953d54fabeb3621e5773ce72c002ec49485d757331535b25a29dd63fc0478",
-                  "sha256:551d6e338fa8283e344d5d7813f935108cc976a246a5f18f5f5f14bd8f96a2fa",
-                  "sha256:62791c5efbaf6e56758b83d3f0ee213d91645307ea79c1b93abdd009e242e7da",
-                  "sha256:a10ed540cc04907647394d97e684903dfa4a7d4ef2d0c0dd708b535ae925b7d0",
-                  "sha256:e212dc7b3804135af88e27c56ee89495733bb75cf67a1a0f1a3bea711696c08d"
+                  "sha256:59f8f2ff142dac44b345f4c4be9c116488cd43727bbace3c46ae4021d561f754",
+                  "sha256:607310312f2b13ecc2ccffc2303435c45600cef608cd74838f582e03fec10f29",
+                  "sha256:8a545c03aa5a23c6b7a6fc53506eeba6faca045c1b904a0346dd7238f8757790",
+                  "sha256:946070166475079d13d96a5b3920861f813b48bc5220e8c5456f6c3b113faf84",
+                  "sha256:a45881e4f9b16994074f7b57d817c2374e175843a8c884e255255137feebff61",
+                  "sha256:bcc7a15e1f34a59dbe16367d6e1ba6f4979e1db2b07d67ab32ea5e5ad361130b"
                 ],
                 "unavailable_reasons": [],
                 "with_minus_without": {
@@ -3373,17 +3277,17 @@
             {
               "name": "Skill Lift",
               "unit": "score",
-              "value": 0.1111
+              "value": 0.1764
             },
             {
               "name": "Effectiveness",
               "unit": "score",
-              "value": 0.6075
+              "value": 0.7475
             },
             {
               "name": "Correctness",
               "unit": "score",
-              "value": 0.94
+              "value": 0.96
             },
             {
               "name": "Discoverability",
@@ -3445,15 +3349,15 @@
             "provenance": "runtime_recorded",
             "published_id": "7e83e20600237200"
           },
-          "record_id": "sha256:8bc5973d491b845f5715ee57bf7af83b7ac51c45f46cdc46796e223a4179da3f",
-          "run_id": "20261206_013332_2835_0d6cdc9de828",
+          "record_id": "sha256:1df7b2103c409acf8035f6565f54ea8dcec6dcba904b7c4a204bf6811efa0080",
+          "run_id": "20261206_090104_2850_4f28b48d369f",
           "source": {
             "content_digest": "sha256:506e78b501906831944d7c6559091c898de9476d42347c56381c950d0099d07d",
             "content_provenance": "reconstructed_from_declared_revision",
             "lineage": null,
             "owner": "local",
             "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "83a817a226de48da17863574fed162e2b5540b02",
+            "revision": "3d6c55e21aaa8d4c69b16c03a9c9d8a28bb124aa",
             "skill_id": "podman",
             "source_path": ".apm/skills/podman"
           }
@@ -3499,30 +3403,6 @@
             "owner": "local",
             "repository": "thetechgy/agent-engineering-baseline",
             "revision": "b3bd98d3317520be047d8d4ad284bb84ebe6e957",
-            "skill_id": "podman",
-            "source_path": ".apm/skills/podman"
-          },
-          "suite": {
-            "authored_digest": "sha256:e0925d17293a6d20f322a95693dcfa849e5a8763827a63430ade48369a15d17f",
-            "case_count": 10,
-            "owner": "local",
-            "path": ".apm/skills/podman/evals/evals.json",
-            "status": "configured"
-          }
-        },
-        {
-          "behavioral_status": "configured",
-          "id": "sha256:adeae33888c3bf4359a37159dbaee0ec0a3ac046153d615314977a3b5539fd64",
-          "inventory_record_ids": [
-            "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692"
-          ],
-          "source": {
-            "content_digest": "sha256:506e78b501906831944d7c6559091c898de9476d42347c56381c950d0099d07d",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "83a817a226de48da17863574fed162e2b5540b02",
             "skill_id": "podman",
             "source_path": ".apm/skills/podman"
           },
@@ -4026,24 +3906,6 @@
       "comparison_status": "insufficient_run_evidence",
       "comparisons": [],
       "configurations": [
-        {
-          "behavioral_status": "not_configured",
-          "id": "sha256:8503f28620d02100b538f79cc1b3c08d668690e462dc57d5a91d5b4221efb6f7",
-          "inventory_record_ids": [
-            "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692"
-          ],
-          "source": {
-            "content_digest": "sha256:18dab091e9e3b9817af70ce3d968d84939e96ebc8917f8f400ac6a7416905d66",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "83a817a226de48da17863574fed162e2b5540b02",
-            "skill_id": "powershell-module-engineering",
-            "source_path": ".apm/skills/powershell-module-engineering"
-          },
-          "suite": null
-        },
         {
           "behavioral_status": "not_configured",
           "id": "sha256:8da8d6f09cedad146d6deb7315806d5756374b6a34093e124f8925c1cd56e941",
@@ -6138,30 +6000,6 @@
             "owner": "local",
             "repository": "thetechgy/agent-engineering-baseline",
             "revision": "3d6c55e21aaa8d4c69b16c03a9c9d8a28bb124aa",
-            "skill_id": "powershell-pester-6",
-            "source_path": ".apm/skills/powershell-pester-6"
-          },
-          "suite": {
-            "authored_digest": "sha256:d88ca30e62a2eadd33424215b01bd4181ea7988e6cdfb4a209b2028397e456b0",
-            "case_count": 5,
-            "owner": "overlay",
-            "path": ".github/evals/powershell-pester-6/evals/evals.json",
-            "status": "configured"
-          }
-        },
-        {
-          "behavioral_status": "configured",
-          "id": "sha256:d1236fcc7b5d08635908487ffd3b81c43b467732ccf27b4d6543d3260791f823",
-          "inventory_record_ids": [
-            "sha256:c6eeffacac22db32eadb1410b3eac78056cfcae691add125dc6c8b66fae40692"
-          ],
-          "source": {
-            "content_digest": "sha256:d3641c5190c1b86d8e853adc8f3c68fe6376b5fdaf5c1d90c610a745102ff03e",
-            "content_provenance": "configured",
-            "lineage": null,
-            "owner": "local",
-            "repository": "thetechgy/agent-engineering-baseline",
-            "revision": "83a817a226de48da17863574fed162e2b5540b02",
             "skill_id": "powershell-pester-6",
             "source_path": ".apm/skills/powershell-pester-6"
           },
