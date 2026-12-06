@@ -41,13 +41,11 @@ unless the user explicitly asks for it. In particular, do not introduce CNI,
 `slirp4netns`, cgroup v1, iptables-era Podman networking, or generated systemd
 units from `podman generate systemd` into a current design.
 
-At the beginning of implementation or troubleshooting, determine the target
-Podman version and effective host mode when available:
-
-```bash
-podman version
-podman info
-```
+For implementation or troubleshooting, identify the target host and service
+identity. Use `podman version` and `podman info` there as needed, including
+through an authorized remote connection. If the Podman executable is missing
+in the current context, skip further Podman commands there. Continue with the
+available project files and report which target checks remain.
 
 If no target host exists yet, use the latest stable upstream Podman behavior and
 make version-sensitive assumptions explicit.
