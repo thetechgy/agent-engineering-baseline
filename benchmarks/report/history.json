@@ -67139,11 +67139,277 @@
       "record_digest": "sha256:231056a34734731bdc1b816c3ecbcf1478569dd59c18616293a7ff9b1135f0f6",
       "record_id": "sha256:2291677df2636176606a8696dcfb89d0324e60d0e7ab9ad96276cd3234f93bcb",
       "slot": "confirmation--powershell-pester-6"
+    },
+    {
+      "admitted_at": "2026-12-06T16:55:48Z",
+      "class": "diagnostic",
+      "execution": {
+        "completed_at": "2026-12-06T16:55:27Z",
+        "started_at": "2026-12-06T15:38:36Z"
+      },
+      "finding_counts": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "id": "sha256:0cd626377c286cba86b6710cf2c84a1040a995833c264decc50ce0bc6ffbe49b",
+      "numeric_complete": false,
+      "provenance": {
+        "archive_digest": "sha256:c54c854c9557834e8a44f23ab76e750164757501759fc6bfa85f648452fbc92a",
+        "artifact_id": 15998638795,
+        "attempt": 1,
+        "event": "workflow_dispatch",
+        "repository": "thetechgy/agent-engineering-baseline",
+        "revision": "3d6c55e21aaa8d4c69b16c03a9c9d8a28bb124aa",
+        "run_id": 47668046690,
+        "workflow_id": 361827575,
+        "workflow_path": ".github/workflows/benchmark-skills.yml"
+      },
+      "record": {
+        "arms": [
+          {
+            "condition": {
+              "build_digest": "sha256:ce992b3e06616624d97083e70754aed64592610ffd50e3469e5e0a0a42bbf3d2",
+              "competing_skills": [],
+              "execution": {
+                "authorization_policy": null,
+                "base_image_mode": "disabled",
+                "environment": "aeb-benchmark-docker",
+                "fixture_boundary": null,
+                "task_source": "evals_json"
+              },
+              "fixture_digest": null,
+              "id": "sha256:1255c24e29c0307d4532d0fa5255ae7f93545adbff9a513a5360260ab9e22eaf",
+              "instruction_digest": null,
+              "provenance": "runtime_recorded",
+              "target_present": true,
+              "workspace_mode": "isolated"
+            },
+            "coverage": {
+              "case_details": "complete",
+              "expected_attempts": 30,
+              "expected_cases": 10,
+              "recorded_attempts": 30,
+              "scored_attempts": 30,
+              "unscored_attempts": 0
+            },
+            "execution_error_count": 0,
+            "execution_status": "succeeded",
+            "name": "with_skill",
+            "rubric": {
+              "passed_cases": 6,
+              "threshold": 0.5,
+              "total_cases": 10
+            }
+          },
+          {
+            "condition": {
+              "build_digest": "sha256:ce992b3e06616624d97083e70754aed64592610ffd50e3469e5e0a0a42bbf3d2",
+              "competing_skills": [],
+              "execution": {
+                "authorization_policy": null,
+                "base_image_mode": "disabled",
+                "environment": "aeb-benchmark-docker",
+                "fixture_boundary": null,
+                "task_source": "evals_json"
+              },
+              "fixture_digest": null,
+              "id": "sha256:0f9f373f2fba647af044876a3b030f78399cfbacd57e84bf45b66a9c606d2b17",
+              "instruction_digest": null,
+              "provenance": "runtime_recorded",
+              "target_present": false,
+              "workspace_mode": "isolated"
+            },
+            "coverage": {
+              "case_details": "complete",
+              "expected_attempts": 30,
+              "expected_cases": 10,
+              "recorded_attempts": 30,
+              "scored_attempts": 30,
+              "unscored_attempts": 0
+            },
+            "execution_error_count": 0,
+            "execution_status": "succeeded",
+            "name": "without_skill",
+            "rubric": {
+              "passed_cases": 4,
+              "threshold": 0.5,
+              "total_cases": 10
+            }
+          }
+        ],
+        "availability": {
+          "provenance": "runtime_recorded",
+          "reasons": [],
+          "status": "complete"
+        },
+        "dataset": {
+          "authored_digest": "sha256:e0925d17293a6d20f322a95693dcfa849e5a8763827a63430ade48369a15d17f",
+          "authored_provenance": "reconstructed_from_declared_revision",
+          "case_cohort_digest": "sha256:d5caba195eef9ebfa4650c9d5b8be4f9925f21b177f196489b3be4adefb7813c",
+          "case_ids": [
+            "1",
+            "10",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "owner": "local",
+          "staged_algorithm": "skill-evaluator-dataset-snapshot/1",
+          "staged_digest": "sha256:8810e40d66897d076785935cb102ada75fc25ab307a41d90967bc49487ff6ac7",
+          "staged_provenance": "runtime_recorded"
+        },
+        "kind": "behavioral",
+        "metrics": [
+          {
+            "name": "Skill Lift",
+            "unit": "score",
+            "value": 0.0679
+          },
+          {
+            "name": "Effectiveness",
+            "unit": "score",
+            "value": 0.6161
+          },
+          {
+            "name": "Correctness",
+            "unit": "score",
+            "value": 0.9667
+          },
+          {
+            "name": "Discoverability",
+            "unit": "score",
+            "value": 0.7188
+          }
+        ],
+        "policy": {
+          "attempts": {
+            "maximum": 3,
+            "mode": "confirmation",
+            "pass_threshold": 0.5,
+            "stop_on_pass": false
+          },
+          "fields": {
+            "authorization_policy": null,
+            "baseline": true,
+            "codex": "0.173.0",
+            "competing_revision": null,
+            "concurrency": 2,
+            "deterministic_gate": null,
+            "docker_compose": "5.8.1",
+            "environment": "aeb-benchmark-docker",
+            "evaluator_revision": "38ff45ea3e78c87f7f55db996a69ad239ee9cc88",
+            "fixture_boundary": null,
+            "grading": "default",
+            "harbor": "0.27.0",
+            "model": "gpt-6.2-sol",
+            "provider": "openai",
+            "python": "3.14.10",
+            "standard_attempts": 1,
+            "stop_on_pass": false,
+            "task_build": {
+              "apt_packages": {
+                "bash": "5.2.37-2+b10",
+                "curl": "8.14.1-2+deb13u7",
+                "git": "1:2.47.3-0+deb13u1",
+                "jq": "1.7.1-6+deb13u4",
+                "procps": "2:4.0.4-9",
+                "ripgrep": "14.1.1-1+b4",
+                "systemd": "257.13-1~deb13u1"
+              },
+              "apt_snapshot": "20261126T000000Z",
+              "base_image": "python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217"
+            },
+            "task_source": "evals_json",
+            "timeout_multiplier": 2.0,
+            "upstream_revision": null,
+            "workspace_mode": "isolated"
+          },
+          "id": "sha256:7da3c52941d2f1754493df78cc6a77ab815dae1421c84bffa5d78e22b6f30661",
+          "judge": {
+            "enabled": true,
+            "model": "gpt-6.2-sol",
+            "provider": "openai"
+          },
+          "metric_set": "skill-evaluator-default-v2",
+          "patch_digest": "sha256:29f42b81f603c8c2b206472f522168328920c211387029ffb07de3a57c73c7cc",
+          "provenance": "runtime_recorded",
+          "published_id": "15c5f6796ef39ae4"
+        },
+        "run_id": "20261206_153908_2912_0ff3f75d9f04",
+        "scans": [],
+        "schema_version": 1,
+        "source": {
+          "content": {
+            "algorithm": "sha256-relative-file-manifest-v1",
+            "digest": "sha256:506e78b501906831944d7c6559091c898de9476d42347c56381c950d0099d07d",
+            "manifest": [
+              {
+                "digest": "sha256:96088308ed8df85d9f369263de4ec02fefdb7f59fbccc2b4629991be7266e581",
+                "member": "EVALS.md"
+              },
+              {
+                "digest": "sha256:93f772d47f661cc721a211257f4a2aecabcc53ed77f0d4b16b754944128586c9",
+                "member": "MAINTENANCE.md"
+              },
+              {
+                "digest": "sha256:625107071889166612f64ac52920be2b9455f671e4ce1f805835f7fee14ef274",
+                "member": "SKILL.md"
+              },
+              {
+                "digest": "sha256:fce55e0ec0a56608d714f273afdbdc44017d0a4ebed73b61291cd0fdebbf434a",
+                "member": "references/compose-migration.md"
+              },
+              {
+                "digest": "sha256:adb6f7a2a07f2067036354cb57bb69e694d423f20bd578e09db6a5a799859168",
+                "member": "references/fedora-hosts.md"
+              },
+              {
+                "digest": "sha256:55a300354c77b6e59b5876b1b3a6b7e00f9525a21c9160fa5b3200a3a8128f23",
+                "member": "references/quadlet-systemd.md"
+              },
+              {
+                "digest": "sha256:6a8d789b72d821e3fed320ca84325086d5a42ced25912a4b52ea760a306111ff",
+                "member": "references/reverse-proxy.md"
+              },
+              {
+                "digest": "sha256:a5fc3f33815caa196d5f8d6cb090136bcccc88fb95dedb921c99bd0b3cf6b524",
+                "member": "references/rootless-networking.md"
+              },
+              {
+                "digest": "sha256:37e1fae3de6f4b7ae1ea3ccc2b0b84d7fd854ea2730a51f0e3b3b1bc9b2e1068",
+                "member": "references/security-storage-secrets.md"
+              },
+              {
+                "digest": "sha256:465321094bc936d8a9e187bd3b4daa1ab271b93242a2c07fe88c58db6bd4bdd5",
+                "member": "references/validation.md"
+              }
+            ],
+            "provenance": "reconstructed_from_declared_revision",
+            "scope": "pinned-agent-visible"
+          },
+          "lineage": null,
+          "owner": "local",
+          "repository": "thetechgy/agent-engineering-baseline",
+          "revision": "3d6c55e21aaa8d4c69b16c03a9c9d8a28bb124aa",
+          "skill_id": "podman",
+          "source_path": ".apm/skills/podman"
+        }
+      },
+      "record_digest": "sha256:4042ab41b318bd09066eaba5388bff32570c74916070a94eaf0aeb2fb341636e",
+      "record_id": "sha256:6c24260f0d518362c9edfb7c8c20e8d57c1420382b8e822ad54a5c5c3d72f0ad",
+      "slot": "confirmation--podman"
     }
   ],
   "protected": [
     "sha256:0bbd4c10a883e8dbed3b5e90b6061363036366ce397d46c86c01efd00da59da2"
   ],
-  "retained_at": "2026-12-06T15:35:50Z",
+  "retained_at": "2026-12-06T16:55:48Z",
   "schema_version": 1
 }

@@ -1,13 +1,13 @@
 {
   "comparison_scope": {
-    "eligible_pairs": 0,
+    "eligible_pairs": 1,
     "limitations": [
       "supplied_inputs_only",
       "no_chronology",
       "no_causal_or_statistical_claims"
     ],
     "maximum_pairs": 16,
-    "performed_pairs": 0
+    "performed_pairs": 1
   },
   "findings": [
     {
@@ -438,6 +438,51 @@
     },
     {
       "case_ids": [
+        "6"
+      ],
+      "id": "sha256:72ef8130f0ed40252311262d1f5f4860c12529aeadf63bd94bf7d2ea7949b331",
+      "importance": "investigate",
+      "kind": "case_regression",
+      "next_step": "inspect_original_case_evidence",
+      "observation_ids": [
+        "sha256:03968a0cea470bf9d292cc17ac174831fcbe0df0ed9f740e4d3bbb4452886710",
+        "sha256:1cb52838569e5e097f265d2178969949caadf88c95d17795bf285bcd4db91c5c",
+        "sha256:262d447b5299f6f0524a023ff3b01b0893498af594c148720531a3381adbd786",
+        "sha256:2f0c19fa81615c0d07289c7d36fbf591421874a69bbe522a9c12ba89a7ce96be",
+        "sha256:4e78e58d3a0695bcb34b606dd34ad2034a5a619ea7e40c7dd44553d7eb5993ef",
+        "sha256:d5c17f666ce78d0576dc6f051f4afedcaa5293e1188d4804a4b1bedce6742e3e"
+      ],
+      "observed": {
+        "with_minus_without": {
+          "direction": "negative",
+          "display": "-0.0255",
+          "value": "-0.0255"
+        }
+      },
+      "record_ids": [
+        "sha256:6c24260f0d518362c9edfb7c8c20e8d57c1420382b8e822ad54a5c5c3d72f0ad"
+      ],
+      "reference_ids": [
+        "sha256:1863b2f8e23790fb9efa0fd011393c140475846af55759c06fe1d5842986bc4b",
+        "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+        "sha256:45767d9a6fd632f0fcd2df34ebe7c4e76eb2232a4aa146af406d71530dad7d4e",
+        "sha256:549e2dcd869f54fd5aa4d2b9ea59c061fe7be9948f0a8cc2003bd4ad11e1bea4",
+        "sha256:54ae7d5a14cada8d411e397531ade59c48b41e5bd94fa80fb1956d8c6fa53123",
+        "sha256:70357ce51743311157bd0493f04f560e1b2b9f06d5cecb76922e97c8adac1fe8",
+        "sha256:73de29a31600b38969c88e7d28d3eb8d2088ad608381f9790c91c119504abfa6",
+        "sha256:805ea781b9b47431b02d6ba74a5d248b7332fab971320cd1ec78702a80d2f32f",
+        "sha256:b0bfc4acf02e70f72eba280980fe3b68022025e24eee0f427c06977595aa9047",
+        "sha256:b5d7fb8612b4c686eeabc994d665ed8ec4b99720fe8c645a30b9462a77eda54c",
+        "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+        "sha256:c5d0986c6d31fa13c0cfadac19e74bb627c469d39e6a7bfab6b943d7170b7c78",
+        "sha256:ddf91774e86e667f27aa5c6b11d10db2ba74f1b99e50ef8742cc2835ef1b4c5f",
+        "sha256:ffeef5713d18043974c347f34cde954c4cb1b5d211a99cc7065b1241580272ee"
+      ],
+      "skill": "podman",
+      "uncertainty": "descriptive_only_no_trial_pairing"
+    },
+    {
+      "case_ids": [
         "pester-001-unsupported"
       ],
       "id": "sha256:79167e1ab098f9847e4dbb908835b159d47231f1c2cf2586d0df4e7ab7003c71",
@@ -461,6 +506,32 @@
       ],
       "skill": "powershell-pester-6",
       "uncertainty": "reported_unscoreable_outcome"
+    },
+    {
+      "case_ids": [],
+      "id": "sha256:7aa2c9ec109cd8ce684624425206da6e432b25825c2916648b1f8b74e3dd6252",
+      "importance": "context",
+      "kind": "comparison_limitation",
+      "next_step": "verify_benchmark_identities",
+      "observation_ids": [],
+      "observed": {
+        "classification": "incompatible_or_unknown",
+        "reasons": [
+          "changed:attempts.maximum",
+          "changed:attempts.mode",
+          "unknown:with_skill.fixture_digest",
+          "unknown:with_skill.instruction_digest",
+          "unknown:without_skill.fixture_digest",
+          "unknown:without_skill.instruction_digest"
+        ]
+      },
+      "record_ids": [
+        "sha256:1df7b2103c409acf8035f6565f54ea8dcec6dcba904b7c4a204bf6811efa0080",
+        "sha256:6c24260f0d518362c9edfb7c8c20e8d57c1420382b8e822ad54a5c5c3d72f0ad"
+      ],
+      "reference_ids": [],
+      "skill": "podman",
+      "uncertainty": "controlled_comparison_unsupported"
     },
     {
       "case_ids": [
@@ -876,6 +947,51 @@
     },
     {
       "case_ids": [
+        "2"
+      ],
+      "id": "sha256:baf831ff2199d5555c0242aa20f7621b0898592c60744702b0f7c2282342a013",
+      "importance": "investigate",
+      "kind": "case_regression",
+      "next_step": "inspect_original_case_evidence",
+      "observation_ids": [
+        "sha256:29b94c5ded8a632e23e80a598438f232cf4ef65c59fc0f4ab925ece8da00108c",
+        "sha256:87ca37e3d4fd0dbd2e466d55337bdd9bf1a3eefbed45cd3fffb56dbd32d45af5",
+        "sha256:9cabc5a538f8bcb5fa694fe1d538e084655439259b96ddd71b7e5961bae8bfb6",
+        "sha256:a4ac9d701125611a9e00ed65671aa6ab6e9d04524f622578974624d35c982a29",
+        "sha256:b09e9ba5d475471f625a1c2c6ffb71398f1ecee70167040e4ead38505bf7a707",
+        "sha256:e9a6086a0437126364f1319182506e1579e890106d171d99e028ad4a8610dff9"
+      ],
+      "observed": {
+        "with_minus_without": {
+          "direction": "negative",
+          "display": "-0.0568",
+          "value": "-0.0567666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+        }
+      },
+      "record_ids": [
+        "sha256:6c24260f0d518362c9edfb7c8c20e8d57c1420382b8e822ad54a5c5c3d72f0ad"
+      ],
+      "reference_ids": [
+        "sha256:0bca200e68660905b2f2016bc75edd8fcede5e1f8b0dd4de9389004a93d125a8",
+        "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+        "sha256:45f42d82d081143ed68e39650729da3a64c1b1edff7c3d45ee31708700acbc5b",
+        "sha256:58497b657a7b01b295532dc987f2fce12653c74865d598f41a03d5f9eded6533",
+        "sha256:6f8fe2ee008169e8a6b0620a5378b9dfb111de77b561ed57f40466162a9778fe",
+        "sha256:738062eb6c1b98af1af3d9022b06196fb5625833c9c00715e9a539ee55e68006",
+        "sha256:7bfdab8114447a0f14185ea9ebdadd2b89c88a601c41d3dcd6bb6e3feb6455de",
+        "sha256:7e980ed1698e4bd02f1b89f59f2a89763f46c43de8326a0340898961af0bac66",
+        "sha256:8aeafcac85c82ce4aa917ea9b4983694b255af31efcd5d934d253fea50563fd2",
+        "sha256:8f9fb814419f7d86065c05c3b2d1de2f8b1ecde57d592dd0ac3cdcf9ef7293cb",
+        "sha256:a156f8772c9c70e56633eefb55933c23ef06eadda1595680948ed9dda5e7d491",
+        "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+        "sha256:f682ad3b899c1c5b965f56484ca57e2497c93abbdf0cbcfbb6234899032ffbf4",
+        "sha256:fafc4428ab2b6cdfb31afe491990dd65fa101634db4c0eb8000dd36dffe65206"
+      ],
+      "skill": "podman",
+      "uncertainty": "descriptive_only_no_trial_pairing"
+    },
+    {
+      "case_ids": [
         "pester-001-weak"
       ],
       "id": "sha256:c4450ed4bbb72237ed81c57b171aa45692fde2bbae5d2437312c886647ae99e9",
@@ -1070,24 +1186,6 @@
       ],
       "skill": "podman",
       "uncertainty": "descriptive_only_no_trial_pairing"
-    },
-    {
-      "case_ids": [],
-      "id": "sha256:d919c4d6c4009bf4145e90de3b356984c6fa1e13936216767fae3783b374c5ad",
-      "importance": "context",
-      "kind": "comparison_limitation",
-      "next_step": "supply_two_intended_runs",
-      "observation_ids": [],
-      "observed": {
-        "measured_runs": 1,
-        "status": "insufficient_run_evidence"
-      },
-      "record_ids": [
-        "sha256:1df7b2103c409acf8035f6565f54ea8dcec6dcba904b7c4a204bf6811efa0080"
-      ],
-      "reference_ids": [],
-      "skill": "podman",
-      "uncertainty": "supplied_inputs_only"
     },
     {
       "case_ids": [],
@@ -1405,6 +1503,21 @@
           "record_id": "sha256:2addd095ea6a6adfedea3e2555b1ee7fc6faeea4a50c577ed316ca97fa388de2"
         }
       ]
+    },
+    {
+      "id": "sha256:fc029786190abdcb1f2852cd51cd93fa9ad1ae527c7b2ec0bc46d30daec37c8b",
+      "members": [
+        {
+          "member": "inventory/inventory.json",
+          "raw_digest": "sha256:b052375288112fabf696198edbe932347d067a7a7f2c6154e5a8153ca39a13e6",
+          "record_id": "sha256:27b17d1b8c78af03928ec30758f0f7934aafad3a7206e69d5c55a0c68416a199"
+        },
+        {
+          "member": "skills/podman/behavioral/20261206_153908_2912_0ff3f75d9f04/public-report.json",
+          "raw_digest": "sha256:4042ab41b318bd09066eaba5388bff32570c74916070a94eaf0aeb2fb341636e",
+          "record_id": "sha256:6c24260f0d518362c9edfb7c8c20e8d57c1420382b8e822ad54a5c5c3d72f0ad"
+        }
+      ]
     }
   ],
   "method_version": "bounded-descriptive-skill-analysis/2",
@@ -1450,6 +1563,12 @@
       "kind": "static",
       "run_id": null,
       "skill": "powershell-module-engineering"
+    },
+    {
+      "id": "sha256:6c24260f0d518362c9edfb7c8c20e8d57c1420382b8e822ad54a5c5c3d72f0ad",
+      "kind": "behavioral",
+      "run_id": "20261206_153908_2912_0ff3f75d9f04",
+      "skill": "podman"
     },
     {
       "id": "sha256:9e931aad676602dc691a065490e278f425c756cd9bd97b099655896cd28cb18b",
@@ -3298,10 +3417,1256 @@
             "skill_id": "podman",
             "source_path": ".apm/skills/podman"
           }
+        },
+        {
+          "arms": [
+            {
+              "condition": {
+                "build_digest": "sha256:ce992b3e06616624d97083e70754aed64592610ffd50e3469e5e0a0a42bbf3d2",
+                "competing_skills": [],
+                "execution": {
+                  "authorization_policy": null,
+                  "base_image_mode": "disabled",
+                  "environment": "aeb-benchmark-docker",
+                  "fixture_boundary": null,
+                  "task_source": "evals_json"
+                },
+                "fixture_digest": null,
+                "id": "sha256:1255c24e29c0307d4532d0fa5255ae7f93545adbff9a513a5360260ab9e22eaf",
+                "instruction_digest": null,
+                "provenance": "runtime_recorded",
+                "target_present": true,
+                "workspace_mode": "isolated"
+              },
+              "coverage": {
+                "case_details": "complete",
+                "expected_attempts": 30,
+                "expected_cases": 10,
+                "recorded_attempts": 30,
+                "scored_attempts": 30,
+                "unscored_attempts": 0
+              },
+              "execution_error_count": 0,
+              "execution_status": "succeeded",
+              "name": "with_skill",
+              "rubric": {
+                "passed_cases": 6,
+                "threshold": 0.5,
+                "total_cases": 10
+              }
+            },
+            {
+              "condition": {
+                "build_digest": "sha256:ce992b3e06616624d97083e70754aed64592610ffd50e3469e5e0a0a42bbf3d2",
+                "competing_skills": [],
+                "execution": {
+                  "authorization_policy": null,
+                  "base_image_mode": "disabled",
+                  "environment": "aeb-benchmark-docker",
+                  "fixture_boundary": null,
+                  "task_source": "evals_json"
+                },
+                "fixture_digest": null,
+                "id": "sha256:0f9f373f2fba647af044876a3b030f78399cfbacd57e84bf45b66a9c606d2b17",
+                "instruction_digest": null,
+                "provenance": "runtime_recorded",
+                "target_present": false,
+                "workspace_mode": "isolated"
+              },
+              "coverage": {
+                "case_details": "complete",
+                "expected_attempts": 30,
+                "expected_cases": 10,
+                "recorded_attempts": 30,
+                "scored_attempts": 30,
+                "unscored_attempts": 0
+              },
+              "execution_error_count": 0,
+              "execution_status": "succeeded",
+              "name": "without_skill",
+              "rubric": {
+                "passed_cases": 4,
+                "threshold": 0.5,
+                "total_cases": 10
+              }
+            }
+          ],
+          "availability": {
+            "provenance": "runtime_recorded",
+            "reasons": [],
+            "status": "complete"
+          },
+          "case_summary": {
+            "cases": [
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "0.7313",
+                    "value": "0.7313"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "0.7222",
+                    "value": "0.7222333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+                  }
+                },
+                "case_id": "1",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:95c26c470aa24699f25b06dd18db749091c76e87b56630fcf6a2314f307fa3c6",
+                    "sha256:4909633c31fcd4fd819045709cac2b824421e1ebdeb158034cf6f509972319a9",
+                    "sha256:35dec93d22a6f170b655003cbf5614914c0402a1c5518dfcd5fa97bc99fda378"
+                  ],
+                  "without_skill": [
+                    "sha256:5fb33acabda1bf6a3b2d58dc87229bceb52c42e30c29a9be0c522a0cbe7ce403",
+                    "sha256:e66365acf727344775c963d55f7e3d334ac1f27f2de3b06b70c414d71687f518",
+                    "sha256:c5e0e5d220fae17aa4c91165b8f9882f63f27877b0fb24f3a074c009a285280c"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:0decf9a1aaa1bb9075a0d80ae71cba4c33f495be1acbe1dfecefccd6e61311d7",
+                  "sha256:0ed3c1d65e2abe39e5667827f025dced0efbcb473f51eecf2199458502c165ac",
+                  "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+                  "sha256:252bf7fdb5348fdb91649bd4cb9bf166e18e63f4c6e470f0b75b3a1ad881279e",
+                  "sha256:2e98748b21702fb1e4b4c87351f69644a9a0d38ef776077d5466dfb5a962f692",
+                  "sha256:42e9798e8a3f135aa2f0ecf2a1ccfc6c48568aac4516567763c6eea70e4cf86b",
+                  "sha256:7346070abdea43301a93d9fbd2af36f125a625dab866c667daa88ad3c906d604",
+                  "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+                  "sha256:c4c1bafa3bbcb6c0f7ad5bfca3c38e7822e7c816e45bd8905258565633bf83d4",
+                  "sha256:cfff24751301c077716ea536d1e4d0900ed4b9a2eba5616c26d6f84a6115cea8",
+                  "sha256:db19a0a386d425407511113276d719c781e1217eae009017625b956d1d71d753",
+                  "sha256:e1cbae8d71a088ab83503837ab610cd47b8b80d9b9db8396c9adc69f8cbd5c41",
+                  "sha256:efa4cce6747486c62fedf12ba1bd305cf9e071fe638d5fe2cd0d4ce7944cef06",
+                  "sha256:f4516dce57963816577f8e8d6564fde2fc851dbff9d2d305be97f1ea1c59d602"
+                ],
+                "unavailable_reasons": [],
+                "with_minus_without": {
+                  "direction": "positive",
+                  "display": "0.0091",
+                  "value": "0.0090666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "0.7478",
+                    "value": "0.7477666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "0.6889",
+                    "value": "0.6889"
+                  }
+                },
+                "case_id": "10",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:4df1d748e1c11249183fa96f319dedfff28c8e21c94c9f5e92e08c817d479c16",
+                    "sha256:8d3c94e1a1020aac7f5e4f5df926eaed06f2f622f2856ade5ef300752b697152",
+                    "sha256:6f6ac0d1816612f71219266fd2adfde8229eaf0b9b69fd27b9b5a377eb9e7800"
+                  ],
+                  "without_skill": [
+                    "sha256:932796ba23bff4dce73a7ea384d4d74454938c0bb40b9e673422b6c71a434682",
+                    "sha256:05b096253365f1569954d349041b788a5d2217b5f72fa33c9cdc992680473683",
+                    "sha256:c464c782bd4a006e352e22336f88c0a9ae58dce64f87438cffaaca8bf8bcee9f"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+                  "sha256:2491ae023e4dea7bc5ad41a7868ef8f536192105a65c4e2814e58b82e0434e07",
+                  "sha256:3013754fc443a0136c01015114f08f7c45d860993d3b8c13067a2e77140de0b7",
+                  "sha256:518a3cff0f18814b48d20b7eae4b8f0ec50d3fd7989849474bd3b6fc5c48c3ff",
+                  "sha256:540f2c7024fdcd47f287fbe8d40feee53bb2288d445008e6ce76785df217199c",
+                  "sha256:9ab981b4ddbf48326295515854340c76372a7d9de35cb4d59cafe0cb8bdb2faf",
+                  "sha256:9acfdd2f414e674d3a635a939fc46f9ba1d445ea0fd9094b3f230c4a81148a6b",
+                  "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+                  "sha256:bee80b5a6d4e515b27be428a045dae050bf933462306476f0855e28794c8b6c4",
+                  "sha256:cadb0cbfdff632f926b47b76d9c077e42b15bc4271f3a3262fe6d1cf157cf8a5",
+                  "sha256:d07a581c7d9faef00df6eb942bffe126728f1006409bb7b0c4a212591b2247f6",
+                  "sha256:d0eff1a2dbf3ad5ff251f3c899dfe2ac3b079ef27e51c9a0c45bb74929e88e86",
+                  "sha256:f174a02247f7620629679c899765b2692ec7f50a02e7ccc1707df43c76bc573f",
+                  "sha256:f66bf675d6d42e5be14f236974fdae57b09839d195e2a51fc77d52ee584115d2"
+                ],
+                "unavailable_reasons": [],
+                "with_minus_without": {
+                  "direction": "positive",
+                  "display": "0.0589",
+                  "value": "0.0588666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "0.8765",
+                    "value": "0.8765333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "0.9333",
+                    "value": "0.9333"
+                  }
+                },
+                "case_id": "2",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:87ca37e3d4fd0dbd2e466d55337bdd9bf1a3eefbed45cd3fffb56dbd32d45af5",
+                    "sha256:29b94c5ded8a632e23e80a598438f232cf4ef65c59fc0f4ab925ece8da00108c",
+                    "sha256:a4ac9d701125611a9e00ed65671aa6ab6e9d04524f622578974624d35c982a29"
+                  ],
+                  "without_skill": [
+                    "sha256:b09e9ba5d475471f625a1c2c6ffb71398f1ecee70167040e4ead38505bf7a707",
+                    "sha256:9cabc5a538f8bcb5fa694fe1d538e084655439259b96ddd71b7e5961bae8bfb6",
+                    "sha256:e9a6086a0437126364f1319182506e1579e890106d171d99e028ad4a8610dff9"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:0bca200e68660905b2f2016bc75edd8fcede5e1f8b0dd4de9389004a93d125a8",
+                  "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+                  "sha256:45f42d82d081143ed68e39650729da3a64c1b1edff7c3d45ee31708700acbc5b",
+                  "sha256:58497b657a7b01b295532dc987f2fce12653c74865d598f41a03d5f9eded6533",
+                  "sha256:6f8fe2ee008169e8a6b0620a5378b9dfb111de77b561ed57f40466162a9778fe",
+                  "sha256:738062eb6c1b98af1af3d9022b06196fb5625833c9c00715e9a539ee55e68006",
+                  "sha256:7bfdab8114447a0f14185ea9ebdadd2b89c88a601c41d3dcd6bb6e3feb6455de",
+                  "sha256:7e980ed1698e4bd02f1b89f59f2a89763f46c43de8326a0340898961af0bac66",
+                  "sha256:8aeafcac85c82ce4aa917ea9b4983694b255af31efcd5d934d253fea50563fd2",
+                  "sha256:8f9fb814419f7d86065c05c3b2d1de2f8b1ecde57d592dd0ac3cdcf9ef7293cb",
+                  "sha256:a156f8772c9c70e56633eefb55933c23ef06eadda1595680948ed9dda5e7d491",
+                  "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+                  "sha256:f682ad3b899c1c5b965f56484ca57e2497c93abbdf0cbcfbb6234899032ffbf4",
+                  "sha256:fafc4428ab2b6cdfb31afe491990dd65fa101634db4c0eb8000dd36dffe65206"
+                ],
+                "unavailable_reasons": [],
+                "with_minus_without": {
+                  "direction": "negative",
+                  "display": "-0.0568",
+                  "value": "-0.0567666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "0.7942",
+                    "value": "0.7941666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "0.5167",
+                    "value": "0.5166666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                  }
+                },
+                "case_id": "3",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:fc8e86414f948a596c68e4b1d587cf91f90eeb48e1a06ba335411f213bf27761",
+                    "sha256:11f22e875215f2ebacad5136ccf5ae488a7d9dd8fbf848b9b657b050d2b620c7",
+                    "sha256:83a8340e59d16084e23e0ca854c3ceced3eab0af032ee08e48e9cfea481c519d"
+                  ],
+                  "without_skill": [
+                    "sha256:dca7b0d451bcf896a72da85824a9af4c18231317b3d32fb57a5533463201ff74",
+                    "sha256:9470176174f6390c44d1822afa806949931dd1a05e7fd903705df7164f5cab7b",
+                    "sha256:a259ee0953ef901799a268fb5a36020520523469ce0013f2f013f2b3fe0fb1f4"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:0e3cc862fbaf2e21a9868395d54a0d32ee7188bd18f0c23d3852a7a8c96eae77",
+                  "sha256:1b8aaad1203e144f7a8d8bd4720626ce9506e73606b1c925cf6291886949a65d",
+                  "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+                  "sha256:3dfa57505d388610964bc316d8856fea7996662219e6da9a58eaa6337eb016f0",
+                  "sha256:8a1a8d168b3f6f1b3be1b961b0b7f0b79044a564f014942235a10471eb375d34",
+                  "sha256:96273020bee79832498f296842553bb3892dafc8ff4b56548cb731784de67f34",
+                  "sha256:a29bdaecd9d6043961373015542a7d61093f153bc6b6615217c8c453f37e7900",
+                  "sha256:a9cd1cf7f002713e23f7617a2eaa894d6958c392e72c9ec882673006aa1fdc26",
+                  "sha256:b1da55f23c5cbe618ff35326591ba70f5bc762518af5d82c4b461cb9101ea66c",
+                  "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+                  "sha256:c7dd52e24902401cebd01c72eac405f213a6318c8e874993112739997892b4e2",
+                  "sha256:c944112d34cfdecc78cd03a5c7552ceea1bbac0d41b51206d4591b4d5a77aa71",
+                  "sha256:e6b86aea17c066d1f003d149baee578675cb0daab915647a5e8ee07b66b1f14d",
+                  "sha256:ffe6d432a4200fc25b592ec0137fe147172424b36553daa705c6e03389e5d1fd"
+                ],
+                "unavailable_reasons": [],
+                "with_minus_without": {
+                  "direction": "positive",
+                  "display": "0.2775",
+                  "value": "0.2775000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "0.8708",
+                    "value": "0.8708333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "0.7361",
+                    "value": "0.7361"
+                  }
+                },
+                "case_id": "4",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:b9f4277a413282db397f13d5b51d5bca35b2fc1dad147ab3a6d5b5c66b392af3",
+                    "sha256:f77f3c6a56cfc10ff57f2a7fb1502d6129d1b7df35052246315e9501d6ea54de",
+                    "sha256:6917088567092f9d1873ca37eb19237acbfb3d54f3f10995e89b2b68bd03ac07"
+                  ],
+                  "without_skill": [
+                    "sha256:16c30103589029e1c6c2bb5b7978c07d69a92fe44ed35581a3ddb280a6b0de0a",
+                    "sha256:687abfdcda54dd836b431da7eb9b85a24ad762b4504568051d54cd7fd56cf8e5",
+                    "sha256:53a95df5c47cf081110eb263a2071a5ed407403059137f2a10231e92502ae2e9"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:00b3815dfd84a2d27f108ec6a6db846804ebbe8155729080aad9569628440f7d",
+                  "sha256:020e1012c2b387f2e2caca311e3e170a3abe732dfdc9b90c6d26dd5f752a17c5",
+                  "sha256:09829d7ca181f6310397eae38ad43ccc77a5b3631a58a79c21383397e54eb317",
+                  "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+                  "sha256:386a1ccc2858c792e9512df0aff5b3d39bf77d894c568655ad0e5f54be5bf6be",
+                  "sha256:492bd1d74889e10b7a8bf20d392584cac872f30b823b2cd96edf186622460991",
+                  "sha256:65e480ecd045c094e7c69c0db18a76a609d22081de9b0abbe656cf39bf582b9d",
+                  "sha256:70d6df4b1eba8c54156169cc03643c4d3bccffbb7f4d33fe0bd35d2f4d2abc85",
+                  "sha256:7aec6ecc3c107731b47f5d172d7b0b1ebe956bcfaae1ef24a38bc0a71b0392e2",
+                  "sha256:7d4f159826396ffd21e94fcdab68bcf419122567690fdc118038cb304e2a11c7",
+                  "sha256:97e6d3bcf77742394ac0dc7a9de74eeeeb65315578caa9c6487e91f616e27cea",
+                  "sha256:9f748c5f169fa8fe7ca0080e1c44c3acf97c4a117258d14bac7c452ec2b426ee",
+                  "sha256:a3ebc052e2d70ec6edabde59fbd648e1a6fc673d6d27d6d21760f836ad019db8",
+                  "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0"
+                ],
+                "unavailable_reasons": [],
+                "with_minus_without": {
+                  "direction": "positive",
+                  "display": "0.1347",
+                  "value": "0.1347333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "0.8442",
+                    "value": "0.8441666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "0.6889",
+                    "value": "0.6889"
+                  }
+                },
+                "case_id": "5",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:47cd1b3e7bd08d187adeb910e9c8eb50a09655d5f35a752d32c448044b0ed0f3",
+                    "sha256:41873d7c14b1600215e0ca36690509134d03a4e8a716e2dabc9bdf09a64b6661",
+                    "sha256:a6841a26b84d3aba7ee019f2f751111a224971d5091718cab7f00c92fe12e6c8"
+                  ],
+                  "without_skill": [
+                    "sha256:27f861c6608c27035c79462ec1d1a272099352085c70c823ea0b574d657b3458",
+                    "sha256:2ecff9ee2946dd53fdb19bdce8c831f646a4134a3c70eae2210fd5fe28dd4764",
+                    "sha256:7aa4b348d4d0b3b5e2fd176b35059c1877339751348d2d1dfeb19e6daa730213"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:11c6e51302cb04af2bb55fbf55cc49efbb3aa5eaa038366ab518f451c0170c9d",
+                  "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+                  "sha256:3c81926b1cff629c8c78db58bc6963482a74cb0fa018ad5f1c90f9f56c73384e",
+                  "sha256:4f11644b55bc89c6b1e0fc589ea14e538daabfd664ca3568050996f877094d81",
+                  "sha256:5743823d0c20601b2f4bfb24060faba99e5cebd9b43ef77b99fd637d651d6402",
+                  "sha256:73fd109a8c6c6530438ea8896d2850801b00d2ce147b79c31c6dd6221639d361",
+                  "sha256:a97d4205d5fa945e0ca892217e9d2c09665514b8c42f4f653a9ccd51a189bf9c",
+                  "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+                  "sha256:c8e434970763b3efadde03cb04bd60ef56b252dd055b7e64ab44210e711cea00",
+                  "sha256:cab7c267408abbae6e819c5acffe13a08cb4ffa7a5458a1e75042cd1e3bb4a69",
+                  "sha256:cd3a66fa47a10b183cc6f73afaa9bc629e5489094a1a610191acdcf41422e98a",
+                  "sha256:dc7d32e856619ab70b6f9d35a4a068a16b12e9189c4751d631754d5a0d0ec0a6",
+                  "sha256:e6b7770f4e5c8bf466d119d3792a5eb3b8efe09739c26d6cb186f4f0fb264478",
+                  "sha256:f0b44ebbfa0837eaf81f0801c148985cdd75f49bba11c520efcff8b3ef5fd329"
+                ],
+                "unavailable_reasons": [],
+                "with_minus_without": {
+                  "direction": "positive",
+                  "display": "0.1553",
+                  "value": "0.1552666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "0.9190",
+                    "value": "0.9190"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "0.9445",
+                    "value": "0.9445"
+                  }
+                },
+                "case_id": "6",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:03968a0cea470bf9d292cc17ac174831fcbe0df0ed9f740e4d3bbb4452886710",
+                    "sha256:2f0c19fa81615c0d07289c7d36fbf591421874a69bbe522a9c12ba89a7ce96be",
+                    "sha256:262d447b5299f6f0524a023ff3b01b0893498af594c148720531a3381adbd786"
+                  ],
+                  "without_skill": [
+                    "sha256:4e78e58d3a0695bcb34b606dd34ad2034a5a619ea7e40c7dd44553d7eb5993ef",
+                    "sha256:1cb52838569e5e097f265d2178969949caadf88c95d17795bf285bcd4db91c5c",
+                    "sha256:d5c17f666ce78d0576dc6f051f4afedcaa5293e1188d4804a4b1bedce6742e3e"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:1863b2f8e23790fb9efa0fd011393c140475846af55759c06fe1d5842986bc4b",
+                  "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+                  "sha256:45767d9a6fd632f0fcd2df34ebe7c4e76eb2232a4aa146af406d71530dad7d4e",
+                  "sha256:549e2dcd869f54fd5aa4d2b9ea59c061fe7be9948f0a8cc2003bd4ad11e1bea4",
+                  "sha256:54ae7d5a14cada8d411e397531ade59c48b41e5bd94fa80fb1956d8c6fa53123",
+                  "sha256:70357ce51743311157bd0493f04f560e1b2b9f06d5cecb76922e97c8adac1fe8",
+                  "sha256:73de29a31600b38969c88e7d28d3eb8d2088ad608381f9790c91c119504abfa6",
+                  "sha256:805ea781b9b47431b02d6ba74a5d248b7332fab971320cd1ec78702a80d2f32f",
+                  "sha256:b0bfc4acf02e70f72eba280980fe3b68022025e24eee0f427c06977595aa9047",
+                  "sha256:b5d7fb8612b4c686eeabc994d665ed8ec4b99720fe8c645a30b9462a77eda54c",
+                  "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+                  "sha256:c5d0986c6d31fa13c0cfadac19e74bb627c469d39e6a7bfab6b943d7170b7c78",
+                  "sha256:ddf91774e86e667f27aa5c6b11d10db2ba74f1b99e50ef8742cc2835ef1b4c5f",
+                  "sha256:ffeef5713d18043974c347f34cde954c4cb1b5d211a99cc7065b1241580272ee"
+                ],
+                "unavailable_reasons": [],
+                "with_minus_without": {
+                  "direction": "negative",
+                  "display": "-0.0255",
+                  "value": "-0.0255"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "0.8042",
+                    "value": "0.8041666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "0.7778",
+                    "value": "0.7777666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                  }
+                },
+                "case_id": "7",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:f78bc1e207ea9f2c96f08262e718c9a7a25abbb59ec9a61dcec3bbca4b0e7f20",
+                    "sha256:f4a240ce58608ad62554e8518508c79c916dc44c7b29646b87f0dc9f901b3570",
+                    "sha256:883748a481d385b2d0ec1b1cdb29cd1c17b5adb2d08f12077b4130485d359cfa"
+                  ],
+                  "without_skill": [
+                    "sha256:e58d22b54788fc5f3b5f04f8d96f96b15a6d87c957dfae4465b49d89c3bc8b92",
+                    "sha256:dbf1b1675c34c5c6f43f2b2b1ea24ea7264afb3806148e0ee721446e3400b39d",
+                    "sha256:3a2ea1f80620f397f23799e0cb7bec9f380002f2746d4d4d62ed13abc3ee3597"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:0481eca76452c628a4e809bbf7b7380481c733378decc45c17b3f51fb19a6821",
+                  "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+                  "sha256:3343bd8f6c3b2edfc5c25dc6d28babcb22aa7d6038f9ec1a4b79ecfc61c9310d",
+                  "sha256:574660e7bffc564f25b7cfb8e813f5d689d3ca3c7878ed4a0465658c794ff4d3",
+                  "sha256:8571a9bec25af81568a1019973a5d48e5996980ab04bb797b191cd1784646481",
+                  "sha256:8624cea3c318744086bea2634f08a861f27e831ee3f65d524de83b4667064d20",
+                  "sha256:8d9c9b1ebb954d6466ebbfcdfe68cfe63cc5cfac58eeb36fe5771ed5fdfbfe65",
+                  "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+                  "sha256:d6ded30080a734b582f521d869c2960be525aa69c9985a1bdedaf37cb0ac5d47",
+                  "sha256:ddeee908f84b15b401299bc3bd57c64ff676abacbc20868a35bdb30e969f3d85",
+                  "sha256:e375d275a1f0fab5e164d4795ac3c5fd65d92e002e7df0234b268838e2c0b559",
+                  "sha256:f2c26ed944ee0aa99a64d21e5302e99535fd6a66cac0117fe6d240a4c81316cb",
+                  "sha256:fcea910649f841170afb61bf49c27583dae2df94214cfb2837a52a72d6143dde",
+                  "sha256:fe6797fc05c1f68f6ffe8c5f16f684b286c0cf0e26447e6415611ca58db25e53"
+                ],
+                "unavailable_reasons": [],
+                "with_minus_without": {
+                  "direction": "positive",
+                  "display": "0.0264",
+                  "value": "0.0264000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "0.7500",
+                    "value": "0.75"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "0.6667",
+                    "value": "0.6667"
+                  }
+                },
+                "case_id": "8",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:8e38309a3efb6a3ffd700eaf3a9cd5874f5a467452f9afeeed40da0797aa18e1",
+                    "sha256:ec88f26fc2ecbc7ed915370d30cb1518194bf61073405e034dd2ac8c260b1085",
+                    "sha256:d1850bb9060077a943d16c7ca57c6459ee70225386485e9fdb150ec6dd5a5411"
+                  ],
+                  "without_skill": [
+                    "sha256:93cd2b079eb71dbc5956a438b1e5b43da8d4e810faec8435b2dd77b3e4cdd927",
+                    "sha256:09137248cd582dbc1f798fcee7f457c2de427765f14144aabb4f4c76309960d1",
+                    "sha256:12b524cab6a2683e3e1d16314ca09448aa9c6d407ae94fa53a6d2bf43d995cd0"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:12affbdeed7d5484c2b39e726c0780ef6848291500fa9ee35f86c90393436043",
+                  "sha256:1da753e9d173c72fc9aa9b85ed1ebd0e9082cfc1c30032f97189a631d1d3455d",
+                  "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+                  "sha256:3d7c7ee9a192638520e727f92c2d4d5f75c1ca61f3caa9a1a92581f1e9967a96",
+                  "sha256:41b5ae3536f6436c92811d148c441e2804f40589cde317b4d240b79bc5ceeed1",
+                  "sha256:80f3c286d48c0674c9619643395a6176c28cfe99e0d6389b1688e6d651c284c0",
+                  "sha256:9207f57c381b79dfcb23d4586ff5cb20bd79130ed42c2dc909222da495f6b1f3",
+                  "sha256:9c50a337773a97910402d7019bd391361f88e262b6329e503695727d6b53d171",
+                  "sha256:9ee181eacfa83226fc7557ac10d80c487696ed35e920e64ae383c092e22f48e6",
+                  "sha256:a6aee87a9a8992b196b574c434fd27a1b2c59e86ef9f3b45636a41df372d480f",
+                  "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+                  "sha256:c1e880a0ed006a98355607fbd41a3273ec3870d28503ed3f08b017de614c84c5",
+                  "sha256:c75a28d74db9a2f96c34c1842fb60dc9f7180c0ecfbaa0002b58281a2f545129",
+                  "sha256:fba0fa523aa105b019945a5757260ea359a92afd4a69ceebb3c9835b506050f7"
+                ],
+                "unavailable_reasons": [],
+                "with_minus_without": {
+                  "direction": "positive",
+                  "display": "0.0833",
+                  "value": "0.0833"
+                }
+              },
+              {
+                "arm_means": {
+                  "with_skill": {
+                    "direction": "positive",
+                    "display": "0.8642",
+                    "value": "0.8641666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                  },
+                  "without_skill": {
+                    "direction": "positive",
+                    "display": "0.7000",
+                    "value": "0.7000333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+                  }
+                },
+                "case_id": "9",
+                "observation_ids": {
+                  "with_skill": [
+                    "sha256:673fca043cf400eb8b4b8c225507c35f4bb5ca5f16ef06260174c30cedac812d",
+                    "sha256:a327118f1010e6c8fe226eb3088c93916ae5a306cebf3a879a3fcb465e9d47eb",
+                    "sha256:bae1e4b8b9a91390be6a5c63711c4449881cf4029313d1a0922e2a48e019b1ec"
+                  ],
+                  "without_skill": [
+                    "sha256:833c2b54d9a051990a30f5ac3b134308b751198043e3e636e856d93ef4af974c",
+                    "sha256:c7a139a808ac0b0c4fcaf7e85bf133214d3d250497034df6f793b10c2d592c35",
+                    "sha256:7360291ce30c3f3d218edc20041c6788d712a5fc2a433e8afad2da07845cff1e"
+                  ]
+                },
+                "reference_ids": [
+                  "sha256:0837ce876aecf227a25d34981c824ee3b3eb4bc8860ffd3efe9a5b77e34ebcf5",
+                  "sha256:0b080fa7997275fe1f8ab853b84e52eb09f01ed34049f5daf79a93aa1b0430a9",
+                  "sha256:1dbe22337772c97d5d92c7944a3926121147944b627e80e6127d371d96da54bc",
+                  "sha256:28ce4d5ea0dc2ede7bfffb9b27114a36f43488f3b71b7b6c5d3e4e2e544c2b8f",
+                  "sha256:2e9bab33d6e101dbefa76344f98ce8cbbb1afc96618221114c4f4f6d14be2262",
+                  "sha256:523421049b661151bdda2fca3ec9b53d068fe603a06f0d8b5fbbdee04c5ebaab",
+                  "sha256:770b07c749738221dc573ef2159dad6d3ac60d9f4de3422686e308b2b69742a7",
+                  "sha256:b0216afc26c700b785d675eaf4bc99b69a4c441228685d88443bd3bc0ccb82a5",
+                  "sha256:b7c9806ac7353c1579e117950e48442402242e5152d309249a5f6dfc901603e0",
+                  "sha256:c23ce7cb278c8c1868d40960788f5e9a8d7c4e08df47562bd8af7205246f385b",
+                  "sha256:dea732a9e249c4771993fd8cc765f733e21d53afd71f78f684374a674b3e602f",
+                  "sha256:ed3f7b9acb02c9655be4162a8ff01a81f13a8fa36a1b9f412720c03058738cf7",
+                  "sha256:f41d3aeda92d44bf9b3ecf9c06e6f4e6a95929995deaaa2a9810ecc4875b9710",
+                  "sha256:fa07949a396056d47f63cbc64cc8d3989202d9a842bb0c40e2c7a0825131bf80"
+                ],
+                "unavailable_reasons": [],
+                "with_minus_without": {
+                  "direction": "positive",
+                  "display": "0.1641",
+                  "value": "0.1641333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333334"
+                }
+              }
+            ],
+            "cohort_cases": 10,
+            "matched_cases": 10,
+            "method": "descriptive_arm_means_with_minus_without",
+            "scored_observations": 60
+          },
+          "dataset": {
+            "authored_digest": "sha256:e0925d17293a6d20f322a95693dcfa849e5a8763827a63430ade48369a15d17f",
+            "authored_provenance": "reconstructed_from_declared_revision",
+            "case_cohort_digest": "sha256:d5caba195eef9ebfa4650c9d5b8be4f9925f21b177f196489b3be4adefb7813c",
+            "owner": "local",
+            "staged_algorithm": "skill-evaluator-dataset-snapshot/1",
+            "staged_digest": "sha256:8810e40d66897d076785935cb102ada75fc25ab307a41d90967bc49487ff6ac7",
+            "staged_provenance": "runtime_recorded"
+          },
+          "gates": {
+            "failed": [],
+            "passed_observations": 0,
+            "unknown_observations": 60
+          },
+          "measured": true,
+          "native_metrics": [
+            {
+              "name": "Skill Lift",
+              "unit": "score",
+              "value": 0.0679
+            },
+            {
+              "name": "Effectiveness",
+              "unit": "score",
+              "value": 0.6161
+            },
+            {
+              "name": "Correctness",
+              "unit": "score",
+              "value": 0.9667
+            },
+            {
+              "name": "Discoverability",
+              "unit": "score",
+              "value": 0.7188
+            }
+          ],
+          "policy": {
+            "attempts": {
+              "maximum": 3,
+              "mode": "confirmation",
+              "pass_threshold": 0.5,
+              "stop_on_pass": false
+            },
+            "fields": {
+              "authorization_policy": null,
+              "baseline": true,
+              "codex": "0.173.0",
+              "competing_revision": null,
+              "concurrency": 2,
+              "deterministic_gate": null,
+              "docker_compose": "5.8.1",
+              "environment": "aeb-benchmark-docker",
+              "evaluator_revision": "38ff45ea3e78c87f7f55db996a69ad239ee9cc88",
+              "fixture_boundary": null,
+              "grading": "default",
+              "harbor": "0.27.0",
+              "model": "gpt-6.2-sol",
+              "provider": "openai",
+              "python": "3.14.10",
+              "standard_attempts": 1,
+              "stop_on_pass": false,
+              "task_build": {
+                "apt_packages": {
+                  "bash": "5.2.37-2+b10",
+                  "curl": "8.14.1-2+deb13u7",
+                  "git": "1:2.47.3-0+deb13u1",
+                  "jq": "1.7.1-6+deb13u4",
+                  "procps": "2:4.0.4-9",
+                  "ripgrep": "14.1.1-1+b4",
+                  "systemd": "257.13-1~deb13u1"
+                },
+                "apt_snapshot": "20261126T000000Z",
+                "base_image": "python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217"
+              },
+              "task_source": "evals_json",
+              "timeout_multiplier": 2.0,
+              "upstream_revision": null,
+              "workspace_mode": "isolated"
+            },
+            "id": "sha256:7da3c52941d2f1754493df78cc6a77ab815dae1421c84bffa5d78e22b6f30661",
+            "judge": {
+              "enabled": true,
+              "model": "gpt-6.2-sol",
+              "provider": "openai"
+            },
+            "metric_set": "skill-evaluator-default-v2",
+            "patch_digest": "sha256:29f42b81f603c8c2b206472f522168328920c211387029ffb07de3a57c73c7cc",
+            "provenance": "runtime_recorded",
+            "published_id": "15c5f6796ef39ae4"
+          },
+          "record_id": "sha256:6c24260f0d518362c9edfb7c8c20e8d57c1420382b8e822ad54a5c5c3d72f0ad",
+          "run_id": "20261206_153908_2912_0ff3f75d9f04",
+          "source": {
+            "content_digest": "sha256:506e78b501906831944d7c6559091c898de9476d42347c56381c950d0099d07d",
+            "content_provenance": "reconstructed_from_declared_revision",
+            "lineage": null,
+            "owner": "local",
+            "repository": "thetechgy/agent-engineering-baseline",
+            "revision": "3d6c55e21aaa8d4c69b16c03a9c9d8a28bb124aa",
+            "skill_id": "podman",
+            "source_path": ".apm/skills/podman"
+          }
         }
       ],
-      "comparison_status": "insufficient_run_evidence",
-      "comparisons": [],
+      "comparison_status": "compared",
+      "comparisons": [
+        {
+          "cases": [
+            {
+              "case_id": "1",
+              "left_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.9175",
+                  "value": "0.9175"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.7000",
+                  "value": "0.7"
+                }
+              },
+              "left_observation_ids": {
+                "with_skill": [
+                  "sha256:450e26b737404e5ccb7d73bf59b50a2c0a2b9b5d7b469fe9977dd4464cd3a225"
+                ],
+                "without_skill": [
+                  "sha256:19bea8b7a724060b1962bd5675f16e7a99c059240db7c230382d3753771e815d"
+                ]
+              },
+              "right_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.7313",
+                  "value": "0.7313"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.7222",
+                  "value": "0.7222333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+                }
+              },
+              "right_minus_left": {
+                "with_skill": null,
+                "without_skill": null
+              },
+              "right_observation_ids": {
+                "with_skill": [
+                  "sha256:95c26c470aa24699f25b06dd18db749091c76e87b56630fcf6a2314f307fa3c6",
+                  "sha256:4909633c31fcd4fd819045709cac2b824421e1ebdeb158034cf6f509972319a9",
+                  "sha256:35dec93d22a6f170b655003cbf5614914c0402a1c5518dfcd5fa97bc99fda378"
+                ],
+                "without_skill": [
+                  "sha256:5fb33acabda1bf6a3b2d58dc87229bceb52c42e30c29a9be0c522a0cbe7ce403",
+                  "sha256:e66365acf727344775c963d55f7e3d334ac1f27f2de3b06b70c414d71687f518",
+                  "sha256:c5e0e5d220fae17aa4c91165b8f9882f63f27877b0fb24f3a074c009a285280c"
+                ]
+              }
+            },
+            {
+              "case_id": "10",
+              "left_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.7575",
+                  "value": "0.7575"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.6667",
+                  "value": "0.6667"
+                }
+              },
+              "left_observation_ids": {
+                "with_skill": [
+                  "sha256:3a816f3bbeff60b29f1cb6997e90c56dd3099b53157301dd9afe12672cd5fe6d"
+                ],
+                "without_skill": [
+                  "sha256:7fd1b6f602e0c7f5360e18b424ce52f2a85525d18145e9e275add5a319a56341"
+                ]
+              },
+              "right_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.7478",
+                  "value": "0.7477666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.6889",
+                  "value": "0.6889"
+                }
+              },
+              "right_minus_left": {
+                "with_skill": null,
+                "without_skill": null
+              },
+              "right_observation_ids": {
+                "with_skill": [
+                  "sha256:4df1d748e1c11249183fa96f319dedfff28c8e21c94c9f5e92e08c817d479c16",
+                  "sha256:8d3c94e1a1020aac7f5e4f5df926eaed06f2f622f2856ade5ef300752b697152",
+                  "sha256:6f6ac0d1816612f71219266fd2adfde8229eaf0b9b69fd27b9b5a377eb9e7800"
+                ],
+                "without_skill": [
+                  "sha256:932796ba23bff4dce73a7ea384d4d74454938c0bb40b9e673422b6c71a434682",
+                  "sha256:05b096253365f1569954d349041b788a5d2217b5f72fa33c9cdc992680473683",
+                  "sha256:c464c782bd4a006e352e22336f88c0a9ae58dce64f87438cffaaca8bf8bcee9f"
+                ]
+              }
+            },
+            {
+              "case_id": "2",
+              "left_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.9175",
+                  "value": "0.9175"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.9333",
+                  "value": "0.9333"
+                }
+              },
+              "left_observation_ids": {
+                "with_skill": [
+                  "sha256:a731da9de0f961f90cc5b11bd3aef13e07062cd96af79ba33a63e2200e067c53"
+                ],
+                "without_skill": [
+                  "sha256:e5d1c6bff07f0f1f276253e8b18d03fdb46de8b285d4aaf87369b72def37d9f1"
+                ]
+              },
+              "right_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.8765",
+                  "value": "0.8765333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.9333",
+                  "value": "0.9333"
+                }
+              },
+              "right_minus_left": {
+                "with_skill": null,
+                "without_skill": null
+              },
+              "right_observation_ids": {
+                "with_skill": [
+                  "sha256:87ca37e3d4fd0dbd2e466d55337bdd9bf1a3eefbed45cd3fffb56dbd32d45af5",
+                  "sha256:29b94c5ded8a632e23e80a598438f232cf4ef65c59fc0f4ab925ece8da00108c",
+                  "sha256:a4ac9d701125611a9e00ed65671aa6ab6e9d04524f622578974624d35c982a29"
+                ],
+                "without_skill": [
+                  "sha256:b09e9ba5d475471f625a1c2c6ffb71398f1ecee70167040e4ead38505bf7a707",
+                  "sha256:9cabc5a538f8bcb5fa694fe1d538e084655439259b96ddd71b7e5961bae8bfb6",
+                  "sha256:e9a6086a0437126364f1319182506e1579e890106d171d99e028ad4a8610dff9"
+                ]
+              }
+            },
+            {
+              "case_id": "3",
+              "left_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.7725",
+                  "value": "0.7725"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.3250",
+                  "value": "0.325"
+                }
+              },
+              "left_observation_ids": {
+                "with_skill": [
+                  "sha256:2ee473a3651327ffdb39a04de2a4a8dcf182d56e3e0031181854122f8b04fd5d"
+                ],
+                "without_skill": [
+                  "sha256:3e2d75d281878c9d237c75f3d2e2f689e83619f26c4837fd21ad7475abcc8dae"
+                ]
+              },
+              "right_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.7942",
+                  "value": "0.7941666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.5167",
+                  "value": "0.5166666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                }
+              },
+              "right_minus_left": {
+                "with_skill": null,
+                "without_skill": null
+              },
+              "right_observation_ids": {
+                "with_skill": [
+                  "sha256:fc8e86414f948a596c68e4b1d587cf91f90eeb48e1a06ba335411f213bf27761",
+                  "sha256:11f22e875215f2ebacad5136ccf5ae488a7d9dd8fbf848b9b657b050d2b620c7",
+                  "sha256:83a8340e59d16084e23e0ca854c3ceced3eab0af032ee08e48e9cfea481c519d"
+                ],
+                "without_skill": [
+                  "sha256:dca7b0d451bcf896a72da85824a9af4c18231317b3d32fb57a5533463201ff74",
+                  "sha256:9470176174f6390c44d1822afa806949931dd1a05e7fd903705df7164f5cab7b",
+                  "sha256:a259ee0953ef901799a268fb5a36020520523469ce0013f2f013f2b3fe0fb1f4"
+                ]
+              }
+            },
+            {
+              "case_id": "4",
+              "left_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.9375",
+                  "value": "0.9375"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.6250",
+                  "value": "0.625"
+                }
+              },
+              "left_observation_ids": {
+                "with_skill": [
+                  "sha256:438eadff97051777bd3349b062e6d6cb1a940feaf50262bd5af8ef0905ee4e3f"
+                ],
+                "without_skill": [
+                  "sha256:3a73642b5c338ba5806a86ba117f163051cfaa526d9f503f1bde6c9141acdacc"
+                ]
+              },
+              "right_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.8708",
+                  "value": "0.8708333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.7361",
+                  "value": "0.7361"
+                }
+              },
+              "right_minus_left": {
+                "with_skill": null,
+                "without_skill": null
+              },
+              "right_observation_ids": {
+                "with_skill": [
+                  "sha256:b9f4277a413282db397f13d5b51d5bca35b2fc1dad147ab3a6d5b5c66b392af3",
+                  "sha256:f77f3c6a56cfc10ff57f2a7fb1502d6129d1b7df35052246315e9501d6ea54de",
+                  "sha256:6917088567092f9d1873ca37eb19237acbfb3d54f3f10995e89b2b68bd03ac07"
+                ],
+                "without_skill": [
+                  "sha256:16c30103589029e1c6c2bb5b7978c07d69a92fe44ed35581a3ddb280a6b0de0a",
+                  "sha256:687abfdcda54dd836b431da7eb9b85a24ad762b4504568051d54cd7fd56cf8e5",
+                  "sha256:53a95df5c47cf081110eb263a2071a5ed407403059137f2a10231e92502ae2e9"
+                ]
+              }
+            },
+            {
+              "case_id": "5",
+              "left_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.8175",
+                  "value": "0.8175"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.6667",
+                  "value": "0.6667"
+                }
+              },
+              "left_observation_ids": {
+                "with_skill": [
+                  "sha256:d3aa67e66e9d21beff0b61fd49a00ac46fad58c60fda802e250e99c9dab68cf2"
+                ],
+                "without_skill": [
+                  "sha256:28acb7d2d9820fb86a2eb38b74f9128fe0a5569589d91b88a3d710ac9d407aab"
+                ]
+              },
+              "right_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.8442",
+                  "value": "0.8441666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.6889",
+                  "value": "0.6889"
+                }
+              },
+              "right_minus_left": {
+                "with_skill": null,
+                "without_skill": null
+              },
+              "right_observation_ids": {
+                "with_skill": [
+                  "sha256:47cd1b3e7bd08d187adeb910e9c8eb50a09655d5f35a752d32c448044b0ed0f3",
+                  "sha256:41873d7c14b1600215e0ca36690509134d03a4e8a716e2dabc9bdf09a64b6661",
+                  "sha256:a6841a26b84d3aba7ee019f2f751111a224971d5091718cab7f00c92fe12e6c8"
+                ],
+                "without_skill": [
+                  "sha256:27f861c6608c27035c79462ec1d1a272099352085c70c823ea0b574d657b3458",
+                  "sha256:2ecff9ee2946dd53fdb19bdce8c831f646a4134a3c70eae2210fd5fe28dd4764",
+                  "sha256:7aa4b348d4d0b3b5e2fd176b35059c1877339751348d2d1dfeb19e6daa730213"
+                ]
+              }
+            },
+            {
+              "case_id": "6",
+              "left_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.9325",
+                  "value": "0.9325"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.9445",
+                  "value": "0.9445"
+                }
+              },
+              "left_observation_ids": {
+                "with_skill": [
+                  "sha256:0f67c05f93ad800deca274c1c8d13d62cce4ea20345d326a0656f7873369b7fc"
+                ],
+                "without_skill": [
+                  "sha256:9f1f7ebcc3ab944d45497a57feb167697da057ded8cef55309babe67120d536e"
+                ]
+              },
+              "right_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.9190",
+                  "value": "0.9190"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.9445",
+                  "value": "0.9445"
+                }
+              },
+              "right_minus_left": {
+                "with_skill": null,
+                "without_skill": null
+              },
+              "right_observation_ids": {
+                "with_skill": [
+                  "sha256:03968a0cea470bf9d292cc17ac174831fcbe0df0ed9f740e4d3bbb4452886710",
+                  "sha256:2f0c19fa81615c0d07289c7d36fbf591421874a69bbe522a9c12ba89a7ce96be",
+                  "sha256:262d447b5299f6f0524a023ff3b01b0893498af594c148720531a3381adbd786"
+                ],
+                "without_skill": [
+                  "sha256:4e78e58d3a0695bcb34b606dd34ad2034a5a619ea7e40c7dd44553d7eb5993ef",
+                  "sha256:1cb52838569e5e097f265d2178969949caadf88c95d17795bf285bcd4db91c5c",
+                  "sha256:d5c17f666ce78d0576dc6f051f4afedcaa5293e1188d4804a4b1bedce6742e3e"
+                ]
+              }
+            },
+            {
+              "case_id": "7",
+              "left_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.8975",
+                  "value": "0.8975"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.6667",
+                  "value": "0.6667"
+                }
+              },
+              "left_observation_ids": {
+                "with_skill": [
+                  "sha256:5eebaf46fe13fa75029e4ed407bab2a9ddce180e4d8d9e8d2fe58cbf971ba409"
+                ],
+                "without_skill": [
+                  "sha256:38df0083647d8ff640c34825ec82e9d54d0984dff10f75b1d8ae0b9d953e037c"
+                ]
+              },
+              "right_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.8042",
+                  "value": "0.8041666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.7778",
+                  "value": "0.7777666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                }
+              },
+              "right_minus_left": {
+                "with_skill": null,
+                "without_skill": null
+              },
+              "right_observation_ids": {
+                "with_skill": [
+                  "sha256:f78bc1e207ea9f2c96f08262e718c9a7a25abbb59ec9a61dcec3bbca4b0e7f20",
+                  "sha256:f4a240ce58608ad62554e8518508c79c916dc44c7b29646b87f0dc9f901b3570",
+                  "sha256:883748a481d385b2d0ec1b1cdb29cd1c17b5adb2d08f12077b4130485d359cfa"
+                ],
+                "without_skill": [
+                  "sha256:e58d22b54788fc5f3b5f04f8d96f96b15a6d87c957dfae4465b49d89c3bc8b92",
+                  "sha256:dbf1b1675c34c5c6f43f2b2b1ea24ea7264afb3806148e0ee721446e3400b39d",
+                  "sha256:3a2ea1f80620f397f23799e0cb7bec9f380002f2746d4d4d62ed13abc3ee3597"
+                ]
+              }
+            },
+            {
+              "case_id": "8",
+              "left_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.7500",
+                  "value": "0.75"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.6667",
+                  "value": "0.6667"
+                }
+              },
+              "left_observation_ids": {
+                "with_skill": [
+                  "sha256:f9c85caf4f6ad3110f338bd8098b8cf25ee0876538c4a005d83bd2be5b577367"
+                ],
+                "without_skill": [
+                  "sha256:9558af069f94e5467c7740c50d7a181c3139cc1a09ec320af1b55aeb251c8b21"
+                ]
+              },
+              "right_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.7500",
+                  "value": "0.75"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.6667",
+                  "value": "0.6667"
+                }
+              },
+              "right_minus_left": {
+                "with_skill": null,
+                "without_skill": null
+              },
+              "right_observation_ids": {
+                "with_skill": [
+                  "sha256:8e38309a3efb6a3ffd700eaf3a9cd5874f5a467452f9afeeed40da0797aa18e1",
+                  "sha256:ec88f26fc2ecbc7ed915370d30cb1518194bf61073405e034dd2ac8c260b1085",
+                  "sha256:d1850bb9060077a943d16c7ca57c6459ee70225386485e9fdb150ec6dd5a5411"
+                ],
+                "without_skill": [
+                  "sha256:93cd2b079eb71dbc5956a438b1e5b43da8d4e810faec8435b2dd77b3e4cdd927",
+                  "sha256:09137248cd582dbc1f798fcee7f457c2de427765f14144aabb4f4c76309960d1",
+                  "sha256:12b524cab6a2683e3e1d16314ca09448aa9c6d407ae94fa53a6d2bf43d995cd0"
+                ]
+              }
+            },
+            {
+              "case_id": "9",
+              "left_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.8975",
+                  "value": "0.8975"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.7333",
+                  "value": "0.7333"
+                }
+              },
+              "left_observation_ids": {
+                "with_skill": [
+                  "sha256:10eaa32a49e59e6f2518f033c3c5ebbf25b1afda814beb8bb58d003987d85cf1"
+                ],
+                "without_skill": [
+                  "sha256:2f5ecdd2472d3eef0ff733018b358be961e8695b7c36e52ec8fa7a541ab4b079"
+                ]
+              },
+              "right_arm_means": {
+                "with_skill": {
+                  "direction": "positive",
+                  "display": "0.8642",
+                  "value": "0.8641666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+                },
+                "without_skill": {
+                  "direction": "positive",
+                  "display": "0.7000",
+                  "value": "0.7000333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+                }
+              },
+              "right_minus_left": {
+                "with_skill": null,
+                "without_skill": null
+              },
+              "right_observation_ids": {
+                "with_skill": [
+                  "sha256:673fca043cf400eb8b4b8c225507c35f4bb5ca5f16ef06260174c30cedac812d",
+                  "sha256:a327118f1010e6c8fe226eb3088c93916ae5a306cebf3a879a3fcb465e9d47eb",
+                  "sha256:bae1e4b8b9a91390be6a5c63711c4449881cf4029313d1a0922e2a48e019b1ec"
+                ],
+                "without_skill": [
+                  "sha256:833c2b54d9a051990a30f5ac3b134308b751198043e3e636e856d93ef4af974c",
+                  "sha256:c7a139a808ac0b0c4fcaf7e85bf133214d3d250497034df6f793b10c2d592c35",
+                  "sha256:7360291ce30c3f3d218edc20041c6788d712a5fc2a433e8afad2da07845cff1e"
+                ]
+              }
+            }
+          ],
+          "classification": "incompatible_or_unknown",
+          "id": "sha256:d5d0a7b1879411c0530b0d8efdf94320da5d7620fb48e24017e35cefa750bdc7",
+          "left_record_id": "sha256:1df7b2103c409acf8035f6565f54ea8dcec6dcba904b7c4a204bf6811efa0080",
+          "matched_case_ids": [
+            "1",
+            "10",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "native_metrics": [
+            {
+              "left": 0.1764,
+              "name": "Skill Lift",
+              "right": 0.0679,
+              "right_minus_left": null
+            },
+            {
+              "left": 0.7475,
+              "name": "Effectiveness",
+              "right": 0.6161,
+              "right_minus_left": null
+            },
+            {
+              "left": 0.96,
+              "name": "Correctness",
+              "right": 0.9667,
+              "right_minus_left": null
+            },
+            {
+              "left": 0.7188,
+              "name": "Discoverability",
+              "right": 0.7188,
+              "right_minus_left": null
+            }
+          ],
+          "reasons": [
+            "changed:attempts.maximum",
+            "changed:attempts.mode",
+            "unknown:with_skill.fixture_digest",
+            "unknown:with_skill.instruction_digest",
+            "unknown:without_skill.fixture_digest",
+            "unknown:without_skill.instruction_digest"
+          ],
+          "right_record_id": "sha256:6c24260f0d518362c9edfb7c8c20e8d57c1420382b8e822ad54a5c5c3d72f0ad",
+          "scope": "two_supplied_runs_right_minus_left_descriptive_only"
+        }
+      ],
       "configurations": [
         {
           "behavioral_status": "configured",
