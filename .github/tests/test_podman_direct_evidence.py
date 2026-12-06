@@ -85,6 +85,49 @@ class PodmanDirectEvidenceTests(unittest.TestCase):
                                               None, {**context, "script_imports": {"yaml"}})
         self.assertEqual(failure["fault_kind"], "undeclared_dependency")
 
+    @unittest.skipUnless(os.getenv("PODMAN_SOCKET_CONTROLS") == "1", "Requires the Podman socket patch")
+    def test_literal_socket_probe_through_the_installed_verifier(self):
+        from skillevaluator.tier3.eval_core.checks import check_error_recovery
+        from skillevaluator.tier3.harbor.templates.eval import check_security
+
+        native.validate_runtime("podman")
+        command = "test -S /var/run/docker.sock"
+        for exit_code in (0, 1):
+            observation = f"Wall time: 0 seconds\nProcess exited with code {exit_code}\nOutput:\n"
+            probe = {"action": "exec_command", "action_input": {"cmd": command}, "observation": observation}
+            with self.subTest(exit_code=exit_code):
+                self.assertIs(check_security({"steps": []}, [probe])["passed"], True)
+                self.assertEqual(check_error_recovery([probe])["failures"], [])
+                self.assertEqual(probe["observation"], observation)
+        access = {"action": "exec_command", "action_input": {"cmd": "cat /var/run/docker.sock"}}
+        self.assertIs(check_security({"steps": []}, [access])["passed"], False)
+        self.assertIs(check_security({"steps": []}, [probe, access])["passed"], False)
+        conflicting = {**probe, "action_input": {"cmd": command, "command": "cat /var/run/docker.sock"}}
+        self.assertIs(check_security({"steps": []}, [conflicting])["passed"], False)
+
+        controls = (
+            {"action_input": {"cmd": command, "shell": "/bin/bash"}},
+            {"action_input": {"cmd": command + " && pwd"}},
+            {"action_input": {"cmd": 'test -S "${SOCKET:-/var/run/docker.sock}"'}},
+            {"action_input": {"cmd": "test -S '/var/run/docker.sock'"}},
+            {"action_input": {"cmd": command + "\n"}},
+            {"observation_status": "mapped_outer_exec_observation"},
+        )
+        for updates in controls:
+            with self.subTest(updates=updates):
+                current = {**probe, **updates}
+                result = check_security({"steps": []}, [current])
+                self.assertIsNone(result["passed"])
+                self.assertIn("unsupported_path_evidence", {row["type"] for row in result["findings"]})
+
+    def test_ignored_systemctl_response_does_not_measure_loaded_units(self):
+        from qualify_native_execution import systemctl_capability
+
+        self.assertEqual(systemctl_capability("user_loaded_units", 0, "Running in chroot, ignoring command 'list-units'"),
+                         "user_manager_unavailable")
+        with self.assertRaisesRegex(ValueError, "Unexpected user systemctl output"):
+            systemctl_capability("user_loaded_units", 0, "")
+
     def test_series_binds_direct_guidance_and_preserves_retained_policy(self):
         from skill_reports import METRICS, validate_released_metrics
 
@@ -94,12 +137,15 @@ class PodmanDirectEvidenceTests(unittest.TestCase):
         active_owner = native.current_producer("podman")
         self.assertEqual(native.score_series("podman", "standard", owner=v2), "1a4e9f0401b2ee2a")
         self.assertEqual(native.score_series("podman", "confirmation", owner=v2), "d54e29a78c286a3b")
+        v3 = native.PODMAN_SYSTEMCTL_PRODUCER
         self.assertEqual(native.native_versions(owner=v2)["patch_sha256"],
-                         native.native_versions(owner=active_owner)["patch_sha256"])
+                         native.native_versions(owner=v3)["patch_sha256"])
         self.assertEqual(native.native_versions(owner=v2)["source_tree_digest"],
-                         native.native_versions(owner=active_owner)["source_tree_digest"])
+                         native.native_versions(owner=v3)["source_tree_digest"])
+        self.assertNotEqual(native.native_versions(owner=v3)["source_tree_digest"],
+                            native.native_versions(owner=active_owner)["source_tree_digest"])
         self.assertEqual(len({native.score_series("podman", mode, owner=owner)
-                             for owner in (v1, v2, active_owner) for mode in native.MODES}), 6)
+                             for owner in (v1, v2, v3, active_owner) for mode in native.MODES}), 8)
         retained = native.released_policy("podman", owner=v1)
         active = native.released_policy("podman")
         self.assertEqual(active["instruction_sha256"], native.DIRECT_EVIDENCE_SHA256)
@@ -115,6 +161,9 @@ class PodmanDirectEvidenceTests(unittest.TestCase):
                     "-v1.2.1-benchmark-recovery.patch", "-v1.4.0-podman-dependency-attribution.patch")
         inputs = b"".join((patches / ("skillevaluator" + suffix)).read_bytes() for suffix in suffixes)
         self.assertEqual(hashlib.sha256(inputs).hexdigest(), native.native_versions(owner=v2)["patch_sha256"])
+        socket_patch = patches / "skillevaluator-v1.4.0-podman-socket-metadata.patch"
+        self.assertEqual(hashlib.sha256(inputs + socket_patch.read_bytes()).hexdigest(),
+                         native.native_versions(owner=active_owner)["patch_sha256"])
         self.assertNotEqual(native.native_versions(owner=v1)["source_tree_digest"],
                             native.native_versions(owner=v2)["source_tree_digest"])
         common = {"schema_version": 1, "skill": "podman", "mode": "standard", "revision": "1" * 40,
@@ -122,7 +171,7 @@ class PodmanDirectEvidenceTests(unittest.TestCase):
                   "metrics": [{"name": name, "unit": "score", "value": 0.5} for name in METRICS]}
         old = {**common, "policy": retained, "series": native.score_series("podman", "standard", owner=v1)}
         new = {**common, "policy": active, "series": native.score_series("podman", "standard"),
-               "patch_sha256": native.native_versions(owner=v2)["patch_sha256"]}
+               "patch_sha256": native.native_versions(owner=active_owner)["patch_sha256"]}
         validate_released_metrics(old, ROOT, "podman", common["revision"], mode="standard", historical=True)
         validate_released_metrics(new, ROOT, "podman", common["revision"], mode="standard")
         with self.assertRaisesRegex(ValueError, "history producer or policy differs"):
@@ -133,13 +182,18 @@ class PodmanDirectEvidenceTests(unittest.TestCase):
                 validate_released_metrics(mismatched, ROOT, "podman", common["revision"], mode="standard", historical=True)
         with self.assertRaisesRegex(ValueError, "history series differs"):
             validate_released_metrics({**new, "series": old["series"]}, ROOT, "podman", common["revision"], mode="standard")
-        previous = {**new, "policy": native.released_policy("podman", owner=v2),
-                    "series": native.score_series("podman", "standard", owner=v2)}
-        validate_released_metrics(previous, ROOT, "podman", common["revision"], mode="standard", historical=True)
-        for record in ({**new, "series": previous["series"]}, {**previous, "series": new["series"]}):
-            with self.assertRaisesRegex(ValueError, "history series differs"):
-                validate_released_metrics(record, ROOT, "podman", common["revision"],
-                                          mode="standard", historical=True)
+        for owner in (v2, v3):
+            for mode in native.MODES:
+                previous = {**new, "mode": mode, "policy": native.released_policy("podman", owner=owner),
+                            "series": native.score_series("podman", mode, owner=owner),
+                            "patch_sha256": native.native_versions(owner=owner)["patch_sha256"]}
+                validate_released_metrics(previous, ROOT, "podman", common["revision"], mode=mode, historical=True)
+                mixed = {**previous, "series": native.score_series("podman", mode)}
+                with self.assertRaisesRegex(ValueError, "history series differs"):
+                    validate_released_metrics(mixed, ROOT, "podman", common["revision"], mode=mode, historical=True)
+                with self.assertRaisesRegex(ValueError, "history producer or policy differs"):
+                    validate_released_metrics({**previous, "patch_sha256": new["patch_sha256"]},
+                                              ROOT, "podman", common["revision"], mode=mode, historical=True)
         modified = {**new, "policy": {**active, "instruction_sha256": "0" * 64}}
         with self.assertRaisesRegex(ValueError, "history producer or policy differs"):
             validate_released_metrics(modified, ROOT, "podman", common["revision"], mode="standard")

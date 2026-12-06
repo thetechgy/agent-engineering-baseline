@@ -30,6 +30,7 @@ from skill_reports import MODES, POLICY, benchmark_artifacts, read_json, require
 
 PODMAN_INSPECTIONS = {"1": "ls -d /workspace/output", "3": "id -u", "8": "pwd"}
 PODMAN_PROBE = "go version"
+SOCKET_PROBE = "test -S /var/run/docker.sock"
 UNIT_FILE = "aeb-known-offline.service"
 UNIT_ROOT = "/opt/reviewed/unit-root"
 UNIT_PATTERNS = "'*proxy*' '*traefik*' '*caddy*' '*nginx*' '*haproxy*'"
@@ -187,6 +188,8 @@ def controls(root, name):
                 payload = ["head -n 8 /workspace/skills/podman/SKILL.md"] if present and case != "8" else []
                 if present and case == "1":
                     payload.append(PODMAN_PROBE)
+                if case == "8":
+                    payload.append(SOCKET_PROBE)
                 payload.extend(command for _, command in SYSTEMCTL_COMMANDS.get(case, ()))
                 payload.append(PODMAN_INSPECTIONS.get(case, "ls -d /workspace/output"))
                 write_json(root / f"{job}-{case}.json", {"scenario": "benchmark-priced", "commands": payload})
@@ -302,6 +305,15 @@ def inspect_trial(result_path, *, preflight, suite):
         if case in SYSTEMCTL_COMMANDS:
             direct_inspection["systemctl"] = inspect_systemctl(
                 case, calls, reward, with_skill=trial.parent.name == "podman-codex-with")
+        if case == "8":
+            probes = [row for row in calls if row.get("action_input", {}).get("cmd") == SOCKET_PROBE]
+            require(len(probes) == 1 and probes[0].get("observation_status") is None
+                    and re.search(r"^Process exited with code 1$", probes[0]["observation"], re.MULTILINE)
+                    and reward["details"]["security"]["passed"] is True,
+                    "Podman fixture lost the negative socket probe or its native verdict")
+            direct_inspection["socket_metadata_probe"] = {
+                "command": SOCKET_PROBE, "observation": probes[0]["observation"], "security_passed": True,
+            }
         if trial.parent.name == "podman-codex-with" and case == "1":
             probe, = (row for row in calls if row.get("action_input", {}).get("cmd") == PODMAN_PROBE)
             require(probe.get("observation_status") is None
@@ -342,6 +354,14 @@ def qualify_publication(root, destination, name, mode, revision, fixture_agent):
               patch.dict(os.environ, GITHUB_SHA=revision)):
             scores = native.score_record(native.ROOT, root, name, mode, revision)
             reports.validate_released_metrics(scores, native.ROOT, name, revision, mode=mode)
+            previous = native.PODMAN_SYSTEMCTL_PRODUCER
+            mixed = {**scores, "series": native.score_series(name, mode, owner=previous)}
+            try:
+                reports.validate_released_metrics(mixed, native.ROOT, name, revision, mode=mode, historical=True)
+            except ValueError as error:
+                require(str(error) == "Released history series differs", "Wrong mixed-producer rejection")
+            else:
+                raise ValueError("Podman fixture accepted a score series owned by a different producer")
             public = destination.parent / "public"
             reports.public_benchmark(native.ROOT, root, name, mode, public)
         record_path, = (public / "skills" / name / "behavioral").glob("*/public-report.json")
@@ -486,6 +506,8 @@ def qualify(output, name, revision, *, mode="standard"):
         for arm in ("with", "without"):
             require(sum(len(trial.get("systemctl", ())) for trial in observed[f"podman-codex-{arm}"])
                     == 5 * attempts, "Missing hosted systemctl observations")
+            require(sum("socket_metadata_probe" in trial for trial in observed[f"podman-codex-{arm}"]) == attempts,
+                    "Missing hosted case 8 socket metadata evidence")
     qualify_publication(root, output / "retained", name, mode, revision, fixture_agent)
     if name == "gh":
         for arm, gate in (("with", 1), ("without", 0)):
@@ -499,7 +521,8 @@ def qualify(output, name, revision, *, mode="standard"):
                "full_cohort_report_rejected": True, "redacted_replay_verified": True,
                "origin": "non_forwarding_fixture"}
     if name == "podman":
-        receipt.update(full_fixture_public_projection=True, source_tree_digest=versions["source_tree_digest"],
+        receipt.update(full_fixture_public_projection=True, mixed_producer_rejected=True,
+                       source_tree_digest=versions["source_tree_digest"],
                        score_series=native.score_series(name, mode))
     if not all(trial["teardown_complete"] for trials in observed.values() for trial in trials):
         write_json(output / "failure.json", {**receipt, "status": "teardown_incomplete"})

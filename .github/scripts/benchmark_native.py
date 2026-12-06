@@ -17,7 +17,8 @@ import tomllib
 from benchmark_podman import (CODEX_PROFILE, DIRECT_EVIDENCE_DATASET, DIRECT_EVIDENCE_PRODUCER,
                               DIRECT_EVIDENCE_SHA256, PODMAN_BUILD, PODMAN_BUILD_PRODUCERS,
                               PODMAN_DEPENDENCY_PRODUCER, PODMAN_DIRECT_POLICIES, PODMAN_DIRECT_PRODUCERS,
-                              PODMAN_SYSTEMCTL_PRODUCER, codex_members, configure_agent, configure_image,
+                              PODMAN_SOCKET_PRODUCER, PODMAN_SYSTEMCTL_PRODUCER, codex_members,
+                              configure_agent, configure_image,
                               configure_openai_task, direct_evidence_bytes, task_build)
 import evaluator_profiles as profiles
 import gh_candidate
@@ -56,7 +57,8 @@ NATIVE_OWNERS = {
 }
 for producer, launcher in ((CODEX_1720_PRODUCER, profiles.NATIVE_1720),
                            (CODEX_1730_PRODUCER, profiles.NATIVE_1730), (NATIVE_PRODUCER, profiles.NATIVE_140),
-                           (PODMAN_DEPENDENCY_PRODUCER, profiles.NATIVE_140_PODMAN)):
+                           (PODMAN_DEPENDENCY_PRODUCER, profiles.NATIVE_140_PODMAN),
+                           (PODMAN_SOCKET_PRODUCER, profiles.NATIVE_140_PODMAN_SOCKET)):
     NATIVE_OWNERS[producer] = {
         'backends': (launcher,), 'source_tree_digest': launcher['source_tree_digest'],
         'patch_sha256': launcher['patch_sha256'],
@@ -239,7 +241,7 @@ def native_owner(revision, patch, *, producer=None, suite=None, mode=None, serie
 
 
 def current_producer(name):
-    return PODMAN_SYSTEMCTL_PRODUCER if name == "podman" else NATIVE_PRODUCER
+    return PODMAN_SOCKET_PRODUCER if name == "podman" else NATIVE_PRODUCER
 
 
 def native_profile(*, backend=None, owner=NATIVE_PRODUCER):

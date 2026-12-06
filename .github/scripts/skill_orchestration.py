@@ -20,7 +20,8 @@ import zipfile
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from benchmark_podman import (DIRECT_EVIDENCE_POLICY, PODMAN_BUILD, PODMAN_DEPENDENCY_PATCH,
-                             PODMAN_DEPENDENCY_POLICY, PODMAN_DIRECT_POLICIES, PODMAN_SYSTEMCTL_POLICY)
+                             PODMAN_DEPENDENCY_POLICY, PODMAN_DIRECT_POLICIES, PODMAN_SOCKET_PATCH,
+                             PODMAN_SOCKET_POLICY, PODMAN_SYSTEMCTL_POLICY)
 import skill_pages as pages
 import skill_reports as reports
 
@@ -239,8 +240,11 @@ def benchmark_runtime_inputs(files):
 
 
 def podman_runtime_prefixes(files):
-    if PODMAN_SYSTEMCTL_POLICY in files:
-        prefixes = (*PODMAN_RUNTIME_FILES, PODMAN_SYSTEMCTL_POLICY, PODMAN_BUILD)
+    systemctl = (*PODMAN_RUNTIME_FILES, PODMAN_SYSTEMCTL_POLICY, PODMAN_BUILD)
+    if PODMAN_SOCKET_POLICY in files:
+        prefixes = (*systemctl, PODMAN_SOCKET_POLICY, PODMAN_SOCKET_PATCH)
+    elif PODMAN_SYSTEMCTL_POLICY in files:
+        prefixes = systemctl
     elif PODMAN_DEPENDENCY_POLICY in files:
         prefixes = PODMAN_RUNTIME_FILES
     else:

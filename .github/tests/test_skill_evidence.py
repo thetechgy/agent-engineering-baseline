@@ -70,7 +70,8 @@ class EvidenceTests(unittest.TestCase):
                      'evaluator-1.2.1-benchmark-candidate-v1.json',
                      'evaluator-1.2.1-benchmark-launcher-1720-v1.json',
                      'evaluator-1.2.1-benchmark-launcher-1730-v1.json',
-                     'evaluator-1.4.0-benchmark-launcher-v1.json', 'podman-direct-evidence-v2.json'):
+                     'evaluator-1.4.0-benchmark-launcher-v1.json', 'podman-direct-evidence-v2.json',
+                     'podman-direct-evidence-v4.json'):
             shutil.copyfile(REPO / '.github/evals' / name, config.with_name(name))
 
     def native(self):
