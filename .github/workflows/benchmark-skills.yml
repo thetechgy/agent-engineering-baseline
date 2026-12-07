@@ -57,7 +57,7 @@ jobs:
           persist-credentials: false
           path: trusted
       - name: Set up pinned uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with: &benchmark-uv
           version: '0.13.12'
           enable-cache: false
@@ -200,7 +200,7 @@ jobs:
         run: test "$(docker compose version --short)" = '5.8.1'
 
       - name: Set up pinned uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         timeout-minutes: 5
         with: *benchmark-uv
 
