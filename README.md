@@ -558,7 +558,7 @@ exact external references:
 
 ```text
 astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
-astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
 benchmark-action/github-action-benchmark@4322e5726e6334590d251fc4f92bec0efafc45dc
 ```
 
@@ -604,6 +604,13 @@ platform targets above, review the dependency diff, and run scanner and lint
 contracts. Keep wheel-only, hash-verified installation enabled. Major updates
 remain separate PRs; minor and patch proposals are grouped weekly.
 These locks cover Python artifacts, not every underlying OS or build tool.
+
+The Semgrep 1.190.0 lock uses the patched OpenTelemetry 1.45.x stack.
+Dependabot alerts for MCP and wcmatch remain open while Semgrep requires
+MCP 1.29.0 and wcmatch 8.x. The scanner runs local scans with bounded execution.
+Recheck [the MCP release constraint](https://github.com/semgrep/semgrep/issues/11992)
+and [the wcmatch release constraint](https://github.com/semgrep/semgrep/issues/12098)
+before refreshing the lock.
 
 Semgrep version freshness uses official PyPI metadata, matching the package
 installation source. Its GitHub release notes/tags and advisory checks remain

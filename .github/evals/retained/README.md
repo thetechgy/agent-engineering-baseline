@@ -86,7 +86,11 @@ active validator. Review-121-v2 and review-121-v3 use the separate
 OpenAI 3.60.0 environment and their original source archives.
 
 The review-140-v1 overlay binds the SkillEvaluator 1.4.0 base and OpenAI
-3.62.2 review environment to the active validator. Its reporting patch
+3.62.2 review environment to its retained validator. Its reporting patch
 adds the 1.4.0 static and native producer identities to the previous frozen
 reader. Review-121-v4 keeps its separate SkillEvaluator 1.2.1 environment
 with OpenAI 3.62.2.
+
+The review-140-v2 overlay extends review-140-v1 with the OpenAI 3.63.0
+runtime and the Semgrep 1.190.0 static report identity. Its manifest binds
+the original source revision, overlay bytes, and patch digest.

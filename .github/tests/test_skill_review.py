@@ -2,6 +2,7 @@
 
 import asyncio
 import copy
+import importlib.metadata
 import io
 import zipfile
 from datetime import datetime, timezone
@@ -1146,7 +1147,7 @@ class ReviewTests(unittest.TestCase):
                 review.main(["validate", *self.args, "--review", str(old_path)])
 
     def test_pin_and_strict_schema(self):
-        self.assertEqual(review.versions()["openai"], "3.62.2")
+        self.assertEqual(review.versions()["openai"], "3.63.0")
         schema = review.schema()
         for row in [schema, *schema["$defs"].values()]:
             if row.get("type") == "object":
@@ -2396,8 +2397,8 @@ class ReviewTests(unittest.TestCase):
     def test_review_requires_fixed_trust_store_before_sdk_requests(self):
         context = self.control()
         calls, run = self.invoke(context)
-        version = review.importlib.metadata.version
-        with patch.object(review.importlib.metadata, "version",
+        version = importlib.metadata.version
+        with patch.object(importlib.metadata, "version",
                           side_effect=lambda name: "2026.6.17" if name == "certifi" else version(name)):
             with self.assertRaises(review.InferenceRejected):
                 asyncio.run(run())
@@ -3557,7 +3558,7 @@ class ReviewTests(unittest.TestCase):
                 asyncio.run(run())
             self.assert_diagnostic(caught.exception, code, location)
             self.assertEqual(calls, [])
-        with patch.object(review.importlib.metadata, "version", return_value="AUDIT-PRIVATE-SENTINEL"):
+        with patch.object(importlib.metadata, "version", return_value="AUDIT-PRIVATE-SENTINEL"):
             calls, run = self.invoke(context)
             with self.assertRaises(review.InferenceRejected) as caught:
                 asyncio.run(run())
