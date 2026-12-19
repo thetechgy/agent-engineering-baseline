@@ -110,7 +110,8 @@ class StaticQualityRoutingTests(unittest.TestCase):
         from test_skill_pages import prov
 
         at = '2026-11-20T00:00:00Z'
-        runtimes = (evidence.SCANNER_2136_INITIAL_STATIC, evidence.SCANNER_RUNTIME_STATIC_CANDIDATE)
+        runtimes = (evidence.SCANNER_2136_INITIAL_STATIC, evidence.SCANNER_SEMGREP_1187_STATIC,
+                    evidence.SCANNER_RUNTIME_STATIC_CANDIDATE)
         for runtime in runtimes:
             with self.subTest(lock=runtime['semgrep_lock']):
                 pins = owner.STATIC_OWNERS[runtime['evaluator_revision']]

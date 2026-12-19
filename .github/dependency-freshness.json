@@ -197,7 +197,7 @@
       "hold": null,
       "group": null,
       "tag_prefix": "v",
-      "validation": "Regenerate the reviewed wheel-only hash lock with the pinned compiler; qualify clean, bad, failed and missing scanner evidence and consolidated reporting. Semgrep requires MCP ==1.29.0 and OpenTelemetry 1.37.x. Resolve SkillSpector separately within its released manifest.",
+      "validation": "Regenerate the reviewed wheel-only hash lock with the pinned compiler; qualify clean, bad, failed and missing scanner evidence and consolidated reporting. Semgrep 1.190.0 accepts OpenTelemetry 1.45.2 or later within 1.45.x and still requires MCP 1.29.0 and wcmatch 8.x. Resolve SkillSpector separately within its released manifest.",
       "package": {
         "ecosystem": "pip",
         "name": "semgrep"
@@ -352,13 +352,13 @@
           "field": "version"
         },
         {
-          "path": ".github/requirements/review-121-v4.txt",
-          "pattern": "^openai==(?P<version>[0-9.]+) --hash=sha256:[0-9a-f]{64}$",
+          "path": ".github/requirements/review-140-v2.txt",
+          "pattern": "^openai==(?P<version>[0-9.]+)(?: --hash=sha256:[0-9a-f]{64})+$",
           "count": 1
         }
       ],
       "owner": "Maintainer review",
-      "hold": "The current private review overlay pins OpenAI 3.62.2 with its required HTTPX2 stack and injects the SDK-supported explicit HTTPX client. Historical validators keep their original environment.",
+      "hold": "The current private review overlay pins OpenAI 3.63.0 with its required HTTPX2 stack and injects the SDK-supported explicit HTTPX client. Historical validators keep their original environment.",
       "group": "review-runtime compatibility group",
       "tag_prefix": "v",
       "validation": "Qualify the review lock overlay, current API/schema and redaction contracts, exact historical validators through their retained runtime, and a new reviewed attachment profile. Evaluator/Harbor/Codex upgrades are separate qualifications.",
@@ -379,8 +379,8 @@
           "field": "version"
         },
         {
-          "path": ".github/requirements/review-121-v4.txt",
-          "pattern": "^pydantic==(?P<version>[0-9.]+) --hash=sha256:[0-9a-f]{64}$",
+          "path": ".github/requirements/review-140-v2.txt",
+          "pattern": "^pydantic==(?P<version>[0-9.]+)(?: --hash=sha256:[0-9a-f]{64})+$",
           "count": 1
         }
       ],

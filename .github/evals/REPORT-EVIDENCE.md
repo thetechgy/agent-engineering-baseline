@@ -1594,9 +1594,11 @@ not establish that it passed.
 
 Use the private-review interpreter before adding
 `--analyst-review /tmp/private-attachments/podman.json` to the report command.
-Repeat for another selected record. Use `"profile": "review-140-v1"` and
+Repeat for another selected record. Use `"profile": "review-140-v2"` and
 `"tooling": null` for new reviews. The profile pins the SkillEvaluator 1.4.0
-review producer and validator. For a `review-121-v4` attachment, install
+review producer and validator with OpenAI 3.63.0. For a `review-140-v1` attachment, install
+`setup-static-evaluator.sh review-retained-140` and load
+`SKILL_REVIEW_RETAINED_140_PYTHON`. For a `review-121-v4` attachment, install
 `setup-static-evaluator.sh review-retained-121-sdk362` and load
 `SKILL_REVIEW_RETAINED_121_SDK362_PYTHON`. For `review-121-v2` and
 `review-121-v3` attachments, install `setup-static-evaluator.sh review-retained-121-sdk3`
@@ -1840,7 +1842,7 @@ artifacts are unchanged. To use the 1.4.0 review profile, run
 `setup-static-evaluator.sh review-candidate` with the reviewed uv version
 and an external tool directory. The setup exports
 `SKILL_REVIEW_CANDIDATE_PYTHON` via `GITHUB_ENV`. It pins Python 3.13.18,
-OpenAI 3.62.2, Pydantic 2.14.4, and certifi 2026.10.23. The SDK receives
+OpenAI 3.63.0, Pydantic 2.14.4, and certifi 2026.11.20. The SDK receives
 its supported explicit HTTPX client with the pinned CA bundle and environment
 proxies and redirects disabled. The CLI verifies
 the installation and uses the same fixed source snapshot to prepare,

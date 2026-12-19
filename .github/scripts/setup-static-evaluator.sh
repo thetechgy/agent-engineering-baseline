@@ -8,7 +8,7 @@ kind=${1:-quality-static}
 case "$kind" in
   native-benchmark-121-retained) ;;
   quality-next) exec bash "$root/.github/scripts/setup-skillevaluator.sh" quality-next ;;
-  quality-static|quality-retained-101|scanner-contracts|data-host|native-startup|native-benchmark-candidate|native-benchmark-candidate-101|native-benchmark-101|native-benchmark-121|native-benchmark-1730|native-benchmark-140|native-benchmark-140-podman|review-candidate|review-contracts|review-retained-101|review-retained-121|review-retained-121-sdk3|review-retained-121-sdk362) ;;
+  quality-static|quality-retained-101|scanner-contracts|data-host|native-startup|native-benchmark-candidate|native-benchmark-candidate-101|native-benchmark-101|native-benchmark-121|native-benchmark-1730|native-benchmark-140|native-benchmark-140-podman|review-candidate|review-contracts|review-retained-101|review-retained-121|review-retained-121-sdk3|review-retained-121-sdk362|review-retained-140) ;;
   *) exit 2 ;;
 esac
 : "${RUNNER_TEMP:?}" "${GITHUB_WORKSPACE:?}" "${GITHUB_ENV:?}"
@@ -58,6 +58,8 @@ locks = {
     "review-retained-101": owner.RETAINED_LOCK,
     "review-retained-121": owner.RETAINED_LOCK,
     "review-retained-121-sdk3": owner.RETAINED_SDK3_LOCK,
+    "review-retained-121-sdk362": owner.RETAINED_SDK362_LOCK,
+    "review-retained-140": owner.RETAINED_SDK362_LOCK,
 }
 print(owner.PYTHON, locks.get(sys.argv[1], owner.LOCK))
 ' "$kind")
@@ -76,21 +78,23 @@ uv sync --project "$evaluator" --python "$python_version" --managed-python --fro
 python="$evaluator/.venv/bin/python"
 uv pip check --python "$python"
 if [[ "$kind" == review-* ]]; then
-  overlay="$root/.github/requirements/review-121-v4.txt"
+  overlay="$root/.github/requirements/review-140-v2.txt"
   profile=active
   case "$kind" in
     review-retained-101|review-retained-121) overlay="$root/.github/requirements/review-101.txt" ;;
     review-retained-121-sdk3) overlay="$root/.github/requirements/review-121-v2.txt" ;;
+    review-retained-121-sdk362|review-retained-140) overlay="$root/.github/requirements/review-121-v4.txt" ;;
   esac
   if [ "$kind" = review-retained-101 ]; then profile=review-101; fi
   if [ "$kind" = review-retained-121 ]; then profile=review-121-v1; fi
   if [ "$kind" = review-retained-121-sdk3 ]; then profile=review-121-v3; fi
   if [ "$kind" = review-retained-121-sdk362 ]; then profile=review-121-v4; fi
+  if [ "$kind" = review-retained-140 ]; then profile=review-140-v1; fi
   printf '%s  %s\n' "$overlay_digest" "$overlay" | sha256sum --check --strict
   uv pip install --python "$python" --no-deps --only-binary :all: --require-hashes --requirement "$overlay"
   if [ "$kind" = review-contracts ]; then
-    tests="$root/.github/requirements/review-tests-101.txt"
-    printf '%s  %s\n' d481a93aba488792854fc18b9376d0eafeadc3e25320db8e18ac2c52a1d347d5 "$tests" | sha256sum --check --strict
+    tests="$root/.github/requirements/review-tests-121.txt"
+    printf '%s  %s\n' e611069f24ec74312ae7c61b1ec2aeec0eb5e82475b515a275964ba715990475 "$tests" | sha256sum --check --strict
     uv pip install --python "$python" --no-deps --only-binary :all: --require-hashes --requirement "$tests"
   fi
   uv pip check --python "$python"
@@ -100,6 +104,7 @@ if [[ "$kind" == review-* ]]; then
     review-retained-121) review_export=SKILL_REVIEW_RETAINED_121_PYTHON ;;
     review-retained-121-sdk3) review_export=SKILL_REVIEW_RETAINED_121_SDK3_PYTHON ;;
     review-retained-121-sdk362) review_export=SKILL_REVIEW_RETAINED_121_SDK362_PYTHON ;;
+    review-retained-140) review_export=SKILL_REVIEW_RETAINED_140_PYTHON ;;
   esac
   PYTHONPATH="$root/.github/scripts" "$python" -B -c '
 import sys

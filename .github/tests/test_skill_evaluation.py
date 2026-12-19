@@ -1291,7 +1291,8 @@ class WorkflowTests(unittest.TestCase):
             (index, step) for index, step in enumerate(context_steps)
             if "test_evaluation_contracts.py private-review" in step.get("run", "")
         )
-        for owner in ("review-contracts", "review-retained-101", "review-retained-121", "review-retained-121-sdk3", "review-retained-121-sdk362"):
+        for owner in ("review-contracts", "review-retained-101", "review-retained-121", "review-retained-121-sdk3",
+                      "review-retained-121-sdk362", "review-retained-140"):
             with self.subTest(owner=owner):
                 install = [
                     (index, step) for index, step in enumerate(context_steps)
