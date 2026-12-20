@@ -62,16 +62,17 @@ attempts. Compare the five numbered verdicts and their reasons with the saved
 answer and the label rationale. Unjudgeable observations and missing coverage
 are decision inputs even when there are zero reported false passes.
 
-The real run used a disposable Ollama runtime with an isolated loopback-only
+Both real runs used a disposable Ollama runtime with an isolated loopback-only
 network namespace, no inherited environment and verified local-only model
 files. With that boundary already in place, the exact evaluator invocation was:
 
 ```bash
 suite=.github/evals/skillevaluator-stock-poc
+judge_model=qwen3:4b-instruct-2507-q4_K_M
 SKILL_EVAL_LLM_PROVIDER=openai-compatible \
 SKILL_EVAL_LLM_BASE_URL=http://127.0.0.1:11434/v1 \
 SKILL_EVAL_LLM_API_KEY=local-fixture \
-SKILL_EVAL_LLM_MODEL=qwen2.5:1.5b-instruct-q4_K_M \
+SKILL_EVAL_LLM_MODEL="$judge_model" \
 LLM_JUDGE_RETRY_POLICY=strict \
 LLM_JUDGE_FALLBACK_POLICY=replace \
 SKILL_EVAL_LLM_MAX_RETRIES=0 \
@@ -80,7 +81,9 @@ PYTHON_DOTENV_DISABLED=1 LITELLM_LOCAL_MODEL_COST_MAP=True \
   --repeats 2 --concurrency 1 --timeout 90 --output "$OUTPUT_ROOT/evaluated"
 ```
 
-The tested model failed qualification. Treat the report as a diagnostic and
+Use `qwen2.5:1.5b-instruct-q4_K_M` and a separate output directory to
+reproduce the other profile. Both tested models failed qualification.
+Treat the report as a diagnostic and
 inspect exact attempt and step coverage before using any future result.
 
 The native workspace check `file_exists` is unavailable in this retained
