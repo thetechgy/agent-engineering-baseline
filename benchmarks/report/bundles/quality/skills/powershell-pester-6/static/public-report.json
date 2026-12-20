@@ -12,7 +12,7 @@
       "count": 6,
       "producer_status": "complete_with_caveats",
       "reason": "reference_missing",
-      "reference": "sha256:c8f86ef4b11f55a5df9b4f16bc85954c10be0b9e4dd8144db4c70a5e7e353cad",
+      "reference": "sha256:ec2d8ae40a2a60f897faef1796172058565fe0bbe638966ac18335b0aa44ef28",
       "scanner": "skillspector"
     }
   ],
@@ -31,7 +31,7 @@
       "check": "body_recommended_section",
       "line": null,
       "member": null,
-      "reference": "sha256:d02dd955b9255736db9e15115b75e4063ade0b4c2bbef0a3426a432c43f46f70",
+      "reference": "sha256:5aa02859e6b266c3320f7b087cdcb7ba4bcb52bc4a1976858764cf1b708bc866",
       "scanner": "SCHEMA",
       "severity": "medium"
     },
@@ -39,7 +39,7 @@
       "check": "body_recommended_section",
       "line": null,
       "member": null,
-      "reference": "sha256:643595137dbe4fce56be29f9a8d883510ff40893be01b1c12ad64a20b7cb9a5c",
+      "reference": "sha256:659f5295ed8c092491fb660005888fb7bc94c1b3a7579ff387affd9ba1aa6b3a",
       "scanner": "SCHEMA",
       "severity": "medium"
     },
@@ -47,7 +47,7 @@
       "check": "author_missing",
       "line": null,
       "member": null,
-      "reference": "sha256:fc9a9a3c872d62e589e3da05b27ec07be5de875932f20057782c8eab76b800bc",
+      "reference": "sha256:af919905f34fd145ab06c744ca749690bccab6b24f8f328e9abc7cd72f3f1919",
       "scanner": "SCHEMA",
       "severity": "low"
     },
@@ -55,7 +55,7 @@
       "check": "description_trigger",
       "line": null,
       "member": null,
-      "reference": "sha256:c9a4ac47c24b7b4dc23a62256212557953d487d3233ef774bee62eace2a75568",
+      "reference": "sha256:2c2a5ffa3c70f435d0b0760598735158ea2d2ff8a284e805f57a2619954eeb63",
       "scanner": "SCHEMA",
       "severity": "low"
     },
@@ -63,7 +63,7 @@
       "check": "quality_correctness",
       "line": null,
       "member": null,
-      "reference": "sha256:fb88867fec98397ddf3149934ea4a779c538f26351d53df32805d71ec7a7b136",
+      "reference": "sha256:13b2bfd7765fd5991e5c86490addd44c026ca22bd1615bb54f9d78776c8456e7",
       "scanner": "QUALITY",
       "severity": "medium"
     },
@@ -71,7 +71,7 @@
       "check": "quality_correctness",
       "line": null,
       "member": null,
-      "reference": "sha256:c99a610276d493c60ce8381e247c78244bb59c016a0dc09f72c1ab93bd8c5ba3",
+      "reference": "sha256:6931c5a6d37bc32e472c45081d58fb01dd2e4e486c113e356e70c901fe7bf02e",
       "scanner": "QUALITY",
       "severity": "medium"
     },
@@ -79,7 +79,7 @@
       "check": "quality_discoverability",
       "line": null,
       "member": null,
-      "reference": "sha256:9c50d5ba07445a6b52359b60c8cb264d49c368b9fcd7f918461ce015b73c4738",
+      "reference": "sha256:a9e39ea4b514646ba4cca83d9ef7e6368fe723c7553adc87a5b386aa2241abc8",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -87,7 +87,7 @@
       "check": "quality_discoverability",
       "line": null,
       "member": null,
-      "reference": "sha256:512c7c72acf5803f95e7967b2aa3c06b5cfbb3835ac700e95af62c98f6e56682",
+      "reference": "sha256:e15164821ac48a4a13db7878ccae8496d5c8cd11747f1a35c391e82dba1cdecd",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -95,7 +95,7 @@
       "check": "quality_reliability",
       "line": null,
       "member": null,
-      "reference": "sha256:74de0636fffa413ecbf791f38d22c959c546ce7ed0d8849493ba84f59904e1e2",
+      "reference": "sha256:3aa7efeef3270b5d533acc3e73196f5ad6f8019e9c166c6f586c7f119a1432ea",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -103,7 +103,7 @@
       "check": "quality_reliability",
       "line": null,
       "member": null,
-      "reference": "sha256:dbdb694e4ce3eccc9c22f4b6058629900cdc8ca5df84341de1419e8770b69d8a",
+      "reference": "sha256:67335d0f444d80456d2e5ca277f5bff5c15a5a3184b28d26d27f32b7d0f2bb27",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -111,7 +111,7 @@
       "check": "quality_reliability",
       "line": null,
       "member": null,
-      "reference": "sha256:1ce76b8e9723e8c8cd1e7665c4121c3df7f99ff6f8e165e436a78771433f94ff",
+      "reference": "sha256:b2cbf0e2b02f038388508b80b0ee3260e2528d4598885dfa947654940400cfde",
       "scanner": "QUALITY",
       "severity": "low"
     },
@@ -119,7 +119,7 @@
       "check": "quality_efficiency",
       "line": null,
       "member": null,
-      "reference": "sha256:70b8584fe6eb5e647cf66a2c27998b7ae5a99bfd01a0be9b5ea5af0d9478422d",
+      "reference": "sha256:8ed18bee9a69ecc6cb7044016719be1c2ceec9666041600ad11bf0a39fe706df",
       "scanner": "QUALITY",
       "severity": "medium"
     },
@@ -127,7 +127,7 @@
       "check": "CP-RELOAD",
       "line": null,
       "member": null,
-      "reference": "sha256:ba765d9f17816c02e4342601894548cb3f2267e1d093e55199b5fbed29b9d3ed",
+      "reference": "sha256:5053594d4d994f6ee483377cb3e15a0db8f16bdbb3b551557b2f010dcac9c668",
       "scanner": "HARNESS",
       "severity": "info"
     },
@@ -135,7 +135,7 @@
       "check": "HM-DESC-60",
       "line": null,
       "member": null,
-      "reference": "sha256:bd4cda3d70d1266145e38aabd9c2dd1ffe11a517178e15e88c6511a78857c794",
+      "reference": "sha256:86e4a96605db1d6cf213b30716f5951be93207a5f924d8b156610a83542fdc8b",
       "scanner": "HARNESS",
       "severity": "info"
     },
@@ -143,7 +143,7 @@
       "check": "OC-RELOAD",
       "line": null,
       "member": null,
-      "reference": "sha256:11335659555e54ebe4d02e3b9b2fd33feaef174cfea48a50e372aba9cb10b9da",
+      "reference": "sha256:d3d0d42030bd80bccc206a0662dd10f10c8372ae08e7f095eb66f36096c8ae3e",
       "scanner": "HARNESS",
       "severity": "info"
     }
@@ -198,8 +198,8 @@
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:c481172df70bd652b42886d763997a363966c658cff03254fc9b5e506a973a1b",
-      "id": "sha256:37851d5f8b21c3402ce199bc78c9fa0253a0fb0c84360656fb237f15b46e3773",
+      "digest": "sha256:e0176101272e2cbbe50716a7473d377b895f8e2023e2ea79fae1977b4d5a7a3f",
+      "id": "sha256:2d8635e1a783782d4208c122749ae0085f4cbc0a298fa75316d5e4d49fa774c5",
       "locator": [],
       "member": "reports/catalog-summary.json",
       "provenance": "runtime_recorded"
@@ -208,399 +208,399 @@
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:14f0932c525a083b264a1ea4edb173e3d794f23d1db619771b885a1207a1a86a",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:59d8ee10c566615b3c502b4980786a85518d1f769b410579371b25d6e1142c2a",
       "locator": [],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:f976c8d6290e774afd9a27a0c4c392f4c028051033915986c7d34245d3a1445d",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:fcdee916b273899d8998fed15afe2262ecaf8f4a5252092cff1f1256c5f57804",
       "locator": [
         "results",
         0
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:aee3b2aa6ab60f53e01b55db93167e1263b549476ed468e2c279b8a737c02357",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:80271a4887ed0f2fc4d455f82d87d25ce008450bbbd8ba5202b9f0fd51e6b83d",
       "locator": [
         "results",
         1
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:c8f86ef4b11f55a5df9b4f16bc85954c10be0b9e4dd8144db4c70a5e7e353cad",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:ec2d8ae40a2a60f897faef1796172058565fe0bbe638966ac18335b0aa44ef28",
       "locator": [
         "results",
         2
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:59182de5186fefd3eb0515897907ddc6926f1c9692ea2d7c4398ba6b2a801f21",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:051e4345650d101d056fccd2ee8a4ad82abc15a528d17a2c27c3d3f734ffeba7",
       "locator": [
         "results",
         3
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:17c4c49ad0262642a7498f36548e8936823864522039487ba3fd895968784d29",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:d6f354bd90a4c10e3b7360a90aa1aed9ad09ea60355a2f5277d2a89afe6edb9d",
       "locator": [
         "results",
         4
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:116a55886666867c07cbc6ca416a17d6449623bcc132a2075b0278c4bc9bb52d",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:13245aa9f075cf4623e2c4a6c2abd628893999e841996ee2348dfec6f1949cb5",
       "locator": [
         "results",
         5
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:480552c0a4d4b12de8aef74a5d216b6fdfbd2838e2c89960dfe07595fcb86749",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:c78610e9610253bf9f1ec35c2764bfde9c73cbec8b5150ec0541912ad04fb49c",
       "locator": [
         "results",
         6
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:43c3c09defe82c130ba423c4ff0e56c83578317b2201830e681b2e2ff871791b",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:352c4b74e8486368dd0e6549b4656a01c23a2d118475051557a7dfdd3ad65520",
       "locator": [
         "results",
         7
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:f054e9b5815a53bc2e720b8949991d0eaca45b56191acbc31f38518d9bcffde9",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:ad8580eef4a573cb5c5cbc757782c152c5db74580d5b5a3e47d53c9d7b4e9124",
       "locator": [
         "results",
         8
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:d3c0f6fac369f4caabbc297a249901424e18e5434ccd58fe14ceda6ee117e25f",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:97dd5edff5736a3a76e48431195a8ff0fcc23a2d11c4579e284782206455830c",
       "locator": [
         "results",
         9
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:7f489316f3d1c92e677818e45ad1caeca37a50cdc623b0f1d9a5cd452132e60c",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:e319eeea5c892dcb5ce191cbcd7326ffbde9bfc67fbede67e653ca4fa29d3efc",
       "locator": [
         "results",
         10
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:43c005b127ebf4a8d0cacb60379323df2c8e7d05bc9283def3792b7390ca857d",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:52a2508673fd38b06cedabbf1e0aa66cd801b7a5c74ed9d511293bb6483f0b09",
       "locator": [
         "results",
         11
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:d02dd955b9255736db9e15115b75e4063ade0b4c2bbef0a3426a432c43f46f70",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:5aa02859e6b266c3320f7b087cdcb7ba4bcb52bc4a1976858764cf1b708bc866",
       "locator": [
         "results",
         0,
         "findings",
         0
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:643595137dbe4fce56be29f9a8d883510ff40893be01b1c12ad64a20b7cb9a5c",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:659f5295ed8c092491fb660005888fb7bc94c1b3a7579ff387affd9ba1aa6b3a",
       "locator": [
         "results",
         0,
         "findings",
         1
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:fc9a9a3c872d62e589e3da05b27ec07be5de875932f20057782c8eab76b800bc",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:af919905f34fd145ab06c744ca749690bccab6b24f8f328e9abc7cd72f3f1919",
       "locator": [
         "results",
         0,
         "findings",
         2
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:c9a4ac47c24b7b4dc23a62256212557953d487d3233ef774bee62eace2a75568",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:2c2a5ffa3c70f435d0b0760598735158ea2d2ff8a284e805f57a2619954eeb63",
       "locator": [
         "results",
         0,
         "findings",
         3
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:fb88867fec98397ddf3149934ea4a779c538f26351d53df32805d71ec7a7b136",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:13b2bfd7765fd5991e5c86490addd44c026ca22bd1615bb54f9d78776c8456e7",
       "locator": [
         "results",
         9,
         "findings",
         0
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:c99a610276d493c60ce8381e247c78244bb59c016a0dc09f72c1ab93bd8c5ba3",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:6931c5a6d37bc32e472c45081d58fb01dd2e4e486c113e356e70c901fe7bf02e",
       "locator": [
         "results",
         9,
         "findings",
         1
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:9c50d5ba07445a6b52359b60c8cb264d49c368b9fcd7f918461ce015b73c4738",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:a9e39ea4b514646ba4cca83d9ef7e6368fe723c7553adc87a5b386aa2241abc8",
       "locator": [
         "results",
         9,
         "findings",
         2
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:512c7c72acf5803f95e7967b2aa3c06b5cfbb3835ac700e95af62c98f6e56682",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:e15164821ac48a4a13db7878ccae8496d5c8cd11747f1a35c391e82dba1cdecd",
       "locator": [
         "results",
         9,
         "findings",
         3
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:74de0636fffa413ecbf791f38d22c959c546ce7ed0d8849493ba84f59904e1e2",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:3aa7efeef3270b5d533acc3e73196f5ad6f8019e9c166c6f586c7f119a1432ea",
       "locator": [
         "results",
         9,
         "findings",
         4
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:dbdb694e4ce3eccc9c22f4b6058629900cdc8ca5df84341de1419e8770b69d8a",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:67335d0f444d80456d2e5ca277f5bff5c15a5a3184b28d26d27f32b7d0f2bb27",
       "locator": [
         "results",
         9,
         "findings",
         5
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:1ce76b8e9723e8c8cd1e7665c4121c3df7f99ff6f8e165e436a78771433f94ff",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:b2cbf0e2b02f038388508b80b0ee3260e2528d4598885dfa947654940400cfde",
       "locator": [
         "results",
         9,
         "findings",
         6
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:70b8584fe6eb5e647cf66a2c27998b7ae5a99bfd01a0be9b5ea5af0d9478422d",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:8ed18bee9a69ecc6cb7044016719be1c2ceec9666041600ad11bf0a39fe706df",
       "locator": [
         "results",
         9,
         "findings",
         7
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:ba765d9f17816c02e4342601894548cb3f2267e1d093e55199b5fbed29b9d3ed",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:5053594d4d994f6ee483377cb3e15a0db8f16bdbb3b551557b2f010dcac9c668",
       "locator": [
         "results",
         11,
         "findings",
         0
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:bd4cda3d70d1266145e38aabd9c2dd1ffe11a517178e15e88c6511a78857c794",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:86e4a96605db1d6cf213b30716f5951be93207a5f924d8b156610a83542fdc8b",
       "locator": [
         "results",
         11,
         "findings",
         1
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:2fa57b8f8ab66bbca0bd154648505f085a3c06c0eaf28535147d2e5b731cf4c1",
-      "id": "sha256:11335659555e54ebe4d02e3b9b2fd33feaef174cfea48a50e372aba9cb10b9da",
+      "digest": "sha256:3de515dbee0cf714f5cb9dafa8ace7264dfc55c410a5d7fca5be7f14c43541af",
+      "id": "sha256:d3d0d42030bd80bccc206a0662dd10f10c8372ae08e7f095eb66f36096c8ae3e",
       "locator": [
         "results",
         11,
         "findings",
         2
       ],
-      "member": "reports/powershell-pester-6/skillevaluator-output-20261206213925.json",
+      "member": "reports/powershell-pester-6/skillevaluator-output-20261219232929.json",
       "provenance": "runtime_recorded"
     },
     {
       "artifact_digest": null,
       "artifact_id": "skill-quality",
       "availability": "available",
-      "digest": "sha256:5eea62ec79a1d535bffd163d1411603c23221e09af9be2d0c87e93cb42d95264",
-      "id": "sha256:6a1adfa330859de652b87cfa6c983400ca897982b3efe41e1171c012cce441e3",
+      "digest": "sha256:83505a525b4bc37cbc01db980cdf92002d1c64ad42c9e0edb9ee7dd7e6786dfe",
+      "id": "sha256:54e3d25c8798f5725f86fb55a807de5d8c0c377732db3059ea51f32e867b62fe",
       "locator": [],
       "member": "versions.json",
       "provenance": "runtime_recorded"
@@ -610,14 +610,14 @@
   "scanner_runtime": {
     "adapter_patch": "sha256:417ce8bebda6dd5544f279cf27fe6421afeb66358533c135fb2e2f82fd81400e",
     "evaluator_revision": "38ff45ea3e78c87f7f55db996a69ad239ee9cc88",
-    "semgrep_lock": "sha256:401d18c1cc679c04f48b85af731ba0f241f3a998f6bbec2b64214f5dec2d0cb2",
+    "semgrep_lock": "sha256:d58820fa799e7b9807a941b20ec09b4bfc1c3b11aa69119471be6e29748d833d",
     "skillspector_lock": "sha256:854a854a40fc8954c0d77b55b40eda3f10aed73144c2d0959671d8cae3f26d7e",
     "skillspector_revision": "d695bf06922eabf07ba2c4bc0c91d4af932c512a",
     "versions": {
       "bandit": "1.9.4",
       "gitleaks": "8.30.1",
       "pip-audit": "2.10.1",
-      "semgrep": "1.187.0",
+      "semgrep": "1.190.0",
       "skillspector": "2.13.8"
     }
   },
@@ -626,7 +626,7 @@
       "blocking": true,
       "passed": false,
       "references": [
-        "sha256:14f0932c525a083b264a1ea4edb173e3d794f23d1db619771b885a1207a1a86a"
+        "sha256:59d8ee10c566615b3c502b4980786a85518d1f769b410579371b25d6e1142c2a"
       ],
       "scanner": "catalog-total",
       "severity_counts": {
@@ -641,7 +641,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:f976c8d6290e774afd9a27a0c4c392f4c028051033915986c7d34245d3a1445d"
+        "sha256:fcdee916b273899d8998fed15afe2262ecaf8f4a5252092cff1f1256c5f57804"
       ],
       "scanner": "SCHEMA",
       "severity_counts": {
@@ -656,7 +656,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:aee3b2aa6ab60f53e01b55db93167e1263b549476ed468e2c279b8a737c02357"
+        "sha256:80271a4887ed0f2fc4d455f82d87d25ce008450bbbd8ba5202b9f0fd51e6b83d"
       ],
       "scanner": "VERSION",
       "severity_counts": {
@@ -671,7 +671,7 @@
       "blocking": true,
       "passed": false,
       "references": [
-        "sha256:c8f86ef4b11f55a5df9b4f16bc85954c10be0b9e4dd8144db4c70a5e7e353cad"
+        "sha256:ec2d8ae40a2a60f897faef1796172058565fe0bbe638966ac18335b0aa44ef28"
       ],
       "scanner": "SECURITY",
       "severity_counts": {
@@ -686,7 +686,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:59182de5186fefd3eb0515897907ddc6926f1c9692ea2d7c4398ba6b2a801f21"
+        "sha256:051e4345650d101d056fccd2ee8a4ad82abc15a528d17a2c27c3d3f734ffeba7"
       ],
       "scanner": "PII",
       "severity_counts": {
@@ -701,7 +701,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:17c4c49ad0262642a7498f36548e8936823864522039487ba3fd895968784d29"
+        "sha256:d6f354bd90a4c10e3b7360a90aa1aed9ad09ea60355a2f5277d2a89afe6edb9d"
       ],
       "scanner": "LICENSE",
       "severity_counts": {
@@ -716,7 +716,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:116a55886666867c07cbc6ca416a17d6449623bcc132a2075b0278c4bc9bb52d"
+        "sha256:13245aa9f075cf4623e2c4a6c2abd628893999e841996ee2348dfec6f1949cb5"
       ],
       "scanner": "CODE_RISK",
       "severity_counts": {
@@ -731,7 +731,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:480552c0a4d4b12de8aef74a5d216b6fdfbd2838e2c89960dfe07595fcb86749"
+        "sha256:c78610e9610253bf9f1ec35c2764bfde9c73cbec8b5150ec0541912ad04fb49c"
       ],
       "scanner": "SECRETS",
       "severity_counts": {
@@ -746,7 +746,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:43c3c09defe82c130ba423c4ff0e56c83578317b2201830e681b2e2ff871791b"
+        "sha256:352c4b74e8486368dd0e6549b4656a01c23a2d118475051557a7dfdd3ad65520"
       ],
       "scanner": "HYGIENE",
       "severity_counts": {
@@ -761,7 +761,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:f054e9b5815a53bc2e720b8949991d0eaca45b56191acbc31f38518d9bcffde9"
+        "sha256:ad8580eef4a573cb5c5cbc757782c152c5db74580d5b5a3e47d53c9d7b4e9124"
       ],
       "scanner": "UNICODE",
       "severity_counts": {
@@ -776,7 +776,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:d3c0f6fac369f4caabbc297a249901424e18e5434ccd58fe14ceda6ee117e25f"
+        "sha256:97dd5edff5736a3a76e48431195a8ff0fcc23a2d11c4579e284782206455830c"
       ],
       "scanner": "QUALITY",
       "severity_counts": {
@@ -791,7 +791,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:7f489316f3d1c92e677818e45ad1caeca37a50cdc623b0f1d9a5cd452132e60c"
+        "sha256:e319eeea5c892dcb5ce191cbcd7326ffbde9bfc67fbede67e653ca4fa29d3efc"
       ],
       "scanner": "SCRIPT_LINT",
       "severity_counts": {
@@ -806,7 +806,7 @@
       "blocking": true,
       "passed": true,
       "references": [
-        "sha256:43c005b127ebf4a8d0cacb60379323df2c8e7d05bc9283def3792b7390ca857d"
+        "sha256:52a2508673fd38b06cedabbf1e0aa66cd801b7a5c74ed9d511293bb6483f0b09"
       ],
       "scanner": "HARNESS",
       "severity_counts": {
@@ -821,7 +821,7 @@
       "blocking": false,
       "passed": null,
       "references": [
-        "sha256:14f0932c525a083b264a1ea4edb173e3d794f23d1db619771b885a1207a1a86a"
+        "sha256:59d8ee10c566615b3c502b4980786a85518d1f769b410579371b25d6e1142c2a"
       ],
       "scanner": "skillspector",
       "severity_counts": {
@@ -858,7 +858,7 @@
     "lineage": null,
     "owner": "local",
     "repository": "thetechgy/agent-engineering-baseline",
-    "revision": "ed3984ad2cc51357f63a5302d0d508e8102ee2d2",
+    "revision": "297a579e3c7287274f36fe052eb4ac6cb9c9a965",
     "skill_id": "powershell-pester-6",
     "source_path": ".apm/skills/powershell-pester-6"
   }
