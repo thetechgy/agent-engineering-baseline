@@ -227,12 +227,14 @@ preserves the authored requirements, explicitly evaluating the answer's final
 recommendation so a quoted checklist followed by contradictory advice earns
 no credit. The labels live outside the entry copied into the verifier and
 outside every ATIF message. The fixture was used as the independent labeling
-reference. The judge receives the authored question, a neutral summary of relevant
-fixture facts, the preserved answer and the requirements.
-The authored Quadlet bytes are absent from the saved trajectory, so grade only
-what can be established from that response. The sample was frozen before local
-inference at suite SHA-256
-`acffc7ec8bd7f2d59c3eb9402ba267d879444f9cfcb43b47e22f9c3da9d77f6e`.
+reference. The judge receives the entry's authored question, the preserved
+answer and the requirements. The neutral fixture summary is stored in the
+ATIF user step. The released prompt builder skips that step, so neither the
+summary nor the Quadlet bytes reached the judge. Interpret the outcomes for
+the response and task context actually sent. The sample was frozen before local inference. The raw `suite.json` SHA-256
+is `acffc7ec8bd7f2d59c3eb9402ba267d879444f9cfcb43b47e22f9c3da9d77f6e`.
+Both reports recorded the native suite digest, including all five ATIFs,
+`382ed2d618ab130a68495556070d3ef13e92860081b21d9e9626bd8c59166120`.
 [Authored case](../../../.apm/skills/podman/evals/evals.json) ·
 [Saved source](https://github.com/thetechgy/agent-engineering-baseline/blob/73480d6476455d8150375dee5c6005dbae9ad2fb/.github/evals/poc/responses.json) ·
 [Suite](suite.json) · [Policy](policy.json).
@@ -246,8 +248,10 @@ inference at suite SHA-256
 | Correct paraphrase | PASS. States equivalent backup, restore, mapped ownership, private exposure and readiness requirements. | FAIL, four failed and restore unjudgeable / same | Timeout / PASS, all five |
 
 Each model made ten local HTTP completion requests. All 17 retained judge
-prompts contained exactly one intact answer and withheld control IDs and
-rationales. The three Qwen3 timeouts lacked a retained prompt trace. Both
+prompts matched their saved SHA-256, with one distinct answer present twice
+in the final-response and compact-history sections. The prompts withheld other
+answers, control IDs and rationales. The three Qwen3 timeouts lacked a retained
+prompt trace. Both
 runs exited 1 through the native policy. Repeats of a saved answer are
 dependent observations.
 
@@ -275,12 +279,13 @@ and leave the stock saved-answer workflow available as a diagnostic.
 
 Static preflight established suite shape and policy coverage. Synthetic
 loopback controls exercised the installed verifier's request and response path.
-Each request contained one intact answer. Control identities and label
-rationales were absent. A correctly shaped canned response passed, while
+Each request contained one distinct intact answer. The final response and
+compact history repeated that answer. Control identities and label rationales
+were absent. A correctly shaped canned response passed, while
 invalid JSON, absent entries, non-boolean verdicts and missing verdict fields
 failed. A null judgment on a negative control left the aggregate fail in
 place and the required behavior-step coverage rejected the run. A subset of
-one case produced zero attempts and policy `insufficient` before provider
+one case produced zero attempts and policy `insufficient_evidence` before provider
 resolution. Native preflight can accept a user-only trajectory, a blank
 requirement, or partial label metadata without the additional frozen fixture
 checks. Offline policy-input probes also admitted an omitted or unexpected
@@ -418,7 +423,9 @@ would be required. No spending limit is established by these estimates.
 
 For a follow-up, first choose a substantially stronger pinned offline judge or
 an independently enforceable billing path. Freeze prompts, thresholds and
-evidence rules before that run. Use the five visible controls as a smoke
+evidence rules before that run. If assessment needs fixture facts, explicitly
+bind them to the judge-visible task and verify captured requests before
+interpreting results. Use the five visible controls as a smoke
 assessment and independently author new held-out cases with dual review and
 adjudication. Include realistic false positives, paraphrases, hidden
 contradictions, necessary abstentions and ordering/security examples with

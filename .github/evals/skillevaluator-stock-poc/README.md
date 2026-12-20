@@ -11,8 +11,9 @@ claims.
 The label rationale in each suite case explains the expected decision against
 the five requirements. The two complete answers must pass, including the
 paraphrase. The reversal, omission and contradiction must fail. The
-[policy](policy.json) requires coverage of all five cases and agreement at
-both the requirement and aggregate levels. The 1.0 Behavior threshold
+[policy](policy.json) sets coverage floors for all five frozen cases and
+zero tolerated measured error rates at the requirement and aggregate
+levels. Check the inventory of attempts and step verdicts separately. The 1.0 Behavior threshold
 requires all five requirements. The 1.0 Overall threshold prevents a clean
 deterministic dimension from compensating for a failed behavior in this
 suite. These thresholds apply only to this PoC.
