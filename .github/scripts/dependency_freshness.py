@@ -38,11 +38,11 @@ GHSA = r"GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}"
 MAX_BYTES = 4 * 1024 * 1024
 MAX_REPORT = 256 * 1024
 MAX_BODY = 60 * 1024
-SETUP_UV_EVALUATION_WORKFLOWS = {
-    ".github/workflows/codex-1691-qualification.yml",
-    ".github/workflows/codex-pilot.yml",
-    ".github/workflows/evaluation-campaign.yml",
-    ".github/workflows/pester-return-qualification.yml",
+SETUP_UV_EVALUATION_GROUPS = {
+    ".github/workflows/codex-1691-qualification.yml": "evaluation-hold",
+    ".github/workflows/codex-pilot.yml": "evaluation-hold",
+    ".github/workflows/evaluation-campaign.yml": "evaluation-hold",
+    ".github/workflows/pester-return-qualification.yml": "pester-return-hold",
 }
 
 
@@ -245,20 +245,21 @@ def inventory(root):
         source = read(root, member)
         for match in re.finditer(r"(?m)^[ \t]*(?:-[ \t]+)?uses:[ \t]+([A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+)@([^\s]+)", source):
             action, revision = match.groups()
-            held = action == "astral-sh/setup-uv" and member in SETUP_UV_EVALUATION_WORKFLOWS
+            evaluation_group = SETUP_UV_EVALUATION_GROUPS.get(member, "") if action == "astral-sh/setup-uv" else ""
             line = source.count("\n", 0, match.start()) + 1
-            actions.setdefault((action, held), []).append((revision, member, line))
+            actions.setdefault((action, evaluation_group), []).append((revision, member, line))
     require(bool(actions), "missing_actions")
     routine_actions = dependabot_scope(root, "github-actions", "/")
-    for (action, held), matches in sorted(actions.items()):
+    for (action, evaluation_group), matches in sorted(actions.items()):
         revisions = {m[0] for m in matches}
         valid = len(revisions) == 1 and all(full(SHA, value) for value in revisions)
         item = dict(id="action-" + action.lower().replace("/", "-"), label=f"Action: {action}",
                     owner="Dependabot routine GitHub Actions version updates" if routine_actions else "Maintainer review",
                     hold=None, group="GitHub Actions",
                     validation="Review the Dependabot PR, action permissions and exact-SHA CI; synchronize the external-action allowlist when required.")
-        if held:
-            item.update(id=item["id"] + "-evaluation-hold", label=f"Action: {action} (evaluation hold)",
+        if evaluation_group:
+            hold_label = "Pester return hold" if evaluation_group == "pester-return-hold" else "evaluation hold"
+            item.update(id=f'{item["id"]}-{evaluation_group}', label=f"Action: {action} ({hold_label})",
                         owner="Maintainer evaluation qualification",
                         hold="These workflow bytes are bound to existing evaluation evidence.",
                         validation="Preserve the workflow bytes or qualify a successor before changing the action pin.")
