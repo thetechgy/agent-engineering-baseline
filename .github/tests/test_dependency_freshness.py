@@ -186,25 +186,33 @@ class FreshnessTests(unittest.TestCase):
     def test_setup_uv_action_inventory_preserves_evaluation_holds(self):
         action = "action-astral-sh-setup-uv"
         _, rows, _ = fresh.inventory(ROOT)
-        routine, held = (next(row for row in rows if row["id"] == key)
-                         for key in (action, action + "-evaluation-hold"))
+        routine, evaluation, pester_return = (
+            next(row for row in rows if row["id"] == key)
+            for key in (action, action + "-evaluation-hold", action + "-pester-return-hold")
+        )
         self.assertTrue(fresh.delegated(routine))
-        self.assertFalse(fresh.delegated(held))
-        self.assertTrue(held["policy"]["hold"])
+        for group in (evaluation, pester_return):
+            self.assertFalse(fresh.delegated(group))
+            self.assertEqual(group["policy"]["owner"], "Maintainer evaluation qualification")
+            self.assertTrue(group["policy"]["hold"])
 
-        held_paths = {f".github/workflows/{name}" for name in (
-            "codex-1691-qualification.yml", "codex-pilot.yml", "evaluation-campaign.yml",
-            "pester-return-qualification.yml",
-        )}
+        evaluation_paths = {
+            ".github/workflows/codex-1691-qualification.yml",
+            ".github/workflows/codex-pilot.yml",
+            ".github/workflows/evaluation-campaign.yml",
+        }
+        pester_return_paths = {".github/workflows/pester-return-qualification.yml"}
         action_paths = {
             path.relative_to(ROOT).as_posix() for path in (ROOT / ".github/workflows").glob("*.y*ml")
             if "uses: astral-sh/setup-uv@" in path.read_text()
         }
-        self.assertEqual({source["path"] for source in routine["sources"]}, action_paths - held_paths)
-        self.assertEqual({source["path"] for source in held["sources"]}, held_paths)
+        self.assertEqual({source["path"] for source in routine["sources"]},
+                         action_paths - evaluation_paths - pester_return_paths)
+        self.assertEqual({source["path"] for source in evaluation["sources"]}, evaluation_paths)
+        self.assertEqual({source["path"] for source in pester_return["sources"]}, pester_return_paths)
 
         root = self.scratch()
-        for group in (routine, held):
+        for group in (routine, evaluation, pester_return):
             revision = group["pin"]["revision"]
             self.assertRegex(revision, r"^[0-9a-f]{40}$")
             for source in group["sources"]:
