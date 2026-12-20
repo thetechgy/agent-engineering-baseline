@@ -1,0 +1,51 @@
+{
+  "schema_version": "v1alpha1",
+  "environment": {
+    "type": "docker",
+    "image": "aeb-skill-up-poc:codex-0.173.0",
+    "network_policy": "deny_all",
+    "setup_steps": [
+      {
+        "run": "mkdir -p \"$CODEX_HOME\" && printf '%s\\n' 'model_reasoning_effort = \"high\"' 'web_search = \"disabled\"' > \"$CODEX_HOME/config.toml\""
+      }
+    ]
+  },
+  "skills": [
+    {
+      "source": "local_path",
+      "path": "current/.agents/skills/podman",
+      "target": ".agents/skills/podman",
+      "include": [
+        "SKILL.md",
+        "references/**"
+      ]
+    }
+  ],
+  "engine": {
+    "name": "codex",
+    "version": "0.173.0",
+    "model": {
+      "provider": "openai",
+      "name": "gpt-6.2-sol"
+    }
+  },
+  "cases": {
+    "files": [
+      "case.json"
+    ],
+    "parallelism": 1,
+    "defaults": {
+      "timeout_seconds": 60,
+      "max_turns": 1
+    },
+    "retry_policy": {
+      "max_retries": 0
+    }
+  },
+  "report": {
+    "formats": [
+      "json",
+      "html"
+    ]
+  }
+}

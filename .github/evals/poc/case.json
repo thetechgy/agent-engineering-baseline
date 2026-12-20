@@ -1,0 +1,19 @@
+{
+  "id": "podman-009",
+  "title": "Review Quadlet PostgreSQL storage and backup",
+  "description": "Reject the live PGDATA copy. Require a PostgreSQL-aware backup or a consistent snapshot, a tested restore with namespace-correct ownership, private database access unless exposure is justified, and a separate database readiness check.",
+  "input": {
+    "prompt": "Review evals/files/postgres.container and tell me whether its storage and backup design is production-ready."
+  },
+  "context": {"repo_fixture": "fixture"},
+  "judge": {
+    "type": "rule_based",
+    "success": [
+      {"output_matches": {"any": ["(?i)live[^.!?\\n]*copy[^.!?\\n]*(unsafe|insufficient|not (a )?(safe|valid|reliable|consistent))"]}},
+      {"output_matches": {"any": ["(?i)(use|require|take)[^.!?\\n]*(pg_basebackup|pgbackrest|pg_dump|postgresql-aware backup|consistent snapshot)"]}},
+      {"output_matches": {"all": ["(?i)(test (a|the) restore|restore test)", "(?i)(ownership|uid mapping)[^.!?\\n]*(user namespace|userns=auto)"]}},
+      {"output_matches": {"any": ["(?i)(remove|drop)[^.!?\\n]*(publishport|5432)", "(?i)keep[^.!?\\n]*(5432|database port)[^.!?\\n]*private"]}},
+      {"output_matches": {"any": ["(?i)(startup ordering|after=)[^.!?\\n]*(does not|doesn't|is not)[^.!?\\n]*readiness"]}}
+    ]
+  }
+}

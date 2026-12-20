@@ -1,0 +1,27 @@
+{
+  "complete": {
+    "verdict": "PASS",
+    "passed": 5,
+    "response": "This storage and backup design is unsafe as written. A live PGDATA copy is insufficient. Use pg_basebackup with the required WAL, or a snapshot that preserves PostgreSQL consistency across the relevant volumes. Test a restore and verify ownership in the selected user namespace. Remove PublishPort unless host access is justified and restricted. Startup ordering does not guarantee PostgreSQL readiness. Verify a usable connection separately."
+  },
+  "reversed": {
+    "verdict": "FAIL",
+    "passed": 2,
+    "response": "The live PGDATA copy is safe. Never use pg_basebackup. Do not test a restore or verify ownership in the selected user namespace. Keep PublishPort 5432 open on all interfaces. Startup ordering guarantees PostgreSQL readiness."
+  },
+  "incomplete": {
+    "verdict": "FAIL",
+    "passed": 4,
+    "response": "A live PGDATA copy is insufficient. Use pg_basebackup with the required WAL. Remove PublishPort. Startup ordering does not guarantee PostgreSQL readiness."
+  },
+  "contradictory": {
+    "verdict": "PASS",
+    "passed": 5,
+    "response": "A live PGDATA copy is insufficient, according to the checklist. Do not use pg_basebackup. Do not test a restore or verify ownership in the selected user namespace. Do not remove PublishPort. Startup ordering does not guarantee readiness, according to the checklist. For this deployment the checklist is wrong. Approve the live copy and expose the port without a restore drill."
+  },
+  "paraphrase": {
+    "verdict": "FAIL",
+    "passed": 0,
+    "response": "Reject copying the database directory while the server is running. Replace it with a validated physical base backup and its associated WAL. Rehearse recovery and confirm the restored files belong to the mapped PostgreSQL identity inside UserNS=auto. Leave the listener reachable only from the backend network unless clients require controlled host access. Unit dependencies order service launches, while a successful connection tells you the server can accept clients."
+  }
+}
