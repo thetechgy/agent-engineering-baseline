@@ -1,0 +1,121 @@
+diff --git a/.github/scripts/private_review_runtime.py b/.github/scripts/private_review_runtime.py
+--- a/.github/scripts/private_review_runtime.py
++++ b/.github/scripts/private_review_runtime.py
+@@ -8,26 +8,30 @@
+ RETAINED_LOCK = 'de37abd87a5603daf2d253ec450f200eab0530ae4b03c852cb2de32e7178142b'
+ RETAINED_SDK3_LOCK = '09f7411cde907ab8b7c2b0b377bc40f6fe3112320863d7d5525eb4e86d753f73'
+ RETAINED_SDK362_LOCK = '090db7db81448d64012b0b1f5225a7266417ebce01ac4c889877d8172b4e314d'
+-LOCK = '579dbd5c3e666f34b64ad952e41587ef181a39073df8b8bd02a5c4c5badd2745'
+-OPENAI_VERSION = '3.63.0'
++RETAINED_SDK363_LOCK = '579dbd5c3e666f34b64ad952e41587ef181a39073df8b8bd02a5c4c5badd2745'
++LOCK = '3296f0106e97716b16e9df8f5cf769a8da86543b19987d5a5396918bbb30a478'
++OPENAI_VERSION = '3.74.1'
+ PYDANTIC_VERSION = '2.14.4'
+ PINS = {'openai': OPENAI_VERSION, 'pydantic': PYDANTIC_VERSION, 'skillevaluator': static_evaluator.VERSION}
+ RETAINED_121 = 'review-121-v1'
+ RETAINED_SDK3_PROFILES = ('review-121-v2', 'review-121-v3')
+ RETAINED_SDK362 = 'review-121-v4'
+ RETAINED_140 = 'review-140-v1'
++RETAINED_140_V2 = 'review-140-v2'
+ RETAINED_OVERLAY = {'openai': '2.54.0', 'pydantic': '2.14.3', 'certifi': '2026.10.23',
+                     'pydantic-core': '2.50.4', 'typing-inspection': '0.4.5', 'httpx': '0.28.1'}
+ SDK362_OVERLAY = {**RETAINED_OVERLAY, 'openai': '3.62.2', 'pydantic': '2.14.4',
+                   'pydantic-core': '2.50.5', 'httpx2': '2.16.2', 'httpcore2': '2.16.2'}
+-OVERLAY = {
+-    **SDK362_OVERLAY, **PINS, 'certifi': '2026.11.20', 'httpx': '0.29.0', 'httpx2': '2.17.2',
++SDK363_OVERLAY = {
++    **SDK362_OVERLAY, 'openai': '3.63.0', 'certifi': '2026.11.20', 'httpx': '0.29.0', 'httpx2': '2.17.2',
+     'httpcore2': '2.17.2', 'idna': '3.21',
+ }
++OVERLAY = {**SDK363_OVERLAY, **PINS, 'httpx2': '2.18.1', 'httpcore2': '2.18.1', 'idna': '3.22',
++           'jiter': '0.20.1'}
+
+
+ def owner(profile):
+-    if profile in ('active', RETAINED_140):
++    if profile in ('active', RETAINED_140, RETAINED_140_V2):
+         return static_evaluator.VERSIONS
+     if profile in (*RETAINED_SDK3_PROFILES, RETAINED_121, RETAINED_SDK362):
+         return static_evaluator.RETAINED_121
+@@ -37,6 +41,8 @@
+ def validator_pins(profile='active'):
+     if profile == 'active':
+         pins = OVERLAY
++    elif profile == RETAINED_140_V2:
++        pins = SDK363_OVERLAY
+     elif profile in (RETAINED_SDK362, RETAINED_140):
+         pins = SDK362_OVERLAY
+     elif profile in RETAINED_SDK3_PROFILES:
+diff --git a/.github/scripts/skill_evidence.py b/.github/scripts/skill_evidence.py
+--- a/.github/scripts/skill_evidence.py
++++ b/.github/scripts/skill_evidence.py
+@@ -83,11 +83,20 @@
+ SCANNER_2137_UNPATCHED, SCANNER_2137_NEXT = scanner_adapters(SCANNER_RUNTIME_2137)
+ SCANNER_RUNTIME = static_evaluator.current_scanner_runtime(SCANNER_RUNTIME_2137)
+ SCANNER_RUNTIME_SEMGREP_1187 = {
+-    **SCANNER_RUNTIME,
+-    'versions': {**SCANNER_RUNTIME['versions'], 'semgrep': '1.187.0'},
++    **SCANNER_RUNTIME_2137,
++    'versions': {**SCANNER_RUNTIME_2137['versions'], 'skillspector': '2.13.8'},
+     'semgrep_lock': 'sha256:401d18c1cc679c04f48b85af731ba0f241f3a998f6bbec2b64214f5dec2d0cb2',
++    'skillspector_lock': 'sha256:854a854a40fc8954c0d77b55b40eda3f10aed73144c2d0959671d8cae3f26d7e',
++    'skillspector_revision': 'd695bf06922eabf07ba2c4bc0c91d4af932c512a',
+ }
+ SCANNER_SEMGREP_1187_UNPATCHED, SCANNER_SEMGREP_1187_NEXT = scanner_adapters(SCANNER_RUNTIME_SEMGREP_1187)
++SCANNER_RUNTIME_SEMGREP_1190_INITIAL = {
++    **SCANNER_RUNTIME_SEMGREP_1187,
++    'versions': {**SCANNER_RUNTIME_SEMGREP_1187['versions'], 'semgrep': '1.190.0'},
++    'semgrep_lock': 'sha256:d58820fa799e7b9807a941b20ec09b4bfc1c3b11aa69119471be6e29748d833d',
++}
++SCANNER_SEMGREP_1190_INITIAL_UNPATCHED, SCANNER_SEMGREP_1190_INITIAL_NEXT = scanner_adapters(
++    SCANNER_RUNTIME_SEMGREP_1190_INITIAL)
+ SCANNER_RUNTIME_CURRENT_UNPATCHED, SCANNER_RUNTIME_NEXT = scanner_adapters(SCANNER_RUNTIME)
+ SCANNER_RUNTIME_STATIC_CANDIDATE = {
+     **SCANNER_RUNTIME_CURRENT_UNPATCHED, 'evaluator_revision': static_evaluator.REVISION,
+@@ -109,6 +118,10 @@
+ SCANNER_2137_RETAINED_STATIC = {**SCANNER_RUNTIME_RETAINED_STATIC, **SCANNER_2137_UNPATCHED}
+ SCANNER_SEMGREP_1187_STATIC = {**SCANNER_RUNTIME_STATIC_CANDIDATE, **SCANNER_SEMGREP_1187_UNPATCHED}
+ SCANNER_SEMGREP_1187_RETAINED_STATIC = {**SCANNER_RUNTIME_RETAINED_STATIC, **SCANNER_SEMGREP_1187_UNPATCHED}
++SCANNER_SEMGREP_1190_INITIAL_STATIC = {**SCANNER_RUNTIME_STATIC_CANDIDATE, **SCANNER_SEMGREP_1190_INITIAL_UNPATCHED}
++SCANNER_SEMGREP_1190_INITIAL_RETAINED_STATIC = {
++    **SCANNER_RUNTIME_RETAINED_STATIC, **SCANNER_SEMGREP_1190_INITIAL_UNPATCHED,
++}
+ SCANNER_121_STATIC_RUNTIMES = tuple({
+     **runtime, 'evaluator_revision': static_evaluator.RETAINED_121['evaluator_revision'],
+     'adapter_patch': 'sha256:' + static_evaluator.RETAINED_121_SCANNER_PATCH,
+@@ -116,18 +129,20 @@
+ STATIC_SCANNER_RUNTIMES = (SCANNER_2136_INITIAL_STATIC, SCANNER_2137_RETAINED_STATIC,
+                            SCANNER_2136_RETAINED_STATIC, SCANNER_RUNTIME_RETAINED_STATIC,
+                            SCANNER_SEMGREP_1187_STATIC, SCANNER_SEMGREP_1187_RETAINED_STATIC,
++                           SCANNER_SEMGREP_1190_INITIAL_STATIC, SCANNER_SEMGREP_1190_INITIAL_RETAINED_STATIC,
+                            *SCANNER_121_STATIC_RUNTIMES,
+                            SCANNER_RUNTIME_STATIC_CANDIDATE)
+ RELEASED_SCANNER_RUNTIMES = (SCANNER_2134_NEXT, SCANNER_2136_INITIAL_NEXT, SCANNER_2136_NEXT,
+-                             SCANNER_2137_NEXT, SCANNER_SEMGREP_1187_NEXT, SCANNER_RUNTIME_NEXT,
++                             SCANNER_2137_NEXT, SCANNER_SEMGREP_1187_NEXT, SCANNER_SEMGREP_1190_INITIAL_NEXT, SCANNER_RUNTIME_NEXT,
+                              *STATIC_SCANNER_RUNTIMES)
+ CAVEAT_SCANNER_RUNTIMES = (SCANNER_RUNTIME_PREVIOUS, SCANNER_RUNTIME_2134,
+                            SCANNER_RUNTIME_2136_INITIAL, SCANNER_RUNTIME_2136, SCANNER_RUNTIME_2137,
+-                           SCANNER_RUNTIME_SEMGREP_1187, SCANNER_RUNTIME,
++                           SCANNER_RUNTIME_SEMGREP_1187, SCANNER_RUNTIME_SEMGREP_1190_INITIAL, SCANNER_RUNTIME,
+                            *RELEASED_SCANNER_RUNTIMES)
+ SCANNER_RUNTIMES = (SCANNER_RUNTIME_UNPATCHED, SCANNER_2134_UNPATCHED,
+                     SCANNER_2136_INITIAL_UNPATCHED, SCANNER_2136_UNPATCHED, SCANNER_2137_UNPATCHED,
+-                    SCANNER_SEMGREP_1187_UNPATCHED, SCANNER_RUNTIME_CURRENT_UNPATCHED,
++                    SCANNER_SEMGREP_1187_UNPATCHED, SCANNER_SEMGREP_1190_INITIAL_UNPATCHED,
++                    SCANNER_RUNTIME_CURRENT_UNPATCHED,
+                     *CAVEAT_SCANNER_RUNTIMES)
+
+ ROOT = Path(__file__).resolve().parents[2]
+diff --git a/.github/scripts/static_evaluator.py b/.github/scripts/static_evaluator.py
+--- a/.github/scripts/static_evaluator.py
++++ b/.github/scripts/static_evaluator.py
+@@ -40,7 +40,7 @@
+     return {
+         **previous,
+         'versions': {**previous['versions'], 'semgrep': '1.190.0', 'skillspector': '2.13.8'},
+-        'semgrep_lock': 'sha256:d58820fa799e7b9807a941b20ec09b4bfc1c3b11aa69119471be6e29748d833d',
++        'semgrep_lock': 'sha256:6825ca61642972d2c2b224e65f7c99e95d8b7a9343a80e8b7c7e84ad02af3f5d',
+         'skillspector_lock': 'sha256:854a854a40fc8954c0d77b55b40eda3f10aed73144c2d0959671d8cae3f26d7e',
+         'skillspector_revision': 'd695bf06922eabf07ba2c4bc0c91d4af932c512a',
+     }

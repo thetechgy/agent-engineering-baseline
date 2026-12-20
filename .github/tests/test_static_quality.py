@@ -111,7 +111,7 @@ class StaticQualityRoutingTests(unittest.TestCase):
 
         at = '2026-11-20T00:00:00Z'
         runtimes = (evidence.SCANNER_2136_INITIAL_STATIC, evidence.SCANNER_SEMGREP_1187_STATIC,
-                    evidence.SCANNER_RUNTIME_STATIC_CANDIDATE)
+                    evidence.SCANNER_SEMGREP_1190_INITIAL_STATIC, evidence.SCANNER_RUNTIME_STATIC_CANDIDATE)
         for runtime in runtimes:
             with self.subTest(lock=runtime['semgrep_lock']):
                 pins = owner.STATIC_OWNERS[runtime['evaluator_revision']]
@@ -140,7 +140,8 @@ class StaticQualityRoutingTests(unittest.TestCase):
                     history.validate(snapshot)
 
         active = evidence.SCANNER_RUNTIME_STATIC_CANDIDATE
-        for invalid in (evidence.SCANNER_2136_INITIAL_NEXT, dict(active, semgrep_lock='sha256:' + 'a' * 64)):
+        for invalid in (evidence.SCANNER_2136_INITIAL_NEXT, evidence.SCANNER_SEMGREP_1190_INITIAL_RETAINED_STATIC,
+                        dict(active, semgrep_lock='sha256:' + 'a' * 64)):
             with self.subTest(lock=invalid['semgrep_lock']):
                 record['scanner_runtime'] = invalid
                 with self.assertRaisesRegex(ValueError, 'scanner runtime|Scanner adapter'):

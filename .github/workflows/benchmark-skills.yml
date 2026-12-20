@@ -92,6 +92,10 @@ jobs:
         if: github.ref != 'refs/heads/main'
         working-directory: trusted
         run: bash .github/scripts/setup-static-evaluator.sh review-retained-140
+      - name: Install retained SkillEvaluator 1.4.0 and OpenAI 3.63.0 review validator
+        if: github.ref != 'refs/heads/main'
+        working-directory: trusted
+        run: bash .github/scripts/setup-static-evaluator.sh review-retained-140-sdk363
       - name: Validate reviewed feature revision without inference
         if: github.ref != 'refs/heads/main'
         timeout-minutes: 25

@@ -1,7 +1,7 @@
 diff --git a/.github/scripts/skill_evidence.py b/.github/scripts/skill_evidence.py
 --- a/.github/scripts/skill_evidence.py
 +++ b/.github/scripts/skill_evidence.py
-@@ -71,6 +71,25 @@
+@@ -71,6 +71,32 @@
  SCANNER_2134_UNPATCHED, SCANNER_2134_NEXT = scanner_adapters(SCANNER_RUNTIME_2134)
  SCANNER_2136_INITIAL_UNPATCHED, SCANNER_2136_INITIAL_NEXT = scanner_adapters(
      SCANNER_RUNTIME_2136_INITIAL)
@@ -24,10 +24,17 @@ diff --git a/.github/scripts/skill_evidence.py b/.github/scripts/skill_evidence.
 +    'skillspector_revision': 'd695bf06922eabf07ba2c4bc0c91d4af932c512a',
 +}
 +SCANNER_SEMGREP_1187_UNPATCHED, SCANNER_SEMGREP_1187_NEXT = scanner_adapters(SCANNER_RUNTIME_SEMGREP_1187)
++SCANNER_RUNTIME_SEMGREP_1190_INITIAL = {
++    **SCANNER_RUNTIME_SEMGREP_1187,
++    'versions': {**SCANNER_RUNTIME_SEMGREP_1187['versions'], 'semgrep': '1.190.0'},
++    'semgrep_lock': 'sha256:d58820fa799e7b9807a941b20ec09b4bfc1c3b11aa69119471be6e29748d833d',
++}
++SCANNER_SEMGREP_1190_INITIAL_UNPATCHED, SCANNER_SEMGREP_1190_INITIAL_NEXT = scanner_adapters(
++    SCANNER_RUNTIME_SEMGREP_1190_INITIAL)
  SCANNER_RUNTIME_CURRENT_UNPATCHED, SCANNER_RUNTIME_NEXT = scanner_adapters(SCANNER_RUNTIME)
  SCANNER_RUNTIME_STATIC_CANDIDATE = {
      **SCANNER_RUNTIME_CURRENT_UNPATCHED, 'evaluator_revision': static_evaluator.REVISION,
-@@ -82,15 +101,35 @@
+@@ -82,15 +108,41 @@
  SCANNER_2136_INITIAL_STATIC = {
      **SCANNER_2136_INITIAL_UNPATCHED, 'evaluator_revision': static_evaluator.RETAINED['evaluator_revision']
  }
@@ -42,6 +49,10 @@ diff --git a/.github/scripts/skill_evidence.py b/.github/scripts/skill_evidence.
 +SCANNER_2137_RETAINED_STATIC = {**SCANNER_RUNTIME_RETAINED_STATIC, **SCANNER_2137_UNPATCHED}
 +SCANNER_SEMGREP_1187_STATIC = {**SCANNER_RUNTIME_STATIC_CANDIDATE, **SCANNER_SEMGREP_1187_UNPATCHED}
 +SCANNER_SEMGREP_1187_RETAINED_STATIC = {**SCANNER_RUNTIME_RETAINED_STATIC, **SCANNER_SEMGREP_1187_UNPATCHED}
++SCANNER_SEMGREP_1190_INITIAL_STATIC = {**SCANNER_RUNTIME_STATIC_CANDIDATE, **SCANNER_SEMGREP_1190_INITIAL_UNPATCHED}
++SCANNER_SEMGREP_1190_INITIAL_RETAINED_STATIC = {
++    **SCANNER_RUNTIME_RETAINED_STATIC, **SCANNER_SEMGREP_1190_INITIAL_UNPATCHED,
++}
 +SCANNER_121_STATIC_RUNTIMES = tuple({
 +    **runtime, 'evaluator_revision': static_evaluator.RETAINED_121['evaluator_revision'],
 +    'adapter_patch': 'sha256:' + static_evaluator.RETAINED_121_SCANNER_PATCH,
@@ -49,25 +60,27 @@ diff --git a/.github/scripts/skill_evidence.py b/.github/scripts/skill_evidence.
 +STATIC_SCANNER_RUNTIMES = (SCANNER_2136_INITIAL_STATIC, SCANNER_2137_RETAINED_STATIC,
 +                           SCANNER_2136_RETAINED_STATIC, SCANNER_RUNTIME_RETAINED_STATIC,
 +                           SCANNER_SEMGREP_1187_STATIC, SCANNER_SEMGREP_1187_RETAINED_STATIC,
++                           SCANNER_SEMGREP_1190_INITIAL_STATIC, SCANNER_SEMGREP_1190_INITIAL_RETAINED_STATIC,
 +                           *SCANNER_121_STATIC_RUNTIMES,
                             SCANNER_RUNTIME_STATIC_CANDIDATE)
 -RELEASED_SCANNER_RUNTIMES = (SCANNER_2134_NEXT, SCANNER_2136_INITIAL_NEXT, SCANNER_RUNTIME_NEXT,
 +RELEASED_SCANNER_RUNTIMES = (SCANNER_2134_NEXT, SCANNER_2136_INITIAL_NEXT, SCANNER_2136_NEXT,
-+                             SCANNER_2137_NEXT, SCANNER_SEMGREP_1187_NEXT, SCANNER_RUNTIME_NEXT,
++                             SCANNER_2137_NEXT, SCANNER_SEMGREP_1187_NEXT, SCANNER_SEMGREP_1190_INITIAL_NEXT, SCANNER_RUNTIME_NEXT,
                               *STATIC_SCANNER_RUNTIMES)
  CAVEAT_SCANNER_RUNTIMES = (SCANNER_RUNTIME_PREVIOUS, SCANNER_RUNTIME_2134,
 -                           SCANNER_RUNTIME_2136_INITIAL, SCANNER_RUNTIME,
 +                           SCANNER_RUNTIME_2136_INITIAL, SCANNER_RUNTIME_2136, SCANNER_RUNTIME_2137,
-+                           SCANNER_RUNTIME_SEMGREP_1187, SCANNER_RUNTIME,
++                           SCANNER_RUNTIME_SEMGREP_1187, SCANNER_RUNTIME_SEMGREP_1190_INITIAL, SCANNER_RUNTIME,
                             *RELEASED_SCANNER_RUNTIMES)
  SCANNER_RUNTIMES = (SCANNER_RUNTIME_UNPATCHED, SCANNER_2134_UNPATCHED,
 -                    SCANNER_2136_INITIAL_UNPATCHED, SCANNER_RUNTIME_CURRENT_UNPATCHED,
 +                    SCANNER_2136_INITIAL_UNPATCHED, SCANNER_2136_UNPATCHED, SCANNER_2137_UNPATCHED,
-+                    SCANNER_SEMGREP_1187_UNPATCHED, SCANNER_RUNTIME_CURRENT_UNPATCHED,
++                    SCANNER_SEMGREP_1187_UNPATCHED, SCANNER_SEMGREP_1190_INITIAL_UNPATCHED,
++                    SCANNER_RUNTIME_CURRENT_UNPATCHED,
                      *CAVEAT_SCANNER_RUNTIMES)
 
  ROOT = Path(__file__).resolve().parents[2]
-@@ -2304,6 +2343,8 @@
+@@ -2304,6 +2356,8 @@
                  and versions.get('skillspector_revision') == versions['scanner_runtime']['skillspector_revision'],
                  'Unsupported or contradictory scanner provenance')
      elif versions.get('skillspector_revision') in (SCANNER_RUNTIME_2134['skillspector_revision'],
@@ -76,7 +89,7 @@ diff --git a/.github/scripts/skill_evidence.py b/.github/scripts/skill_evidence.
                                                   SCANNER_RUNTIME['skillspector_revision']):
          require(False, 'Missing scanner runtime provenance')
      if versions.get('producer_profile') in static_evaluator.STATIC_PRODUCERS:
-@@ -3360,11 +3401,11 @@
+@@ -3360,11 +3414,11 @@
      require(type(native['incomplete_scans']) is list and len(native['incomplete_scans']) <= 100, 'Scanner limit')
      for scanner in native['incomplete_scans']:
          token(scanner)
@@ -90,7 +103,7 @@ diff --git a/.github/scripts/skill_evidence.py b/.github/scripts/skill_evidence.
          from skillevaluator.reporting.base import passes_required_gate
          released_gates = [passes_required_gate(result) for result in reports.released_static_results(native)]
      else:
-@@ -3509,8 +3550,9 @@
+@@ -3509,8 +3563,9 @@
          if released:
              data['policy'] = make_policy(
                  {key: versions[key] for key in ('evaluator_revision', 'harbor', 'python')},

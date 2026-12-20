@@ -1147,7 +1147,7 @@ class ReviewTests(unittest.TestCase):
                 review.main(["validate", *self.args, "--review", str(old_path)])
 
     def test_pin_and_strict_schema(self):
-        self.assertEqual(review.versions()["openai"], "3.63.0")
+        self.assertEqual(review.versions()["openai"], "3.74.1")
         schema = review.schema()
         for row in [schema, *schema["$defs"].values()]:
             if row.get("type") == "object":
