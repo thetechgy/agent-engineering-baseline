@@ -1,0 +1,96 @@
+name: Stock SkillEvaluator PoC
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/evals/skillevaluator-stock-poc/**'
+      - '.github/workflows/skillevaluator-stock-poc.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    name: SkillEvaluator offline suite and report
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.12'
+          enable-cache: false
+      - name: Install the reviewed wheel with upstream locked dependencies
+        env:
+          SKILLEVALUATOR_VERSION: '1.5.0'
+          SKILLEVALUATOR_REVISION: '29deb79c358789b415f474922db81139fb5b1f3e'
+        run: |
+          runtime="$RUNNER_TEMP/skillevaluator-stock"
+          mkdir "$runtime"
+          cd "$runtime"
+          source_url="https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/$SKILLEVALUATOR_REVISION"
+          for file in pyproject.toml uv.lock; do
+            curl --fail --silent --show-error --location --proto '=https' --max-time 60 \
+              --output "$file" "$source_url/$file"
+          done
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 \
+            --output browser_navigation_fixtures.py "$source_url/tests/reporting/browser_navigation_fixtures.py"
+          wheel="skillevaluator-${SKILLEVALUATOR_VERSION}-py3-none-any.whl"
+          wheel_url='https://files.pythonhosted.org/packages/7c/4a/5d082ddbf23447e225f4eff15698184395ba1c06c20cda77a614a0d5f09e'
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 \
+            --output "$wheel" "$wheel_url/$wheel"
+          sha256sum --check --strict <<EOF
+          a5106d12a37debc71ae339d8a240d11a957402d23c80c28244d099ebfec1a5d6  pyproject.toml
+          c58506d5aad9c4e8a4068b630e697236954e96f5429c036a87d2a8e63b0d6fca  uv.lock
+          c6d287e2f82f8eb133748327a1343755190c61d267f0e9a29db5717fa7edbb49  browser_navigation_fixtures.py
+          9acde4d2cd2012f4964edfdc0b56a0e4781a49a9b8aca5994ab6dbe073171d3b  $wheel
+          EOF
+          uv --no-config export --frozen --offline --no-dev --no-emit-project --output-file requirements.txt
+          printf '%s --hash=sha256:%s\n' "$runtime/$wheel" \
+            '9acde4d2cd2012f4964edfdc0b56a0e4781a49a9b8aca5994ab6dbe073171d3b' >> requirements.txt
+          uv --no-config venv --offline --python /usr/bin/python3 venv
+          uv --no-config pip sync --default-index 'https://pypi.org/simple' --only-binary :all: \
+            --require-hashes --python venv/bin/python requirements.txt
+      - name: Check native preflight and render the upstream synthetic report
+        working-directory: .github/evals/skillevaluator-stock-poc
+        run: |
+          output="$RUNNER_TEMP/skillevaluator-stock-receipts"
+          mkdir "$output"
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups --no-new-privs \
+            env -i PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 \
+            bash -eu -o pipefail -c '
+              runtime="$1"
+              cli="$runtime/venv/bin/skillevaluator"
+              output="$2"
+              "$cli" --version
+              "$cli" tier3 validate-grader . --check-suite --qualification-policy policy.json --json |
+                tee "$output/ready.json"
+              jq -e ".status == \"valid\" and .cases == 5 and .qualification.status == \"ready\"" "$output/ready.json"
+              status=0
+              "$cli" tier3 validate-grader . --case answer-01 --qualification-policy policy.json \
+                --output "$output/incomplete" > "$output/incomplete.txt" || status=$?
+              cat "$output/incomplete.txt"
+              test "$status" -eq 1
+              jq -e ".execution_status == \"not_run\" and .attempts == [] and
+                .qualification.status == \"insufficient_evidence\"" "$output/incomplete/grader-validation.json"
+              "$runtime/venv/bin/python" -B -c \
+                "import pathlib, runpy, sys; runpy.run_path(sys.argv[1])[\"render_fixtures\"](pathlib.Path(sys.argv[2]))" \
+                "$runtime/browser_navigation_fixtures.py" "$output/SYNTHETIC-report"
+              test -s "$output/SYNTHETIC-report/full.html"
+            ' bash "$RUNNER_TEMP/skillevaluator-stock" "$output"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skillevaluator-stock-native-receipts
+          path: |
+            ${{ runner.temp }}/skillevaluator-stock-receipts/ready.json
+            ${{ runner.temp }}/skillevaluator-stock-receipts/incomplete.txt
+            ${{ runner.temp }}/skillevaluator-stock-receipts/incomplete/grader-validation.json
+            ${{ runner.temp }}/skillevaluator-stock-receipts/SYNTHETIC-report/full.html
+          if-no-files-found: error
+          retention-days: 7
