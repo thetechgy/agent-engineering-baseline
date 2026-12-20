@@ -40,7 +40,7 @@ def current_scanner_runtime(previous):
     return {
         **previous,
         'versions': {**previous['versions'], 'semgrep': '1.190.0', 'skillspector': '2.13.8'},
-        'semgrep_lock': 'sha256:d58820fa799e7b9807a941b20ec09b4bfc1c3b11aa69119471be6e29748d833d',
+        'semgrep_lock': 'sha256:6825ca61642972d2c2b224e65f7c99e95d8b7a9343a80e8b7c7e84ad02af3f5d',
         'skillspector_lock': 'sha256:854a854a40fc8954c0d77b55b40eda3f10aed73144c2d0959671d8cae3f26d7e',
         'skillspector_revision': 'd695bf06922eabf07ba2c4bc0c91d4af932c512a',
     }

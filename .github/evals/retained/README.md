@@ -94,3 +94,8 @@ with OpenAI 3.62.2.
 The review-140-v2 overlay extends review-140-v1 with the OpenAI 3.63.0
 runtime and the Semgrep 1.190.0 static report identity. Its manifest binds
 the original source revision, overlay bytes, and patch digest.
+
+The review-140-v3 overlay extends review-140-v2 with the OpenAI 3.74.1
+runtime and the refreshed Semgrep 1.190.0 lock identity. It admits both
+reviewed Semgrep 1.190.0 lock digests for their recorded producers.
+Review-140-v2 retains its original archive and OpenAI 3.63.0 interpreter.

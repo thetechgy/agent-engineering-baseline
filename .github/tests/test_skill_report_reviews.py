@@ -98,18 +98,38 @@ assert record['availability']['status'] == 'incomplete'
 if sys.argv[3] == '1.190.0':
     record['scanner_runtime'] = evidence.SCANNER_SEMGREP_1187_STATIC
     evidence.validate_public(record)
+
+def reject(candidate):
+    record['scanner_runtime'] = candidate
+    try:
+        evidence.validate_public(record)
+    except ValueError:
+        return
+    raise AssertionError('Admitted a scanner lock under an unsupported identity')
+
+profile, active_lock = sys.argv[4:6]
+if profile == 'review-140-v2':
+    assert runtime['semgrep_lock'] != active_lock
+    reject(dict(runtime, semgrep_lock=active_lock))
+elif profile == 'review-140-v3':
+    assert runtime['semgrep_lock'] == active_lock
+    record['scanner_runtime'] = evidence.SCANNER_SEMGREP_1190_INITIAL_STATIC
+    evidence.validate_public(record)
+    reject(evidence.SCANNER_SEMGREP_1190_INITIAL_RETAINED_STATIC)
+    reject(dict(runtime, semgrep_lock='sha256:' + 'a' * 64))
 """
         for profile, skillspector, semgrep in (
             (snapshot.V121_V2_PROFILE, '2.13.7', '1.187.0'),
             (snapshot.V121_V3_PROFILE, '2.13.7', '1.187.0'),
             (snapshot.V121_V4_PROFILE, '2.13.8', '1.187.0'),
             (snapshot.V140_PROFILE, '2.13.8', '1.187.0'),
+            (snapshot.V140_V2_PROFILE, '2.13.8', '1.190.0'),
             (snapshot.ACTIVE_PROFILE, '2.13.8', '1.190.0'),
         ):
             with self.subTest(profile=profile):
                 scripts = snapshot.unpack(self.root / profile, profile)
                 command = [attachments.validator_python(profile), '-I', '-B', '-c', child, str(scripts),
-                           skillspector, semgrep]
+                           skillspector, semgrep, profile, record['scanner_runtime']['semgrep_lock']]
                 result = subprocess.run(command, input=evidence.encoded(record), capture_output=True, timeout=60)
                 self.assertEqual(result.returncode, 0, result.stderr.decode())
 
@@ -145,7 +165,8 @@ if sys.argv[3] == '1.190.0':
                                 (snapshot.V121_V2_PROFILE, 'V121_V2_OVERLAY'),
                                 (snapshot.V121_V3_PROFILE, 'V121_V3_OVERLAY'),
                                 (snapshot.V121_V4_PROFILE, 'V121_V4_OVERLAY'),
-                                (snapshot.V140_PROFILE, 'V140_OVERLAY'), (snapshot.ACTIVE_PROFILE, 'ACTIVE_OVERLAY')):
+                                (snapshot.V140_PROFILE, 'V140_OVERLAY'), (snapshot.V140_V2_PROFILE, 'V140_V2_OVERLAY'),
+                                (snapshot.ACTIVE_PROFILE, 'ACTIVE_OVERLAY')):
             with self.subTest(profile=profile):
                 changed = self.root / 'changed.zip'
                 changed.write_bytes(getattr(snapshot, member).read_bytes() + b'changed')
@@ -163,6 +184,7 @@ if sys.argv[3] == '1.190.0':
 
         cases = (('current-v5', False, ACTIVE_PROFILE), ('gh-89f46f0', False, ACTIVE_PROFILE),
                  (None, True, ACTIVE_PROFILE), ('current-v5', False, snapshot.V140_PROFILE),
+                 ('current-v5', False, snapshot.V140_V2_PROFILE),
                  ('current-v5', False, snapshot.V121_PROFILE),
                  (None, True, snapshot.V121_V2_PROFILE),
                  ('current-v5', False, snapshot.V121_V3_PROFILE),
@@ -217,10 +239,13 @@ target = Path(sys.argv[3])
                 save = fixture / 'skill-review.json'
                 release_review = evidence.read_json(save)
                 self.assertEqual(emitted['implementation_digest'], release_review['provenance']['implementation_digest'])
-                self.assertEqual(release_review['provenance']['versions']['skillevaluator'],
-                                 '1.4.0' if profile in (ACTIVE_PROFILE, snapshot.V140_PROFILE) else '1.2.1' if profile in (
-                                     snapshot.V121_PROFILE, snapshot.V121_V2_PROFILE,
-                                     snapshot.V121_V3_PROFILE, snapshot.V121_V4_PROFILE) else '1.0.1')
+                released_140 = (ACTIVE_PROFILE, snapshot.V140_PROFILE, snapshot.V140_V2_PROFILE)
+                released_121 = (snapshot.V121_PROFILE, snapshot.V121_V2_PROFILE,
+                                snapshot.V121_V3_PROFILE, snapshot.V121_V4_PROFILE)
+                expected_release = '1.4.0' if profile in released_140 else '1.2.1' if profile in released_121 else '1.0.1'
+                self.assertEqual(release_review['provenance']['versions']['skillevaluator'], expected_release)
+                if profile == snapshot.V140_V2_PROFILE:
+                    self.assertEqual(release_review['provenance']['versions']['openai'], '3.63.0')
                 self.assertEqual(subprocess.run([*command, 'validate', *args, '--review', str(save)],
                     env=env, capture_output=True, timeout=45).returncode, 0)
                 if key == 'current-v5' and profile == ACTIVE_PROFILE:

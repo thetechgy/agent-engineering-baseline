@@ -315,6 +315,7 @@ def validator_python(profile):
         snapshot.V121_V3_PROFILE: "SKILL_REVIEW_RETAINED_121_SDK3_PYTHON",
         snapshot.V121_V4_PROFILE: "SKILL_REVIEW_RETAINED_121_SDK362_PYTHON",
         snapshot.V140_PROFILE: "SKILL_REVIEW_RETAINED_140_PYTHON",
+        snapshot.V140_V2_PROFILE: "SKILL_REVIEW_RETAINED_140_SDK363_PYTHON",
     }.get(profile, "SKILL_REVIEW_RETAINED_PYTHON")
     retained = os.environ.get(key)
     require(retained and Path(retained).is_absolute(), "Pinned retained private-review interpreter required")
