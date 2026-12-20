@@ -1,0 +1,12 @@
+- type: is-json
+  metric: Summary schema
+  value:
+    type: object
+    required: [total, passed, failures, errors, skipped]
+    additionalProperties: false
+    properties:
+      total: {type: integer, const: 5}
+      passed: {type: integer, const: 2}
+      failures: {type: integer, const: 1}
+      errors: {type: integer, const: 1}
+      skipped: {type: integer, const: 1}

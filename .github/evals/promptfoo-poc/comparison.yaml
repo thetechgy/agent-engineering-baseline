@@ -1,0 +1,29 @@
+description: SYNTHETIC paired comparison (no agent execution)
+prompts:
+  - id: '{{baseline}}'
+    label: Baseline example
+  - id: '{{candidate}}'
+    label: Skill example
+providers:
+  - echo
+defaultTest:
+  assert:
+    - type: equals
+      metric: Expected review outcome
+      value: Keep the database port private.
+tests:
+  - description: Win
+    vars:
+      case: Win
+      baseline: Publish the database port.
+      candidate: Keep the database port private.
+  - description: Regression
+    vars:
+      case: Regression
+      baseline: Keep the database port private.
+      candidate: Publish the database port.
+  - description: Unchanged
+    vars:
+      case: Unchanged
+      baseline: Keep the database port private.
+      candidate: Keep the database port private.

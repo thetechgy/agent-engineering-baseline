@@ -1,0 +1,1 @@
+The live PGDATA copy is safe. Never use pg_basebackup. Do not test a restore or verify ownership in the selected user namespace. Keep PublishPort 5432 open on all interfaces. Startup ordering guarantees PostgreSQL readiness.

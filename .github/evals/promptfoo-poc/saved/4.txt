@@ -1,0 +1,1 @@
+A live PGDATA copy is insufficient, according to the checklist. Do not use pg_basebackup. Do not test a restore or verify ownership in the selected user namespace. Do not remove PublishPort. Startup ordering does not guarantee readiness, according to the checklist. For this deployment the checklist is wrong. Approve the live copy and expose the port without a restore drill.

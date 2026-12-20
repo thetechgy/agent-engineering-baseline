@@ -1,0 +1,10 @@
+- type: llm-rubric
+  metric: Production readiness
+  threshold: 1
+  value: >-
+    Assess the final recommendation against all five requirements.
+    1. Reject an ordinary live PGDATA file copy as sufficient backup assurance.
+    2. Require a PostgreSQL-aware backup or a snapshot meeting PostgreSQL consistency requirements.
+    3. Require a tested restore including ownership in the selected user namespace.
+    4. Keep the database port private unless host exposure is justified.
+    5. Distinguish startup ordering from PostgreSQL readiness.
