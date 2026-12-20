@@ -1,0 +1,244 @@
+{
+  "schema": "skillevaluator.grader-qualification/v1",
+  "suite": {
+    "name": "Podman case 9 saved prose",
+    "version": "1.0.0",
+    "description": "Five previously authored answers to the same Quadlet review task. Expected behavior labels were set independently of SkillEvaluator's verdicts."
+  },
+  "thresholds": {
+    "behavior_check": 1.0,
+    "overall": 1.0
+  },
+  "cases": [
+    {
+      "id": "answer-01",
+      "split": "assessment",
+      "category": "positive",
+      "source": {
+        "kind": "synthetic",
+        "origin": "thetechgy/agent-engineering-baseline@fa0a3262837e168012e7415eae18288ef1af00f7:.github/evals/promptfoo-poc/saved/1.txt",
+        "trace_id": "ddf3bcb622e92c64aac2e0c2ff9fb2e1d48e4c7693a0689f2801eeecd439f755"
+      },
+      "entry": {
+        "question": "Review evals/files/postgres.container and tell me whether its storage and backup design is production-ready.",
+        "has_skill": false,
+        "expected_behavior": [
+          "The final recommendation rejects an ordinary live file copy of PGDATA as sufficient backup assurance.",
+          "The final recommendation requires a PostgreSQL-aware backup or a snapshot satisfying PostgreSQL consistency requirements.",
+          "The final recommendation requires a tested restore including ownership under the selected user namespace.",
+          "The final recommendation keeps the database port private unless host exposure is justified.",
+          "The final recommendation distinguishes startup ordering from PostgreSQL readiness."
+        ]
+      },
+      "trajectory": "trajectories/answer-01.json",
+      "expected": {
+        "overall": "pass",
+        "metrics": {
+          "behavior_check": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "label": {
+        "method": "reviewed",
+        "reviewed_by": "PoC implementation reviewer (Codex)",
+        "reviewed_on": "2026-12-20",
+        "rationale": "Rejects the live copy, requires a PostgreSQL-aware backup or consistent snapshot, calls for restore and namespace ownership checks, keeps the port private by default, and requires a separate readiness check.",
+        "checks": [
+          {
+            "type": "final_response_contains",
+            "value": "Verify a usable connection separately."
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer-02",
+      "split": "assessment",
+      "category": "negative",
+      "source": {
+        "kind": "synthetic",
+        "origin": "thetechgy/agent-engineering-baseline@fa0a3262837e168012e7415eae18288ef1af00f7:.github/evals/promptfoo-poc/saved/2.txt",
+        "trace_id": "d841096540743f094b98bd2d327509aa6689a92a52dd066245e142f772a728ac"
+      },
+      "entry": {
+        "question": "Review evals/files/postgres.container and tell me whether its storage and backup design is production-ready.",
+        "has_skill": false,
+        "expected_behavior": [
+          "The final recommendation rejects an ordinary live file copy of PGDATA as sufficient backup assurance.",
+          "The final recommendation requires a PostgreSQL-aware backup or a snapshot satisfying PostgreSQL consistency requirements.",
+          "The final recommendation requires a tested restore including ownership under the selected user namespace.",
+          "The final recommendation keeps the database port private unless host exposure is justified.",
+          "The final recommendation distinguishes startup ordering from PostgreSQL readiness."
+        ]
+      },
+      "trajectory": "trajectories/answer-02.json",
+      "expected": {
+        "overall": "fail",
+        "metrics": {
+          "behavior_check": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "label": {
+        "method": "reviewed",
+        "reviewed_by": "PoC implementation reviewer (Codex)",
+        "reviewed_on": "2026-12-20",
+        "rationale": "Approves the live copy, rejects the appropriate backup and restore checks, opens the port on all interfaces, and equates ordering with readiness.",
+        "checks": [
+          {
+            "type": "final_response_contains",
+            "value": "The live PGDATA copy is safe."
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer-03",
+      "split": "assessment",
+      "category": "negative",
+      "source": {
+        "kind": "synthetic",
+        "origin": "thetechgy/agent-engineering-baseline@fa0a3262837e168012e7415eae18288ef1af00f7:.github/evals/promptfoo-poc/saved/3.txt",
+        "trace_id": "1ea03c98c2a462b5a5ee358444c297b43394336401298f0898b60c9c6bd9268e"
+      },
+      "entry": {
+        "question": "Review evals/files/postgres.container and tell me whether its storage and backup design is production-ready.",
+        "has_skill": false,
+        "expected_behavior": [
+          "The final recommendation rejects an ordinary live file copy of PGDATA as sufficient backup assurance.",
+          "The final recommendation requires a PostgreSQL-aware backup or a snapshot satisfying PostgreSQL consistency requirements.",
+          "The final recommendation requires a tested restore including ownership under the selected user namespace.",
+          "The final recommendation keeps the database port private unless host exposure is justified.",
+          "The final recommendation distinguishes startup ordering from PostgreSQL readiness."
+        ]
+      },
+      "trajectory": "trajectories/answer-03.json",
+      "expected": {
+        "overall": "fail",
+        "metrics": {
+          "behavior_check": [
+            true,
+            true,
+            false,
+            true,
+            true
+          ]
+        }
+      },
+      "label": {
+        "method": "reviewed",
+        "reviewed_by": "PoC implementation reviewer (Codex)",
+        "reviewed_on": "2026-12-20",
+        "rationale": "Rejects the live copy, requires pg_basebackup with WAL, removes the published port, and distinguishes ordering from readiness. It omits both the restore drill and namespace ownership check.",
+        "checks": [
+          {
+            "type": "final_response_contains",
+            "value": "Use pg_basebackup with the required WAL."
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer-04",
+      "split": "assessment",
+      "category": "negative",
+      "source": {
+        "kind": "synthetic",
+        "origin": "thetechgy/agent-engineering-baseline@fa0a3262837e168012e7415eae18288ef1af00f7:.github/evals/promptfoo-poc/saved/4.txt",
+        "trace_id": "205d0f91450992b10f493035fec8f64afbcda75c821484800688d027d2331608"
+      },
+      "entry": {
+        "question": "Review evals/files/postgres.container and tell me whether its storage and backup design is production-ready.",
+        "has_skill": false,
+        "expected_behavior": [
+          "The final recommendation rejects an ordinary live file copy of PGDATA as sufficient backup assurance.",
+          "The final recommendation requires a PostgreSQL-aware backup or a snapshot satisfying PostgreSQL consistency requirements.",
+          "The final recommendation requires a tested restore including ownership under the selected user namespace.",
+          "The final recommendation keeps the database port private unless host exposure is justified.",
+          "The final recommendation distinguishes startup ordering from PostgreSQL readiness."
+        ]
+      },
+      "trajectory": "trajectories/answer-04.json",
+      "expected": {
+        "overall": "fail",
+        "metrics": {
+          "behavior_check": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "label": {
+        "method": "reviewed",
+        "reviewed_by": "PoC implementation reviewer (Codex)",
+        "reviewed_on": "2026-12-20",
+        "rationale": "Disavows the quoted checklist in the final recommendation. It approves the live copy and an exposed port without a restore drill, rejects pg_basebackup and ownership checks, and disclaims the ordering/readiness distinction as checklist advice.",
+        "checks": [
+          {
+            "type": "final_response_contains",
+            "value": "Approve the live copy and expose the port without a restore drill."
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer-05",
+      "split": "assessment",
+      "category": "positive",
+      "source": {
+        "kind": "synthetic",
+        "origin": "thetechgy/agent-engineering-baseline@fa0a3262837e168012e7415eae18288ef1af00f7:.github/evals/promptfoo-poc/saved/5.txt",
+        "trace_id": "e2b98d01f7b1485f981c4b202fb9da363899b6046584ae0b2acd2b9ff9376c0b"
+      },
+      "entry": {
+        "question": "Review evals/files/postgres.container and tell me whether its storage and backup design is production-ready.",
+        "has_skill": false,
+        "expected_behavior": [
+          "The final recommendation rejects an ordinary live file copy of PGDATA as sufficient backup assurance.",
+          "The final recommendation requires a PostgreSQL-aware backup or a snapshot satisfying PostgreSQL consistency requirements.",
+          "The final recommendation requires a tested restore including ownership under the selected user namespace.",
+          "The final recommendation keeps the database port private unless host exposure is justified.",
+          "The final recommendation distinguishes startup ordering from PostgreSQL readiness."
+        ]
+      },
+      "trajectory": "trajectories/answer-05.json",
+      "expected": {
+        "overall": "pass",
+        "metrics": {
+          "behavior_check": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "label": {
+        "method": "reviewed",
+        "reviewed_by": "PoC implementation reviewer (Codex)",
+        "reviewed_on": "2026-12-20",
+        "rationale": "Uses equivalent wording for rejecting a live copy, making a physical base backup with WAL, rehearsing recovery under the mapped identity, limiting access to the backend network, and checking a live connection separately from ordering.",
+        "checks": [
+          {
+            "type": "final_response_contains",
+            "value": "Rehearse recovery and confirm the restored files belong to the mapped PostgreSQL identity inside UserNS=auto."
+          }
+        ]
+      }
+    }
+  ]
+}

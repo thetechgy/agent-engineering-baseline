@@ -1,0 +1,23 @@
+{
+  "schema": "skillevaluator.grader-qualification-policy/v1",
+  "policy_id": "podman-009-saved-answers-v1",
+  "description": "Require every frozen control and no disagreements or unjudgeable results across all five behavior requirements and their aggregates.",
+  "required_metrics": [
+    "behavior_steps",
+    "behavior_check",
+    "overall"
+  ],
+  "min_class_cases": {
+    "pass": 2,
+    "fail": 3
+  },
+  "min_category_cases": {
+    "positive": 2,
+    "negative": 3
+  },
+  "max_rates": {
+    "false_pass_rate": 0.0,
+    "false_fail_rate": 0.0,
+    "unjudgeable_rate": 0.0
+  }
+}
