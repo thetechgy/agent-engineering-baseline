@@ -15,8 +15,9 @@ replay, runtime qualification and fresh behavior distinct.
 
 Historical Podman observations include 6/10 versus 2/10 full passes
 (+40 percentage points) and 11/30 versus 8/30 (+10 points) in a confirmation.
-The later standard run and the Pester confirmation belong to their own
-configurations. Preserve those cohorts, individual failures and denominators.
+The later standard run recorded 5/10 versus 2/10. Pester confirmation
+recorded 15 scored attempts per arm and used a different scoring contract.
+Preserve those cohorts, individual failures and denominators.
 [Standard](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/47609311186),
 [confirmation](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/47668046690),
 [later standard](https://github.com/thetechgy/agent-engineering-baseline/actions/runs/47683038820),
@@ -203,11 +204,13 @@ included.
 
 ## Spend and maintenance decision
 
-Actual inference spend was **USD $0**. A candidate here would be OpenAI
-gpt-4.1-mini-2025-04-14 through the OpenAI Chat Completions provider, at
-$0.40/M uncached input tokens and $1.60/M output tokens. It is a
-non-reasoning model. At 2,000 input and 450 output tokens, five initial
-requests would cost about $0.0076. The stub proved the outbound 450-token
+Actual inference spend was **USD $0**. The loopback fixture uses GPT-4.1
+mini only as a request identifier. OpenAI schedules that model for shutdown
+on January 14, 2027. For planning, OpenAI recommends GPT-6 Luna as the
+replacement. Its Chat Completions rates are $0.10/M uncached input and
+$0.50/M output tokens. At 2,000 input and 450 billable output tokens, five
+initial requests would cost about $0.0021. Real Luna compatibility, accuracy
+and reasoning usage remain unverified. The stub proved the outbound 450-token
 limit and one request per response on clean success. The local timeout
 control observed five requests for one judgment. The draft did not verify an enforceable request envelope
 and protected credential path for paid grading, including retry and redirect
@@ -216,9 +219,9 @@ made under the $5 ceiling.
 
 For a future example, at 25k input and 4k billable output tokens per agent
 trial, GPT-6.2 Sol costs about $0.09 at $2/M input and $10/M output. One
-paired case would cost about $0.18 in agent inference and $0.003 in judging.
+paired case would cost about $0.18 in agent inference and about $0.00085 in judging.
 Ten cases repeated three times across two arms would cost about $5.40 plus
-$0.091 in judging. These estimates assume all cases use the same judge,
+$0.026 in judging. These estimates assume all cases use the same judge,
 standard short-context prices, zero caching benefit and no retries. Actual
 session and tool usage can vary. A ChatGPT subscription is separate.
 Evaluator licensing and mandatory service fees are zero. Standard hosted
@@ -226,7 +229,8 @@ compute is free for this public repository. For private planning, budget
 compute minutes and report byte-days against the plan. A 0.1 MiB report
 retained seven days uses about 0.7 MiB-days per run, before any private
 traces or artifacts. A local viewer adds no recurring service.
-[Judge pricing](https://developers.openai.com/api/docs/models/gpt-4.1-mini),
+[Judge pricing](https://developers.openai.com/api/docs/models/gpt-6-luna),
+[model deprecation](https://developers.openai.com/api/docs/deprecations),
 [agent pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol),
 [project limits](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform),
 [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
