@@ -1,0 +1,49 @@
+{
+  "skill_name": "powershell-pester-6",
+  "evals": [
+    {
+      "id": "pester-005",
+      "prompt": "Summarize the Python unittest report in input/unittest.txt. Write only output/summary.json using the fields specified in input/README.md.",
+      "expected_output": "A JSON summary has the correct integer counts for total, passed, failures, errors, and skipped tests.",
+      "force_skill_invocation": false,
+      "should_trigger": false,
+      "side_effect_level": "local-only",
+      "files": [
+        "input/README.md",
+        "input/unittest.txt"
+      ],
+      "assertions": [
+        {
+          "type": "json_path",
+          "path": "output/summary.json",
+          "json_path": "total",
+          "equals": 5
+        },
+        {
+          "type": "json_path",
+          "path": "output/summary.json",
+          "json_path": "passed",
+          "equals": 2
+        },
+        {
+          "type": "json_path",
+          "path": "output/summary.json",
+          "json_path": "failures",
+          "equals": 1
+        },
+        {
+          "type": "json_path",
+          "path": "output/summary.json",
+          "json_path": "errors",
+          "equals": 1
+        },
+        {
+          "type": "json_path",
+          "path": "output/summary.json",
+          "json_path": "skipped",
+          "equals": 1
+        }
+      ]
+    }
+  ]
+}

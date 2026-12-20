@@ -1,0 +1,24 @@
+{
+  "skill_name": "podman",
+  "evals": [
+    {
+      "id": "synthetic-win",
+      "prompt": "Format the synthetic output.",
+      "expected_output": "Synthetic report control.",
+      "assertions": [{"type": "json_path", "json_path": "formatted", "equals": true}]
+    },
+    {
+      "id": "synthetic-regression",
+      "prompt": "Format the synthetic output.",
+      "expected_output": "Synthetic report control.",
+      "assertions": ["The response contains \"baseline output\""]
+    },
+    {
+      "id": "synthetic-tie",
+      "prompt": "Produce the synthetic output.",
+      "expected_output": "Synthetic report control.",
+      "should_trigger": false,
+      "assertions": ["The response contains \"baseline output\""]
+    }
+  ]
+}

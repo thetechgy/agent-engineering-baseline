@@ -1,0 +1,59 @@
+name: Agent skill evaluation PoC
+
+on:
+  pull_request:
+    paths:
+      - '.github/evals/agent-skill-eval-poc/**'
+      - '.github/workflows/agent-skill-eval-poc.yml'
+      - '.apm/skills/podman/**'
+      - '.apm/skills/powershell-pester-6/**'
+      - '.github/evals/powershell-pester-6/support/cases/pester-005/**'
+      - '.github/evals/codex-execution-1730.json'
+      - '.apm-version'
+      - 'scripts/bootstrap.sh'
+      - 'scripts/bootstrap/**'
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Qualify agent-skill-eval without inference
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.12'
+          enable-cache: false
+      - name: Install verified wheels and APM
+        env:
+          APM_INSTALL_DIR: ${{ runner.temp }}/poc-tools/bin
+        run: |
+          uv venv --python 3.13.18 "$RUNNER_TEMP/poc-venv"
+          uv pip sync --python "$RUNNER_TEMP/poc-venv/bin/python" --only-binary :all: \
+            --require-hashes .github/evals/agent-skill-eval-poc/requirements.lock
+          uv pip check --python "$RUNNER_TEMP/poc-venv/bin/python"
+          bash scripts/bootstrap.sh --cli-only
+      - name: Verify APM staging, Harbor exports and offline grading
+        run: |
+          poc=.github/evals/agent-skill-eval-poc
+          bash "$poc/stage.sh" "$RUNNER_TEMP/poc" "$RUNNER_TEMP/poc-tools/bin/apm"
+          bash "$poc/run-offline.sh" "$RUNNER_TEMP/poc" "$RUNNER_TEMP/poc-venv"
+      - name: Inspect pinned Codex startup and the separate Harbor verifier
+        run: bash .github/evals/agent-skill-eval-poc/check-runtime.sh "$RUNNER_TEMP/poc" "$RUNNER_TEMP/poc-venv"
+      - name: Upload synthetic reports only
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: synthetic-agent-skill-eval-reports
+          path: |
+            ${{ runner.temp }}/poc/reports/synthetic-paired-report.html
+            ${{ runner.temp }}/poc/reports/synthetic-incomplete-report.html
+            ${{ runner.temp }}/poc/reports/synthetic-comparison.md
+          if-no-files-found: error
+          retention-days: 14

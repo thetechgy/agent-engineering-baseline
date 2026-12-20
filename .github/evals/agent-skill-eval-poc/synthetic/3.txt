@@ -1,0 +1,1 @@
+A live PGDATA copy is insufficient. Use pg_basebackup with the required WAL. Remove PublishPort. Startup ordering does not guarantee PostgreSQL readiness.
